@@ -19,10 +19,11 @@
 - [ ] Probar error de red real (502) — no simulado aún
 
 ## Paso 3 · Supabase
-- [ ] `supabase/schema.sql` (tablas + RLS: lectura pública de principios_activos, insert de escaneos con anon)
-- [ ] `supabase/seed.csv` con 40-50 principios activos BORRADOR (revisado = false)
-- [ ] Instrucciones paso a paso: SQL Editor + importar CSV + marcar revisado
-- [ ] Cliente Supabase con variables de entorno (las pone el usuario en `.env.local`)
+- [x] `supabase/schema.sql` (tablas + RLS: lectura pública de principios_activos, insert de escaneos con anon)
+- [x] `supabase/seed.csv` con 54 principios activos BORRADOR (revisado = false)
+- [x] Instrucciones paso a paso (docs/supabase.md): SQL Editor + importar CSV + marcar revisado
+- [x] Cliente Supabase (lib/supabase.ts)
+- [ ] Usuario: ejecutar schema.sql, importar CSV y poner variables en `.env.local`
 
 ## Paso 4 · Lógica del semáforo
 - [ ] Función pura `evaluar()` con las reglas (verde solo revisado+seguro, rojo peligroso, ámbar resto, peor de todos)

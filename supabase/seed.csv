@@ -1,0 +1,55 @@
+nombre,perro,gato,notas,fuente,revisado
+paracetamol,consultar,peligroso,"BORRADOR, pendiente de revisión veterinaria. Muy tóxico en gatos; en perros solo con pauta veterinaria.",Borrador equipo Vetta,false
+ibuprofeno,peligroso,peligroso,"BORRADOR, pendiente de revisión veterinaria. AINE humano: riesgo de úlcera y daño renal.",Borrador equipo Vetta,false
+naproxeno,peligroso,peligroso,"BORRADOR, pendiente de revisión veterinaria. AINE humano de vida media larga.",Borrador equipo Vetta,false
+acido acetilsalicilico,consultar,peligroso,"BORRADOR, pendiente de revisión veterinaria. Gatos muy sensibles; en perros riesgo gastrointestinal.",Borrador equipo Vetta,false
+diclofenaco,peligroso,peligroso,"BORRADOR, pendiente de revisión veterinaria. AINE humano.",Borrador equipo Vetta,false
+indometacina,peligroso,peligroso,"BORRADOR, pendiente de revisión veterinaria. AINE humano.",Borrador equipo Vetta,false
+ketoprofeno,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria. Existe uso veterinario pero la dosis humana no es equivalente.",Borrador equipo Vetta,false
+dexketoprofeno,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+metamizol,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+meloxicam,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria. Existen presentaciones veterinarias; no usar las humanas sin pauta.",Borrador equipo Vetta,false
+piroxicam,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+celecoxib,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+etoricoxib,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+tramadol,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+codeina,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+dextrometorfano,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+pseudoefedrina,peligroso,peligroso,"BORRADOR, pendiente de revisión veterinaria. Descongestionante estimulante.",Borrador equipo Vetta,false
+fenilefrina,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria. Descongestionante.",Borrador equipo Vetta,false
+clorfenamina,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+dexclorfeniramina,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+difenhidramina,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+loratadina,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+cetirizina,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+omeprazol,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+famotidina,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+loperamida,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria. Algunas razas (p. ej. collies) son especialmente sensibles.",Borrador equipo Vetta,false
+simeticona,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+almagato,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+ambroxol,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+acetilcisteina,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+amoxicilina,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria. Antibiótico: solo con prescripción.",Borrador equipo Vetta,false
+acido clavulanico,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria. Antibiótico: solo con prescripción.",Borrador equipo Vetta,false
+azitromicina,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria. Antibiótico: solo con prescripción.",Borrador equipo Vetta,false
+ciprofloxacino,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria. Antibiótico: solo con prescripción.",Borrador equipo Vetta,false
+metronidazol,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria. Antibiótico: solo con prescripción.",Borrador equipo Vetta,false
+prednisona,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria. Corticoide.",Borrador equipo Vetta,false
+dexametasona,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria. Corticoide.",Borrador equipo Vetta,false
+salbutamol,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria. Peligro si muerden un inhalador.",Borrador equipo Vetta,false
+levotiroxina,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+metformina,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+enalapril,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+amlodipino,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+furosemida,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+diazepam,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+alprazolam,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+zolpidem,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+sertralina,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+venlafaxina,consultar,consultar,"BORRADOR, pendiente de revisión veterinaria.",Borrador equipo Vetta,false
+metilfenidato,peligroso,peligroso,"BORRADOR, pendiente de revisión veterinaria. Estimulante (TDAH).",Borrador equipo Vetta,false
+benzocaina,consultar,peligroso,"BORRADOR, pendiente de revisión veterinaria. Anestésico local; gatos especialmente sensibles.",Borrador equipo Vetta,false
+permetrina,consultar,peligroso,"BORRADOR, pendiente de revisión veterinaria. Muy tóxica en gatos (incluidos productos para perros).",Borrador equipo Vetta,false
+minoxidil,peligroso,peligroso,"BORRADOR, pendiente de revisión veterinaria. Uso tópico capilar humano.",Borrador equipo Vetta,false
+calcipotriol,peligroso,peligroso,"BORRADOR, pendiente de revisión veterinaria. Análogo de vitamina D (cremas para psoriasis).",Borrador equipo Vetta,false
+fluorouracilo,peligroso,peligroso,"BORRADOR, pendiente de revisión veterinaria. Crema tópica antineoplásica.",Borrador equipo Vetta,false
