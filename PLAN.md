@@ -13,9 +13,10 @@
 - [x] Repo privado `Yucsan/vetta` creado con `gh` y push hecho
 
 ## Paso 2 · API proxy
-- [ ] `/api/medicamento?cn=XXXXXX`: CIMAVet primero, CIMA de respaldo
-- [ ] Normalizar respuesta: nombre, principios activos, especies de destino, origen
-- [ ] Probar con CN reales (humano y veterinario) y con CN inexistente
+- [x] `/api/medicamento?cn=XXXXXX`: CIMAVet primero, CIMA de respaldo
+- [x] Normalizar respuesta: nombre, principios activos, especies de destino, origen
+- [x] Probar con CN reales (humano y veterinario) y con CN inexistente
+- [ ] Probar error de red real (502) — no simulado aún
 
 ## Paso 3 · Supabase
 - [ ] `supabase/schema.sql` (tablas + RLS: lectura pública de principios_activos, insert de escaneos con anon)
