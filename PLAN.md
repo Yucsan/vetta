@@ -10,7 +10,7 @@
 - [x] `npx.cmd shadcn@latest init` + componentes Card, Button, Badge, Input
 - [x] `.env.example` vacío, `.env.local` en `.gitignore`
 - [x] `git init` + primer commit
-- [ ] Crear repo privado `vetta` con `gh` y push (pendiente de OK)
+- [x] Repo privado `Yucsan/vetta` creado con `gh` y push hecho
 
 ## Paso 2 · API proxy
 - [ ] `/api/medicamento?cn=XXXXXX`: CIMAVet primero, CIMA de respaldo
