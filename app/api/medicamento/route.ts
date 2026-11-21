@@ -1,31 +1,54 @@
-import { buscarPorCN, extraerCN } from "@/lib/aemps";
+import { buscarPorCN, extraerCN, type Medicamento } from "@/lib/aemps";
+import { evaluar, type Evaluacion } from "@/lib/semaforo";
+import { guardarEscaneo, leerPrincipios } from "@/lib/supabase";
+
+export type RespuestaMedicamento = Medicamento & {
+  evaluacion: Evaluacion;
+  /** false si no se pudo leer la tabla de seguridad (todo sale en ámbar). */
+  datosSeguridad: boolean;
+};
+
+export type RespuestaError = {
+  error: "cn_invalido" | "no_encontrado" | "red";
+  mensaje: string;
+};
 
 // GET /api/medicamento?cn=720447
-// Proxy a CIMAVet → CIMA (evita CORS y normaliza la respuesta).
+// Proxy a CIMAVet → CIMA, cruce con Supabase y registro del escaneo.
 export async function GET(request: Request) {
   const entrada = new URL(request.url).searchParams.get("cn") ?? "";
   const cn = extraerCN(entrada);
   if (!cn) {
     return Response.json(
-      { error: "cn_invalido", mensaje: "El código nacional debe tener 6 dígitos." },
+      { error: "cn_invalido", mensaje: "El código nacional debe tener 6 dígitos." } satisfies RespuestaError,
       { status: 400 },
     );
   }
 
+  let med: Medicamento | null;
   try {
-    const med = await buscarPorCN(cn);
-    if (!med) {
-      return Response.json(
-        { error: "no_encontrado", mensaje: `No encontramos el medicamento con CN ${cn}.` },
-        { status: 404 },
-      );
-    }
-    return Response.json(med);
+    med = await buscarPorCN(cn);
   } catch (e) {
     console.error("[api/medicamento]", cn, e);
     return Response.json(
-      { error: "red", mensaje: "No pudimos consultar la AEMPS. Inténtalo de nuevo." },
+      { error: "red", mensaje: "No pudimos consultar la AEMPS. Inténtalo de nuevo." } satisfies RespuestaError,
       { status: 502 },
     );
   }
+
+  if (!med) {
+    await guardarEscaneo(cn, null);
+    return Response.json(
+      { error: "no_encontrado", mensaje: `No encontramos ningún medicamento con el CN ${cn}.` } satisfies RespuestaError,
+      { status: 404 },
+    );
+  }
+
+  const [tabla] = await Promise.all([leerPrincipios(), guardarEscaneo(cn, med.nombre)]);
+  const respuesta: RespuestaMedicamento = {
+    ...med,
+    evaluacion: evaluar(med.claves, tabla ?? []),
+    datosSeguridad: tabla !== null,
+  };
+  return Response.json(respuesta);
 }

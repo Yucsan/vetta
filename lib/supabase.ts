@@ -2,8 +2,11 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 // Solo URL + anon/publishable key (públicas por diseño, protegidas por RLS).
 // Se leen de .env.local en local y de Environment Variables en Vercel.
+// Se acepta también el nombre que propone Supabase (PUBLISHABLE_KEY).
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const key =
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ??
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
 export const supabaseConfigurado = Boolean(url && key);
 
@@ -26,3 +29,29 @@ export type PrincipioActivo = {
   fuente: string | null;
   revisado: boolean;
 };
+
+/** Tabla completa (son ~50 filas). Devuelve null si no hay Supabase o falla. */
+export async function leerPrincipios(): Promise<PrincipioActivo[] | null> {
+  if (!supabase) return null;
+  const { data, error } = await supabase
+    .from("principios_activos")
+    .select("id, nombre, perro, gato, notas, fuente, revisado");
+  if (error) {
+    console.error("[supabase] principios_activos:", error.message);
+    return null;
+  }
+  return data as PrincipioActivo[];
+}
+
+/** Registra un escaneo. Nunca rompe la consulta si falla. */
+export async function guardarEscaneo(cn: string, nombre: string | null): Promise<boolean> {
+  if (!supabase) return false;
+  const { error } = await supabase
+    .from("escaneos")
+    .insert({ cn, nombre: nombre ? nombre.slice(0, 300) : null });
+  if (error) {
+    console.error("[supabase] escaneos:", error.message);
+    return false;
+  }
+  return true;
+}
