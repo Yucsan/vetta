@@ -21,12 +21,13 @@ Stack: Next.js (App Router) + TypeScript + Tailwind + shadcn/ui + Supabase, desp
 - Cuando hagan falta las variables, pedir al usuario que las ponga él en `.env.local`.
 
 ## REGLAS DE SEGURIDAD (obligatorias, no negociables)
-- **Verde** SOLO si el principio activo está en `principios_activos` con `revisado = true` y marcado `seguro` para esa especie.
+- **Fuente de reglas**: datos del equipo en `data/` (revisados por Jesús, farmacéutico jefe); la tabla `principios_activos` de Supabase solo como respaldo.
+- **Verde** SOLO si el dato tiene `revisado = true` (lo marca Jesús) y es seguro para esa especie.
 - **Rojo** si está marcado `peligroso` (aunque no esté revisado: es una advertencia).
 - **Ámbar** ("Consulta a tu veterinario") en cualquier otro caso: no encontrado, sin revisar o `consultar`. Nunca verde por defecto.
 - Varios principios activos → resultado = el PEOR (un rojo = rojo; un ámbar y resto verde = ámbar).
 - Aviso siempre visible: "Resultado orientativo, no sustituye al veterinario."
-- Las especies de destino de CIMAVet se muestran como dato informativo, nunca como veredicto de "seguro".
+- Medicamento veterinario de CIMAVet que no es para esa especie → rojo ("Este producto es para perros, no para gatos"; si `no_usar_en_gatos`, "puede ser mortal").
 - **Azul** ("Medicamento veterinario · autorizado para X · con pauta de tu veterinario"): solo medicamento de CIMAVet con esa especie entre las de destino y ningún principio en rojo. Nunca es verde. (Aprobado por el equipo el 21-nov.)
 - Excipientes marcados `peligroso` para la especie (p. ej. xilitol en perro): aviso visible; un verde baja a ámbar; nunca rojo por sí solos; sin aviso si es azul.
 - Productos para mascotas (tabla `productos` y Open Pet Food Facts): mismas reglas (verde solo revisado + seguro; rojo si peligroso; ámbar resto). Los avisos de ingredientes nunca ponen rojo por sí solos.

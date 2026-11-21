@@ -6,8 +6,6 @@ import { PUNTO_COLOR } from "@/components/colores";
 import { NOMBRE_CATEGORIA, buscar, colorDeNivel, type Ficha } from "@/lib/catalogo";
 import { cn } from "@/lib/utils";
 
-const EJEMPLOS = ["chocolate", "paracetamol", "uvas", "Advantix"];
-
 /** Búsqueda por texto en comida, botiquín, principios activos, productos veterinarios y complementos. */
 export function Buscador({ onSeleccionar }: { onSeleccionar: (f: Ficha) => void }) {
   const [texto, setTexto] = useState("");
@@ -38,21 +36,6 @@ export function Buscador({ onSeleccionar }: { onSeleccionar: (f: Ficha) => void 
           </button>
         )}
       </div>
-
-      {!buscando && (
-        <div className="flex flex-wrap gap-2 px-1">
-          {EJEMPLOS.map((e) => (
-            <button
-              key={e}
-              type="button"
-              onClick={() => setTexto(e)}
-              className="rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-medium"
-            >
-              {e}
-            </button>
-          ))}
-        </div>
-      )}
 
       {buscando && (
         <ul className="overflow-hidden rounded-[18px] bg-card" role="listbox" aria-label="Resultados">

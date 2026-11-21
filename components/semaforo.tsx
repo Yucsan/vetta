@@ -25,7 +25,7 @@ const ESTILO: Record<Color, { caja: string; icono: typeof CircleCheck; texto: st
   rojo: {
     caja: CAJA.rojo,
     icono: CircleX,
-    texto: "Peligroso",
+    texto: "Peligro",
     sub: "No se lo des sin hablar con tu veterinario",
   },
 };
@@ -34,8 +34,10 @@ export function Semaforo({ especie, resultado }: { especie: Especie; resultado: 
   const e = ESTILO[resultado.color];
   const Icono = e.icono;
   const Animal = especie === "perro" ? Dog : Cat;
-  const sub =
-    resultado.color === "azul"
+  // Mensaje de los datos del equipo (Jesús) si existe; si no, el texto genérico del color.
+  const sub = resultado.mensaje
+    ? resultado.mensaje
+    : resultado.color === "azul"
       ? `Autorizado para ${especie === "perro" ? "perros" : "gatos"}. Úsalo solo con la pauta de tu veterinario.`
       : e.sub;
   return (

@@ -1,11 +1,14 @@
 import { buscarPorCN, extraerCN, type Medicamento } from "@/lib/aemps";
-import { evaluar, type Evaluacion } from "@/lib/semaforo";
+import type { ProductoVetEquipo } from "@/lib/reglas";
+import { evaluar, productoVetDe, type Evaluacion } from "@/lib/semaforo";
 import { guardarEscaneo, leerPrincipios } from "@/lib/supabase";
 
 export type RespuestaMedicamento = Medicamento & {
   evaluacion: Evaluacion;
-  /** false si no se pudo leer la tabla de seguridad (todo sale en ámbar). */
+  /** false si no se pudo leer la tabla de respaldo de Supabase. */
   datosSeguridad: boolean;
+  /** Ficha del equipo si es una pipeta/collar verificado (no usar en gatos, presentaciones). */
+  productoVet: ProductoVetEquipo | null;
 };
 
 export type RespuestaError = {
@@ -49,6 +52,7 @@ export async function GET(request: Request) {
     ...med,
     evaluacion: evaluar(med, tabla ?? []),
     datosSeguridad: tabla !== null,
+    productoVet: productoVetDe(med),
   };
   return Response.json(respuesta);
 }

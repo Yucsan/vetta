@@ -84,5 +84,6 @@ Decisiones: escáner sigue con AEMPS; Jesús (farmacéutico jefe) valida los dat
 - [ ] Bloque 2: barra inferior + guía de cuidados (+ Alarma, Ayuda)
 - [ ] Bloque 3: entrada propietario / profesional (farmacéutico o veterinario) con clave
 - [ ] Bloque 4: ficha técnica CIMA / CIMAVet para profesionales
-- [ ] Bloque 5: escáner con reglas del equipo (no usar en gatos, mensajes) + unificar textos ("Peligro" vs "Peligroso")
+- [x] Bloque 5 (adelantado): escáner usa las reglas de Jesús (Supabase de respaldo), mensajes del equipo, "No usar en gatos", presentaciones, urgencia; producto vet de otra especie → rojo; títulos unificados. Comparado antes/después con 11 CN reales.
+- [x] Quitadas las sugerencias del buscador
 - [ ] Bloque 6: producto no encontrado

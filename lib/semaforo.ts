@@ -1,14 +1,20 @@
 // Reglas de seguridad de Vetta (NO negociables, ver CLAUDE.md):
-// - VERDE solo si el principio está en la tabla, revisado = true y "seguro" para esa especie.
-// - ROJO si está marcado "peligroso" (aunque no esté revisado).
-// - ÁMBAR en cualquier otro caso (no encontrado, sin revisar, "consultar").
+// - Fuente de reglas: primero los datos del equipo (revisados por Jesús, farmacéutico jefe:
+//   data/botiquin.json, data/principios_activos.json…); si un principio no está, la tabla
+//   `principios_activos` de Supabase como respaldo.
+// - VERDE solo si el dato está revisado (revisado = true) y es seguro para esa especie.
+// - ROJO si está marcado peligro/peligroso (aunque no esté revisado).
+// - ÁMBAR en cualquier otro caso (no encontrado, sin revisar, precaución, solo veterinario).
 // - Varios principios → el PEOR de todos. Sin principios → ÁMBAR.
 // - AZUL: medicamento VETERINARIO (CIMAVet) autorizado para esa especie y sin ningún
-//   principio en rojo. No es "seguro": significa "úsalo con la pauta de tu veterinario".
-// - Excipientes marcados "peligroso" para la especie → aviso visible; un VERDE baja a ÁMBAR.
+//   principio en rojo. No es "seguro": "úsalo con la pauta de tu veterinario".
+// - Medicamento veterinario que NO es para esa especie → ROJO (regla del equipo, LEEME-pipetas).
+// - Excipientes peligrosos para la especie → aviso visible; un VERDE baja a ÁMBAR.
 //   Nunca ponen ROJO por sí solos (depende de la dosis). Sin aviso si es AZUL.
 
 import { normalizar } from "./aemps";
+import { colorDeNivel } from "./catalogo";
+import { buscarProductoVet, buscarRegla, type ProductoVetEquipo, type ReglaEquipo } from "./reglas";
 import type { PrincipioActivo } from "./supabase";
 
 export type Color = "verde" | "azul" | "ambar" | "rojo";
@@ -17,7 +23,11 @@ export type Especie = "perro" | "gato";
 export type DetallePrincipio = {
   clave: string;
   color: Exclude<Color, "azul">;
-  /** Fila de la tabla que ha casado, o null si no está. */
+  /** De dónde sale la regla: datos del equipo, borrador de Supabase o ninguna. */
+  origen: "vetta" | "borrador" | null;
+  mensaje: string | null;
+  urgencia: boolean;
+  /** Compatibilidad con la pantalla: nombre, revisado y notas de la regla usada. */
   encontrado: { nombre: string; revisado: boolean; notas: string | null } | null;
 };
 
@@ -29,14 +39,18 @@ export type ResultadoEspecie = {
   /** Medicamento veterinario con esta especie entre las de destino. */
   autorizado: boolean;
   avisos: AvisoExcipiente[];
+  /** Mensaje para el dueño (de los datos del equipo o de la regla aplicada). */
+  mensaje?: string | null;
+  urgencia?: boolean;
 };
 export type Evaluacion = Record<Especie, ResultadoEspecie>;
 
 type ColorPA = DetallePrincipio["color"];
 const GRAVEDAD: Record<ColorPA, number> = { verde: 0, ambar: 1, rojo: 2 };
+const PLURAL: Record<Especie, string> = { perro: "perros", gato: "gatos" };
 
 /**
- * Busca la fila de un principio. Casa exacto o con sal añadida
+ * Busca la fila de Supabase de un principio. Casa exacto o con sal añadida
  * ("ibuprofeno lisina" → "ibuprofeno"). Si hay varias, la más larga.
  */
 export function buscarPrincipio(clave: string, tabla: PrincipioActivo[]): PrincipioActivo | null {
@@ -58,6 +72,12 @@ export function colorPrincipio(fila: PrincipioActivo | null, especie: Especie): 
   return "ambar";
 }
 
+/** Color del semáforo para una regla del equipo (azul/gris no aplican a un principio suelto). */
+function colorRegla(regla: ReglaEquipo, especie: Especie): ColorPA {
+  const c = colorDeNivel(regla[especie].nivel, regla.revisado);
+  return c === "rojo" || c === "verde" ? c : "ambar";
+}
+
 /** "XILITOL (E-967)" → "xilitol" */
 export function claveExcipiente(nombre: string): string {
   return normalizar(nombre.replace(/\(.*?\)/g, " "));
@@ -73,39 +93,97 @@ export type DatosEvaluacion = {
   excipientes: string[];
   fuente: "cimavet" | "cima";
   especies: string[];
+  nregistro?: string;
+  nombre?: string;
 };
 
+function detalle(clave: string, especie: Especie, tabla: PrincipioActivo[]): DetallePrincipio {
+  const regla = buscarRegla(clave);
+  if (regla) {
+    return {
+      clave,
+      color: colorRegla(regla, especie),
+      origen: "vetta",
+      mensaje: regla[especie].mensaje,
+      urgencia: regla.urgencia[especie],
+      encontrado: { nombre: regla.nombre, revisado: regla.revisado, notas: null },
+    };
+  }
+  const fila = buscarPrincipio(clave, tabla);
+  return {
+    clave,
+    color: colorPrincipio(fila, especie),
+    origen: fila ? "borrador" : null,
+    mensaje: null,
+    urgencia: false,
+    encontrado: fila ? { nombre: fila.nombre, revisado: fila.revisado, notas: fila.notas } : null,
+  };
+}
+
+function excipientePeligroso(ex: string, especie: Especie, tabla: PrincipioActivo[]): AvisoExcipiente | null {
+  const regla = buscarRegla(ex);
+  if (regla) return regla[especie].nivel === "peligro" ? { excipiente: ex, notas: regla[especie].mensaje } : null;
+  const fila = buscarPrincipio(claveExcipiente(ex), tabla);
+  return fila && fila[especie] === "peligroso" ? { excipiente: ex, notas: fila.notas } : null;
+}
+
+/** Especies de CIMAVet ("Perros", "Gatos", "Bovino"…) → perro/gato. */
+function especiesVetta(especies: string[]): Especie[] {
+  return (["perro", "gato"] as const).filter((e) => autorizadoPara(especies, e));
+}
+
 export function evaluar(med: DatosEvaluacion, tabla: PrincipioActivo[]): Evaluacion {
+  const esVet = med.fuente === "cimavet";
+  const productoVet: ProductoVetEquipo | null = esVet
+    ? buscarProductoVet(med.nregistro ?? "", med.nombre ?? "", especiesVetta(med.especies))
+    : null;
+
   const porEspecie = (especie: Especie): ResultadoEspecie => {
-    const detalles = med.claves.map((clave): DetallePrincipio => {
-      const fila = buscarPrincipio(clave, tabla);
-      return {
-        clave,
-        color: colorPrincipio(fila, especie),
-        encontrado: fila ? { nombre: fila.nombre, revisado: fila.revisado, notas: fila.notas } : null,
-      };
-    });
+    const detalles = med.claves.map((c) => detalle(c, especie, tabla));
+    const avisos = med.excipientes
+      .map((ex) => excipientePeligroso(ex, especie, tabla))
+      .filter((a): a is AvisoExcipiente => a !== null);
 
-    const avisos: AvisoExcipiente[] = [];
-    for (const ex of med.excipientes) {
-      const fila = buscarPrincipio(claveExcipiente(ex), tabla);
-      if (fila && fila[especie] === "peligroso") avisos.push({ excipiente: ex, notas: fila.notas });
-    }
-
-    const peorPA: ColorPA = detalles.length
-      ? detalles.reduce<ColorPA>((peor, d) => (GRAVEDAD[d.color] > GRAVEDAD[peor] ? d.color : peor), "verde")
-      : "ambar";
-    const autorizado = med.fuente === "cimavet" && autorizadoPara(med.especies, especie);
+    const peor = detalles.length
+      ? detalles.reduce((p, d) => (GRAVEDAD[d.color] > GRAVEDAD[p.color] ? d : p))
+      : null;
+    const peorPA: ColorPA = peor?.color ?? "ambar";
+    const autorizado = esVet && autorizadoPara(med.especies, especie);
+    const paraOtraEspecie = esVet && med.especies.length > 0 && !autorizado;
 
     let color: Color = peorPA;
-    if (peorPA === "rojo") color = "rojo";
-    else if (autorizado) color = "azul";
-    else if (avisos.length && peorPA === "verde") color = "ambar";
+    let mensaje: string | null = peor?.mensaje ?? null;
+    let urgencia = detalles.some((d) => d.color === "rojo" && d.urgencia);
+
+    if (peorPA === "rojo") {
+      color = "rojo";
+    } else if (autorizado) {
+      color = "azul";
+      mensaje = `Autorizado para ${PLURAL[especie]}. Usa la presentación de su peso.`;
+    } else if (paraOtraEspecie) {
+      // Regla del equipo: producto veterinario de otra especie → ROJO.
+      color = "rojo";
+      const para = med.especies.join(", ").toLowerCase();
+      if (especie === "gato" && productoVet?.noUsarEnGatos) {
+        mensaje = `Este producto es para ${para}. En el gato puede ser mortal: no lo uses.`;
+        urgencia = true;
+      } else {
+        mensaje = `Este producto es para ${para}, no para ${PLURAL[especie]}.`;
+      }
+    } else if (avisos.length && peorPA === "verde") {
+      color = "ambar";
+    }
 
     // Si está autorizado para la especie, su formulación ya contempla los excipientes.
-    return { color, detalles, autorizado, avisos: autorizado ? [] : avisos };
+    return { color, detalles, autorizado, avisos: autorizado ? [] : avisos, mensaje, urgencia };
   };
   return { perro: porEspecie("perro"), gato: porEspecie("gato") };
+}
+
+/** Ficha de pipeta/collar del equipo para un medicamento de CIMAVet (o null). */
+export function productoVetDe(med: DatosEvaluacion): ProductoVetEquipo | null {
+  if (med.fuente !== "cimavet") return null;
+  return buscarProductoVet(med.nregistro ?? "", med.nombre ?? "", especiesVetta(med.especies));
 }
 
 /**

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent, type ReactNode } from "react";
-import { ArrowLeft, Info, LoaderCircle, PackageX, ScanBarcode, Search, WifiOff } from "lucide-react";
+import { ArrowLeft, Info, LoaderCircle, PackageX, ScanBarcode, Search, WifiOff, Phone } from "lucide-react";
 import type { RespuestaError, RespuestaMedicamento } from "@/app/api/medicamento/route";
 import type { RespuestaProducto } from "@/app/api/producto/route";
 import { ResultadoProducto } from "@/components/resultado-producto";
@@ -183,8 +183,21 @@ function Resultado({ datos, onVolver }: { datos: RespuestaMedicamento; onVolver:
           <CardTitle className="text-lg leading-snug">{datos.nombre}</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
+          {datos.productoVet?.noUsarEnGatos && (
+            <p className="rounded-xl bg-[var(--vetta-rojo)] px-3 py-2 text-center text-sm font-bold uppercase tracking-wide text-white">
+              No usar en gatos — puede ser mortal
+            </p>
+          )}
           <Semaforo especie="perro" resultado={evaluacion.perro} />
           <Semaforo especie="gato" resultado={evaluacion.gato} />
+          {(evaluacion.perro.urgencia || evaluacion.gato.urgencia) && (
+            <a
+              href="tel:"
+              className="flex items-center justify-center gap-2 rounded-2xl bg-[var(--vetta-rojo)] px-4 py-4 text-base font-semibold text-white"
+            >
+              <Phone className="size-5" /> Llama a tu veterinario
+            </a>
+          )}
 
           {!datos.datosSeguridad && (
             <p className="rounded-lg bg-muted p-3 text-sm">
@@ -213,8 +226,12 @@ function Resultado({ datos, onVolver }: { datos: RespuestaMedicamento; onVolver:
                       <Punto color={g.color} texto="Gato" />
                       {!d.encontrado && <span>· sin datos</span>}
                     </span>
-                    {d.encontrado?.notas && (
-                      <span className="text-xs text-muted-foreground">{d.encontrado.notas}</span>
+                    {d.origen === "vetta" ? (
+                      <span className="text-xs text-muted-foreground">
+                        {d.encontrado?.nombre}: perro «{d.mensaje}» · gato «{g.mensaje}»
+                      </span>
+                    ) : (
+                      d.encontrado?.notas && <span className="text-xs text-muted-foreground">{d.encontrado.notas}</span>
                     )}
                   </li>
                 );
@@ -223,11 +240,35 @@ function Resultado({ datos, onVolver }: { datos: RespuestaMedicamento; onVolver:
           )}
           {hayBorrador && (
             <p className="mt-3 text-xs text-muted-foreground">
-              Datos en borrador, pendientes de revisión veterinaria.
+              Pendiente de revisión por el farmacéutico de Vetta.
             </p>
           )}
         </CardContent>
       </Card>
+
+      {datos.productoVet && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Presentaciones de {datos.productoVet.marca}</CardTitle>
+            <CardDescription>Elige siempre la de la especie y el peso de tu mascota.</CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-2">
+            <ul className="flex flex-col divide-y divide-border">
+              {datos.productoVet.presentaciones.map((p) => (
+                <li key={p.nombre} className="flex items-center justify-between gap-3 py-2 text-sm">
+                  <span>{p.nombre}</span>
+                  <span className="shrink-0 text-muted-foreground">{rangoPeso(p.pesoMin, p.pesoMax)}</span>
+                </li>
+              ))}
+            </ul>
+            {datos.productoVet.nota && (
+              <p className="text-sm">
+                <strong>Nota:</strong> {datos.productoVet.nota}
+              </p>
+            )}
+          </CardContent>
+        </Card>
+      )}
 
       {datos.especies.length > 0 && (
         <Card>
@@ -257,6 +298,13 @@ function Resultado({ datos, onVolver }: { datos: RespuestaMedicamento; onVolver:
       )}
     </div>
   );
+}
+
+function rangoPeso(min: number | null, max: number | null): string {
+  if (min == null && max == null) return "";
+  if (min == null) return `hasta ${max} kg`;
+  if (max == null) return `más de ${min} kg`;
+  return `${min}–${max} kg`;
 }
 
 function Punto({ color, texto }: { color: keyof typeof PUNTO; texto: string }) {
