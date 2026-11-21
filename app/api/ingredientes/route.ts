@@ -11,6 +11,8 @@ export type RespuestaIngredientes = {
   avisos: AvisoIngrediente[];
   evaluacion: Evaluacion;
   datosSeguridad: boolean;
+  /** Cuántos ingredientes de riesgo (marcados peligroso) se han comprobado. */
+  comprobados: number;
 };
 
 const MAX = 5000;
@@ -34,6 +36,7 @@ export async function POST(request: Request) {
     avisos,
     evaluacion: evaluarProducto(propio, avisos),
     datosSeguridad: tabla !== null,
+    comprobados: (tabla ?? []).filter((f) => f.perro === "peligroso" || f.gato === "peligroso").length,
   };
   return Response.json(respuesta);
 }

@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowLeft, PackageSearch } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowLeft, ClipboardCheck, PackageSearch, TriangleAlert } from "lucide-react";
 import type { RespuestaIngredientes } from "@/app/api/ingredientes/route";
 import type { RespuestaProducto } from "@/app/api/producto/route";
 import { Badge } from "@/components/ui/badge";
@@ -18,11 +18,16 @@ export function ResultadoProducto({ datos, onVolver }: { datos: RespuestaProduct
   const [ingredientes, setIngredientes] = useState(datos.ingredientes);
   const [fuente, setFuente] = useState<Fuente>(datos.fuenteIngredientes);
   const [evaluacion, setEvaluacion] = useState(datos.evaluacion);
+  const [analisis, setAnalisis] = useState<RespuestaIngredientes | null>(null);
+  const resultadoRef = useRef<HTMLDivElement>(null);
 
   function alAnalizar(texto: string, r: RespuestaIngredientes) {
     setIngredientes(texto);
     setFuente("foto");
     setEvaluacion(r.evaluacion);
+    setAnalisis(r);
+    // Llevamos al usuario al veredicto para que vea el resultado.
+    requestAnimationFrame(() => resultadoRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   }
 
   const titulo = datos.nombre ?? (datos.encontrado ? "Producto sin nombre" : "Producto no registrado");
@@ -54,8 +59,11 @@ export function ResultadoProducto({ datos, onVolver }: { datos: RespuestaProduct
             // eslint-disable-next-line @next/next/no-img-element
             <img src={datos.imagen} alt={titulo} className="mx-auto max-h-48 rounded-lg object-contain" />
           )}
-          <Semaforo especie="perro" resultado={evaluacion.perro} />
-          <Semaforo especie="gato" resultado={evaluacion.gato} />
+          <div ref={resultadoRef} className="flex scroll-mt-4 flex-col gap-3">
+            {analisis && <ResumenAnalisis analisis={analisis} />}
+            <Semaforo especie="perro" resultado={evaluacion.perro} />
+            <Semaforo especie="gato" resultado={evaluacion.gato} />
+          </div>
         </CardContent>
       </Card>
 
@@ -69,9 +77,7 @@ export function ResultadoProducto({ datos, onVolver }: { datos: RespuestaProduct
             <p className="whitespace-pre-line text-sm">{ingredientes}</p>
             {fuente === "vetta" && datos.notas && <p className="text-xs text-muted-foreground">{datos.notas}</p>}
             {fuente === "foto" && (
-              <p className="text-xs text-muted-foreground">
-                No se guarda: solo se analiza ahora. Si no aparece ningún aviso, no significa que sea seguro.
-              </p>
+              <p className="text-xs text-muted-foreground">No se guarda: solo se analiza ahora.</p>
             )}
             <LectorIngredientes ean={datos.ean} onAnalizado={alAnalizar} />
           </CardContent>
@@ -92,6 +98,40 @@ export function ResultadoProducto({ datos, onVolver }: { datos: RespuestaProduct
           </CardContent>
         </Card>
       )}
+    </div>
+  );
+}
+
+/** Resultado visible del análisis de la foto: siempre dice algo, haya avisos o no. */
+function ResumenAnalisis({ analisis }: { analisis: RespuestaIngredientes }) {
+  const n = analisis.avisos.length;
+  if (!analisis.datosSeguridad) {
+    return (
+      <p className="rounded-lg bg-muted p-3 text-sm" role="status">
+        Análisis hecho, pero no pudimos cargar la lista de ingredientes de riesgo. Consulta a tu veterinario.
+      </p>
+    );
+  }
+  if (n > 0) {
+    const lista = analisis.avisos
+      .map((a) => `${a.ingrediente} (${a.perro && a.gato ? "perros y gatos" : a.perro ? "perros" : "gatos"})`)
+      .join(", ");
+    return (
+      <div className="flex items-start gap-2 rounded-lg border-2 border-red-600 bg-red-50 p-3 text-sm text-red-900 dark:bg-red-950 dark:text-red-100" role="status">
+        <TriangleAlert className="mt-0.5 size-5 shrink-0" aria-hidden />
+        <p>
+          <strong>Análisis de la foto:</strong> {n === 1 ? "hemos encontrado 1 ingrediente de riesgo" : `hemos encontrado ${n} ingredientes de riesgo`}: {lista}.
+        </p>
+      </div>
+    );
+  }
+  return (
+    <div className="flex items-start gap-2 rounded-lg border bg-muted p-3 text-sm" role="status">
+      <ClipboardCheck className="mt-0.5 size-5 shrink-0" aria-hidden />
+      <p>
+        <strong>Análisis de la foto:</strong> no hemos encontrado ninguno de los {analisis.comprobados} ingredientes de
+        riesgo de nuestra lista. <strong>Esto no significa que sea seguro</strong>: consulta a tu veterinario.
+      </p>
     </div>
   );
 }
