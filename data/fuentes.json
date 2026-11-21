@@ -1,0 +1,7 @@
+[
+  {"id":"vetta","nombre":"Revisión farmacéutica Vetta","url":""},
+  {"id":"aspca","nombre":"ASPCA Animal Poison Control – People Foods to Avoid","url":"https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"},
+  {"id":"aspca_share","nombre":"ASPCA – Foods You Can Safely Share with Your Pet","url":"https://www.aspca.org/node/64200"},
+  {"id":"ocu","nombre":"OCU – Alimentos tóxicos para perros y gatos","url":"https://www.ocu.org/alimentacion/mascotas/informe/alimentos-toxicos-gatos-perros"},
+  {"id":"fda","nombre":"FDA – Artículos potencialmente peligrosos para su mascota","url":"https://www.fda.gov/animal-veterinary/animal-health-literacy/articulos-potencialmente-peligrosos-para-su-mascota"}
+]

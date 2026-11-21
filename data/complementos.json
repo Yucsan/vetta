@@ -1,0 +1,280 @@
+[
+ {
+  "id": "comp_impromune",
+  "categoria": "complemento",
+  "familia": "Inmunidad",
+  "nombre": "Impromune",
+  "especies": [
+   "perro",
+   "gato"
+  ],
+  "ingredientes": "Nucleoforce, Immunactive, estearato de magnesio, aceite de soja, pectina, bentonita",
+  "taurina": null,
+  "riesgos": {
+   "perro": "Hipersensibilidad, vómitos o diarrea; no sustituye tratamiento veterinario",
+   "gato": "Hipersensibilidad, vómitos o diarrea; no sustituye tratamiento veterinario"
+  },
+  "url_ficha": "https://tienda.prontivet.com/wp-content/uploads/2025/03/Ficha-tecnica-impromune.pdf",
+  "fuente": "Ficha del fabricante o distribuidor",
+  "revisado": false
+ },
+ {
+  "id": "comp_pharmadiet_plasmoral_immunity",
+  "categoria": "complemento",
+  "familia": "Inmunidad y estrés",
+  "nombre": "Pharmadiet Plasmoral Immunity",
+  "especies": [
+   "perro",
+   "gato"
+  ],
+  "ingredientes": "Proteínas de plasma porcino, salvado de avena, extracto de Scutellaria baicalensis, ginseng, manitol, estearato de magnesio",
+  "taurina": null,
+  "riesgos": {
+   "perro": "Precaución con extractos vegetales; vigilar vómitos y diarrea",
+   "gato": "Precaución con extractos vegetales; vigilar vómitos y diarrea"
+  },
+  "url_ficha": "https://www.albet.es/cdnassets/fichas%2F540079%2FPlasmoral-Immunity.pdf",
+  "fuente": "Ficha del fabricante o distribuidor",
+  "revisado": false
+ },
+ {
+  "id": "comp_fatro_energel",
+  "categoria": "complemento",
+  "familia": "Energía y convalecencia",
+  "nombre": "Fatro EnerGel",
+  "especies": [
+   "perro",
+   "gato"
+  ],
+  "ingredientes": "Jarabe de malta, glucosa, aceites, levadura de cerveza, membrana de huevo, biotina, vitamina E",
+  "taurina": null,
+  "riesgos": {
+   "perro": "Precaución en diabetes, obesidad y pancreatitis; riesgo de diarrea",
+   "gato": "Precaución en diabetes, obesidad y pancreatitis; riesgo de diarrea"
+  },
+  "url_ficha": null,
+  "fuente": "Ficha del fabricante o distribuidor",
+  "revisado": false
+ },
+ {
+  "id": "comp_virbac_nutri_plus_gel",
+  "categoria": "complemento",
+  "familia": "Energía y multivitamínico",
+  "nombre": "Virbac Nutri-plus Gel",
+  "especies": [
+   "perro",
+   "gato"
+  ],
+  "ingredientes": "Jarabe de glucosa, aceite de soja, aceite de hígado de bacalao, proteínas animales hidrolizadas, sulfato de magnesio",
+  "taurina": null,
+  "riesgos": {
+   "perro": "Riesgo de sobredosis de vitaminas liposolubles; precaución en enfermedad renal o hepática",
+   "gato": "Riesgo de sobredosis de vitaminas liposolubles; precaución en enfermedad renal o hepática"
+  },
+  "url_ficha": "https://www.petfarmacia.es/wp-content/uploads/2025/03/Nutri-Plus-Gel-Virbac.pdf",
+  "fuente": "Ficha del fabricante o distribuidor",
+  "revisado": false
+ },
+ {
+  "id": "comp_vetplus_complivit",
+  "categoria": "complemento",
+  "familia": "Multivitamínico y aminoácidos",
+  "nombre": "VetPlus Complivit",
+  "especies": [
+   "perro",
+   "gato"
+  ],
+  "ingredientes": "Arginina, L-taurina, aminoácidos, vitaminas B1, B2, B3, B5, B6, B9, B12, biotina y vitamina A",
+  "taurina": "Presente; cantidad por confirmar",
+  "riesgos": {
+   "perro": "Precaución en enfermedad renal, hepática o cardíaca; riesgo de duplicidad vitamínica",
+   "gato": "Precaución en enfermedad renal, hepática o cardíaca; riesgo de duplicidad vitamínica"
+  },
+  "url_ficha": "https://vetplusglobal.com/es/product/complivit/",
+  "fuente": "Ficha del fabricante o distribuidor",
+  "revisado": false
+ },
+ {
+  "id": "comp_anima_strath",
+  "categoria": "complemento",
+  "familia": "Levadura y apoyo general",
+  "nombre": "Anima-Strath",
+  "especies": [
+   "perro",
+   "gato"
+  ],
+  "ingredientes": "Levadura de cerveza plasmolizada, almidón de maíz, celulosa, pectina, dióxido de silicio",
+  "taurina": null,
+  "riesgos": {
+   "perro": "Precaución en alergia a levaduras e intolerancia digestiva",
+   "gato": "Precaución en alergia a levaduras e intolerancia digestiva"
+  },
+  "url_ficha": null,
+  "fuente": "Ficha del fabricante o distribuidor",
+  "revisado": false
+ },
+ {
+  "id": "comp_condrocit",
+  "categoria": "complemento",
+  "familia": "Articulaciones",
+  "nombre": "Condrocit",
+  "especies": [
+   "perro",
+   "gato"
+  ],
+  "ingredientes": "MSM, glucosamina, condroitina, membrana de cáscara de huevo, ascorbato sódico, estearato de magnesio, aceite de girasol",
+  "taurina": null,
+  "riesgos": {
+   "perro": "Precaución en diabetes y anticoagulantes; no sustituye analgesia ni control de peso",
+   "gato": "Menor evidencia clínica; vigilar interacciones y respuesta digestiva"
+  },
+  "url_ficha": "https://www.stangest.com/en/product/nutritional-supplement/condrocit/",
+  "fuente": "Ficha del fabricante o distribuidor",
+  "revisado": false
+ },
+ {
+  "id": "comp_irc_vet",
+  "categoria": "complemento",
+  "familia": "Apoyo renal",
+  "nombre": "IRC-Vet",
+  "especies": [
+   "perro",
+   "gato"
+  ],
+  "ingredientes": "Acetato de calcio, pulpa de limón, otros componentes según ficha",
+  "taurina": null,
+  "riesgos": {
+   "perro": "Puede interferir con absorción de fármacos; no sustituye dieta renal ni control veterinario",
+   "gato": "Puede interferir con absorción de fármacos; no sustituye dieta renal ni control veterinario"
+  },
+  "url_ficha": "https://pharmadiet.com/fr/wp-content/uploads/2025/07/Ficha-tecnica-web-IRCVET-COMPRIMIDOS.pdf",
+  "fuente": "Ficha del fabricante o distribuidor",
+  "revisado": false
+ },
+ {
+  "id": "comp_advance_cat_adult_sterilized",
+  "categoria": "complemento",
+  "familia": "Gato adulto esterilizado",
+  "nombre": "Advance Cat Adult Sterilized",
+  "especies": [
+   "gato"
+  ],
+  "ingredientes": "Pavo, proteína de maíz, maíz, proteínas animales, trigo, cebada, guisantes, fibra de guisante, manteca, aceite de pescado, inulina, proteínas plasmáticas",
+  "taurina": "1.200 mg/kg",
+  "riesgos": {
+   "perro": "No aplicable",
+   "gato": "No usar en gatitos, gestantes o lactantes sin indicación; vigilar peso y tracto urinario"
+  },
+  "url_ficha": "https://www.advance-affinity.com/es/es/gato/comida-gato/adult-sterilized-1000389.html",
+  "fuente": "Ficha del fabricante o distribuidor",
+  "revisado": false
+ },
+ {
+  "id": "comp_royal_canin_adult",
+  "categoria": "complemento",
+  "familia": "Perro adulto",
+  "nombre": "Royal Canin Adult",
+  "especies": [
+   "perro"
+  ],
+  "ingredientes": "Proteína animal, cereales o almidones, grasas, fibra, vitaminas y minerales",
+  "taurina": "No aplicable",
+  "riesgos": {
+   "perro": "Riesgo de obesidad si se administra a libre disposición; elegir según tamaño y actividad",
+   "gato": "No aplicable"
+  },
+  "url_ficha": null,
+  "fuente": "Ficha del fabricante o distribuidor",
+  "revisado": false
+ },
+ {
+  "id": "comp_advance_adult_light_mini",
+  "categoria": "complemento",
+  "familia": "Control de peso",
+  "nombre": "Advance Adult Light Mini",
+  "especies": [
+   "perro"
+  ],
+  "ingredientes": "Proteína animal, fibra, almidones, grasas reducidas, L-carnitina, vitaminas y minerales",
+  "taurina": "No aplicable",
+  "riesgos": {
+   "perro": "No usar en cachorros, gestantes o lactantes; riesgo de pérdida muscular si es demasiado restrictivo",
+   "gato": "No aplicable"
+  },
+  "url_ficha": null,
+  "fuente": "Ficha del fabricante o distribuidor",
+  "revisado": false
+ },
+ {
+  "id": "comp_acana_light_fit",
+  "categoria": "complemento",
+  "familia": "Control de peso",
+  "nombre": "Acana Light & Fit",
+  "especies": [
+   "perro"
+  ],
+  "ingredientes": "Proteína animal, fibra, almidones, grasas reducidas, vitaminas y minerales",
+  "taurina": "No aplicable",
+  "riesgos": {
+   "perro": "No usar en cachorros, gestantes o lactantes; riesgo de pérdida muscular si es demasiado restrictivo",
+   "gato": "No aplicable"
+  },
+  "url_ficha": null,
+  "fuente": "Ficha del fabricante o distribuidor",
+  "revisado": false
+ },
+ {
+  "id": "comp_royal_canin_renal",
+  "categoria": "complemento",
+  "familia": "Dieta renal",
+  "nombre": "Royal Canin Renal",
+  "especies": [
+   "perro"
+  ],
+  "ingredientes": "Proteína de alta calidad, fósforo reducido, sodio controlado, omega-3, antioxidantes, potasio ajustado",
+  "taurina": "No aplicable",
+  "riesgos": {
+   "perro": "No iniciar sin diagnóstico; riesgo de desnutrición si se usa sin supervisión",
+   "gato": "No aplicable"
+  },
+  "url_ficha": null,
+  "fuente": "Ficha del fabricante o distribuidor",
+  "revisado": false
+ },
+ {
+  "id": "comp_virbac_kj2_kidney_joint",
+  "categoria": "complemento",
+  "familia": "Dieta renal y articular",
+  "nombre": "Virbac KJ2 Kidney & Joint",
+  "especies": [
+   "gato"
+  ],
+  "ingredientes": "Proteína, fósforo reducido, sodio controlado, omega-3, condroitina/glucosamina, vitaminas y minerales",
+  "taurina": "Presente; cantidad por confirmar",
+  "riesgos": {
+   "perro": "No aplicable",
+   "gato": "No iniciar sin diagnóstico; vigilar potasio, fósforo y presión arterial"
+  },
+  "url_ficha": null,
+  "fuente": "Ficha del fabricante o distribuidor",
+  "revisado": false
+ },
+ {
+  "id": "comp_royal_canin_gastrointestinal",
+  "categoria": "complemento",
+  "familia": "Dieta gastrointestinal",
+  "nombre": "Royal Canin Gastrointestinal",
+  "especies": [
+   "perro"
+  ],
+  "ingredientes": "Proteínas altamente digestibles, arroz o almidones, grasa moderada, fibra, prebióticos, omega-3",
+  "taurina": "No aplicable",
+  "riesgos": {
+   "perro": "No usar de forma indefinida sin diagnóstico; puede enmascarar alergias, pancreatitis o EII",
+   "gato": "No aplicable"
+  },
+  "url_ficha": null,
+  "fuente": "Ficha del fabricante o distribuidor",
+  "revisado": false
+ }
+]

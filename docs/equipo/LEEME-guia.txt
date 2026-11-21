@@ -1,0 +1,14 @@
+Care guide (dog + cat) – premium section
+
+File: index.html. It already works standalone. Please integrate it as a new screen “Guía de cuidados” inside the app.
+
+Data: all content is in the D object at the top of the script. Move it to guia.json (same structure), next to alimentos.json.
+Species: open the guide on the species of the active pet profile. If the household has both, keep the Perro/Gato switch.
+Stage: preselect it from the pet’s age. Dog: under 1 year = cachorro, over 7 = mayor. Cat: under 1 = gatito, over 10 = mayor.
+Checkmarks: they are saved in localStorage (vetta_guia). Keep that key.
+Button “Comprueba un alimento”: link it to the search/scan screen.
+Alarm tab: “Llama a tu veterinario” opens the vet phone saved in the pet profile, or the “Mi veterinario” field if it is empty.
+Premium badge: for the demo, show the guide unlocked. Only the badge marks it as premium.
+Don’t change any text without Jesús.
+
+Priority: muy deseable, after the scanner and the food search. Estimated time: 1–2 h.

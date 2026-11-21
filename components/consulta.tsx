@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { ArrowLeft, Info, LoaderCircle, PackageX, ScanBarcode, Search, WifiOff } from "lucide-react";
 import type { RespuestaError, RespuestaMedicamento } from "@/app/api/medicamento/route";
 import type { RespuestaProducto } from "@/app/api/producto/route";
@@ -21,7 +21,8 @@ type Estado =
   | { tipo: "producto"; datos: RespuestaProducto }
   | { tipo: "error"; error: RespuestaError["error"]; mensaje: string };
 
-export function Consulta() {
+/** encabezado: contenido que se muestra encima del escáner en la pantalla de inicio (p. ej. el buscador). */
+export function Consulta({ encabezado }: { encabezado?: ReactNode }) {
   const [cn, setCn] = useState("");
   const [estado, setEstado] = useState<Estado>({ tipo: "inicio" });
   const [escaneando, setEscaneando] = useState(false);
@@ -81,11 +82,12 @@ export function Consulta() {
 
   return (
     <div className="flex flex-col gap-4">
+      {encabezado}
       <Card>
         <CardHeader>
-          <CardTitle>Escanea el medicamento</CardTitle>
+          <CardTitle>O escanea el envase</CardTitle>
           <CardDescription>
-            Medicamentos y productos para mascotas. O escribe el código nacional (CN) o el código de barras.
+            Medicamentos, pipetas, piensos… También puedes escribir el código nacional (CN) o el código de barras.
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">

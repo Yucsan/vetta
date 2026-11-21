@@ -75,3 +75,14 @@
 - [x] OCR desplegado y probado con envase real en el móvil del usuario
 - [x] Resultado visible tras "Analizar ingredientes" (con y sin avisos) + desplazamiento al veredicto
 - [x] Decisión del equipo (21-nov): NO guardar ingredientes aportados por usuarios (cualquiera podría meter cualquier cosa). Los ingredientes "buenos" solo se añaden desde el panel de Supabase.
+
+## Paso 9 · Datos del equipo + diseño Vetta (21-nov)
+Decisiones: escáner sigue con AEMPS; Jesús (farmacéutico jefe) valida los datos (verde solo con revisado = true, si no "Pendiente de revisión"); datos como JSON en `data/`; login ficticio con clave; perfiles propietario / farmacéutico / veterinario (los dos últimos = misma vista).
+- [x] Bloque 1: datos del equipo en `data/` (comida 33, botiquín 27, principios vet 15, productos vet 56, mostrador 12, complementos 15 con 7 enlaces del Excel; sin columna de dosis) + docs originales en `docs/equipo/`
+- [x] Bloque 1: buscador por texto (nombre + sinónimos, sin tildes) → ficha con nivel por especie, urgencia, presentaciones, fuentes, "Pendiente de revisión"
+- [x] Bloque 1: estilo Vetta (logo, Inter, verde #12A06B, rojo #D70015, ámbar #B25000) en toda la app
+- [ ] Bloque 2: barra inferior + guía de cuidados (+ Alarma, Ayuda)
+- [ ] Bloque 3: entrada propietario / profesional (farmacéutico o veterinario) con clave
+- [ ] Bloque 4: ficha técnica CIMA / CIMAVet para profesionales
+- [ ] Bloque 5: escáner con reglas del equipo (no usar en gatos, mensajes) + unificar textos ("Peligro" vs "Peligroso")
+- [ ] Bloque 6: producto no encontrado

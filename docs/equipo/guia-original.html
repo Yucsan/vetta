@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vetta · Guía de cuidados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#12A06B;--gd:#0B7A50;--ink:#1D1D1F;--bg:#F5F5F7;--card:#FFFFFF;--mut:#6E6E73;--line:#E5E5EA;--red:#D70015;--redbg:#FFE5E8;--amb:#B25000;--ambbg:#FFF1E0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.app{max-width:480px;margin:0 auto;min-height:100vh;padding:0 16px 96px}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 4px 12px}
+.logo{display:flex;align-items:center;gap:2px;font-weight:600;font-size:24px;letter-spacing:-.03em}
+.logo svg{width:20px;height:20px}
+.badge{font-size:12px;font-weight:600;color:var(--gd);background:#E3F5EC;padding:5px 10px;border-radius:999px}
+h1{font-size:30px;font-weight:700;letter-spacing:-.03em;margin:8px 4px 16px}
+.seg{display:flex;background:#E8E8ED;border-radius:12px;padding:3px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;font:inherit;font-size:15px;font-weight:600;padding:9px;border-radius:9px;color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.chips{display:flex;gap:8px;margin-bottom:16px}
+.chips button{border:1px solid var(--line);background:var(--card);font:inherit;font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--ink)}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.help{background:var(--card);border-radius:18px;padding:16px 18px;margin-bottom:16px;border:1px solid var(--line)}
+.help h3{font-size:15px;font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between}
+.help p,.help li{font-size:14px;color:var(--mut);line-height:1.45}
+.help ul{padding-left:18px;margin-top:4px}
+.help button{border:0;background:none;color:var(--gd);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.prog{background:var(--card);border-radius:18px;padding:16px 18px;margin-bottom:16px}
+.prog-top{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:10px}
+.prog-top span{color:var(--mut);font-weight:500}
+.bar{height:8px;background:#E8E8ED;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g);border-radius:99px;transition:width .3s}
+.sec{background:var(--card);border-radius:18px;margin-bottom:12px;overflow:hidden}
+.sec-h{display:flex;align-items:center;gap:12px;padding:16px 18px;cursor:pointer;user-select:none}
+.ico{width:36px;height:36px;border-radius:10px;background:#E3F5EC;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+.sec-t{flex:1}
+.sec-t b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.sec-t small{font-size:13px;color:var(--mut)}
+.chev{color:#C7C7CC;font-size:18px;transition:transform .2s}
+.sec.open .chev{transform:rotate(90deg)}
+.items{display:none;border-top:1px solid var(--line)}
+.sec.open .items{display:block}
+.it{display:flex;gap:12px;padding:14px 18px;border-bottom:1px solid #F2F2F4}
+.it:last-child{border-bottom:0}
+.ck{width:24px;height:24px;border-radius:50%;border:2px solid #C7C7CC;flex:none;margin-top:1px;cursor:pointer;display:flex;align-items:center;justify-content:center;background:none}
+.ck.on{background:var(--g);border-color:var(--g)}
+.ck svg{width:12px;height:12px;display:none}
+.ck.on svg{display:block}
+.it-b b{display:block;font-size:15px;font-weight:600;margin-bottom:3px}
+.it-b p{font-size:14px;color:var(--mut);line-height:1.45}
+.it.done .it-b b{color:var(--mut);text-decoration:line-through}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;margin-top:6px}
+.tag.amb{background:var(--ambbg);color:var(--amb)}
+.tag.red{background:var(--redbg);color:var(--red)}
+.alarm{background:var(--card);border-radius:18px;overflow:hidden;margin-bottom:12px}
+.alarm .it{align-items:flex-start}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--red);flex:none;margin-top:6px}
+.callbtn{display:block;width:100%;border:0;background:var(--red);color:#fff;font:inherit;font-size:16px;font-weight:600;padding:16px;border-radius:14px;margin:4px 0 16px;cursor:pointer}
+.intro{font-size:15px;color:var(--mut);line-height:1.45;margin:0 4px 16px}
+.cta{display:flex;align-items:center;justify-content:space-between;background:var(--g);color:#fff;border-radius:18px;padding:16px 18px;margin:16px 0;font-weight:600;font-size:15px}
+.foot{font-size:12px;color:var(--mut);text-align:center;line-height:1.5;margin-top:20px}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+nav div{display:flex;max-width:480px;width:100%}
+nav button{flex:1;border:0;background:none;font:inherit;font-size:11px;font-weight:600;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px}
+nav button span{font-size:20px}
+nav button.on{color:var(--gd)}
+.hidden{display:none}
+.hcard{background:var(--card);border-radius:18px;padding:18px;margin-bottom:12px}
+.hcard h3{font-size:16px;font-weight:600;margin-bottom:8px}
+.hcard p,.hcard li{font-size:14px;color:var(--mut);line-height:1.5}
+.hcard ul{padding-left:18px}
+.lg{display:flex;gap:10px;align-items:center;margin-top:6px;font-size:14px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<div class="logo">vetta<svg viewBox="0 0 52 52"><path d="M6 30 L19 43 L46 10" fill="none" stroke="#12A06B" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<span class="badge">Premium</span>
+</header>
+
+<!-- GUÍA -->
+<main id="v-guia">
+<h1>Guía de cuidados</h1>
+<div class="seg" id="sp"><button data-s="perro" class="on">Perro</button><button data-s="gato">Gato</button></div>
+<div class="chips" id="st"></div>
+<div class="help" id="howto">
+<h3>¿Cómo se usa? <button id="hideHow">Entendido</button></h3>
+<ul>
+<li>Elige perro o gato y su etapa de vida.</li>
+<li>Abre cada bloque y marca lo que ya tienes hecho.</li>
+<li>Si algo te preocupa, mira la pestaña <b>Alarma</b>.</li>
+</ul>
+</div>
+<div class="prog"><div class="prog-top">Tu progreso <span id="pt">0 de 0</span></div><div class="bar"><i id="pb" style="width:0"></i></div></div>
+<div id="secs"></div>
+<div class="cta">Comprueba un alimento o medicamento <span>→</span></div>
+<p class="foot">Contenido revisado por un farmacéutico. No sustituye al veterinario: ante cualquier duda, consúltale.</p>
+</main>
+
+<!-- ALARMA -->
+<main id="v-alarma" class="hidden">
+<h1>Señales de alarma</h1>
+<p class="intro" id="alIntro"></p>
+<button class="callbtn">Llama a tu veterinario</button>
+<div class="alarm" id="al"></div>
+<p class="foot">Si no localizas a tu veterinario, acude a una clínica de urgencias 24 horas.</p>
+</main>
+
+<!-- AYUDA -->
+<main id="v-ayuda" class="hidden">
+<h1>Ayuda</h1>
+<div class="hcard"><h3>Uso diario</h3><p>Entra una vez a la semana, revisa lo pendiente de la etapa de tu mascota y marca lo que hayas hecho. Tu progreso se guarda en este dispositivo.</p></div>
+<div class="hcard"><h3>Qué significa cada color</h3>
+<div class="lg"><span class="tag amb" style="margin:0">Importante</span> Tarea clave para su salud.</div>
+<div class="lg"><span class="tag red" style="margin:0">Peligro</span> Error frecuente que puede ser grave.</div>
+<div class="lg"><span style="width:14px;height:14px;border-radius:50%;background:#12A06B;display:inline-block"></span> Hecho.</div></div>
+<div class="hcard"><h3>Primera vez</h3><ul><li>Elige perro o gato arriba.</li><li>Elige su etapa: cachorro o gatito, adulto o mayor.</li><li>Si tienes perro y gato, revisa las dos guías: lo que vale para uno no siempre vale para el otro.</li></ul></div>
+<div class="hcard"><h3>A tener en cuenta</h3><ul><li>Vetta no da dosis. Los medicamentos, siempre con indicación del veterinario.</li><li>Las vacunas obligatorias cambian según la comunidad autónoma: confirma el calendario con tu veterinario.</li><li>Ante una señal de alarma, no esperes: llama.</li></ul></div>
+</main>
+</div>
+
+<nav><div>
+<button data-v="guia" class="on"><span>◎</span>Guía</button>
+<button data-v="alarma"><span>!</span>Alarma</button>
+<button data-v="ayuda"><span>?</span>Ayuda</button>
+</div></nav>
+
+<script>
+const D = {
+perro:{
+ etapas:[["cachorro","Cachorro"],["adulto","Adulto"],["mayor","Mayor (+7 años)"]],
+ secciones:[
+  {i:"🪪",t:"Identificación y papeles",e:["cachorro","adulto","mayor"],items:[
+   {t:"Microchip y registro",d:"Es obligatorio. Comprueba que tus datos de contacto están al día en el registro de tu comunidad.",k:"amb"},
+   {t:"Cartilla o pasaporte",d:"Guárdalo con las vacunas y tratamientos anotados. Lo necesitas para viajar y en urgencias."},
+   {t:"Razas potencialmente peligrosas",d:"Si tu perro lo es, necesitas licencia, inscripción y seguro. Consulta en tu ayuntamiento."}]},
+  {i:"🩺",t:"Veterinario y vacunas",e:["cachorro","adulto","mayor"],items:[
+   {t:"Primera visita al llegar a casa",d:"El veterinario te marcará el calendario de vacunas y desparasitación.",e:["cachorro"],k:"amb"},
+   {t:"No salgas a la calle hasta que te lo diga",d:"El cachorro no está protegido hasta completar sus primeras vacunas.",e:["cachorro"]},
+   {t:"Rabia",d:"Obligatoria en muchas comunidades, como Andalucía. Tu veterinario te dice cada cuánto.",k:"amb"},
+   {t:"Revisión anual",d:"Una vez al año aunque esté bien: vacunas, peso, boca y análisis si hace falta.",e:["adulto"]},
+   {t:"Revisión cada 6 meses",d:"A partir de los 7 años, con análisis de sangre. Detecta pronto problemas de riñón, corazón o articulaciones.",e:["mayor"],k:"amb"},
+   {t:"Esterilización",d:"Habla con tu veterinario sobre si conviene y cuándo.",e:["cachorro","adulto"]}]},
+  {i:"🦟",t:"Parásitos",e:["cachorro","adulto","mayor"],items:[
+   {t:"Desparasitación interna",d:"Con la frecuencia que indique tu veterinario. Más a menudo en cachorros.",k:"amb"},
+   {t:"Pulgas y garrapatas todo el año",d:"En España hay parásitos en todas las estaciones."},
+   {t:"Leishmania",d:"La transmite un mosquito muy común en España. Pregunta por repelentes (collar o pipeta) y por la vacuna.",k:"amb"},
+   {t:"Procesionaria",d:"De enero a abril, evita pinares. Si la toca, lava con agua sin frotar y ve al veterinario.",k:"red"},
+   {t:"Si también tienes gato",d:"Nunca uses en el gato la pipeta o el collar del perro: puede ser mortal.",k:"red"}]},
+  {i:"🥣",t:"Alimentación",e:["cachorro","adulto","mayor"],items:[
+   {t:"Pienso completo para su etapa y tamaño",d:"De cachorro, adulto o senior. Cambia de pienso poco a poco, en una semana."},
+   {t:"Agua fresca siempre",d:"Cambia el agua a diario y lava el cuenco."},
+   {t:"Premios con medida",d:"Que no superen el 10 % de lo que come al día."},
+   {t:"Comida de la mesa: compruébala antes",d:"Cebolla, ajo, chocolate, uvas, huesos cocinados y guisos son los errores más frecuentes.",k:"red"},
+   {t:"Controla su peso",d:"Debes notar las costillas al tocarlo, sin verlas."},
+   {t:"No hagas ejercicio intenso justo después de comer",d:"En perros grandes aumenta el riesgo de torsión de estómago."}]},
+  {i:"🫧",t:"Higiene",e:["cachorro","adulto","mayor"],items:[
+   {t:"Dientes",d:"Cepíllalos con pasta para perros. Nunca uses pasta de personas."},
+   {t:"Baño",d:"Solo cuando haga falta y con champú para perros."},
+   {t:"Uñas y oídos",d:"Revísalos cada semana. Si huelen mal o se rasca, al veterinario."},
+   {t:"Espigas",d:"En primavera y verano revisa patas, oídos y nariz después de cada paseo.",k:"amb"}]},
+  {i:"🐾",t:"Ejercicio y educación",e:["cachorro","adulto","mayor"],items:[
+   {t:"Socialización",d:"Antes de los 4 meses: personas, ruidos y otros perros, siempre de forma tranquila y con el visto bueno del veterinario.",e:["cachorro"],k:"amb"},
+   {t:"Paseos diarios",d:"Varios al día, adaptados a su edad y raza."},
+   {t:"Juego mental",d:"Juguetes de olfato o rompecabezas para que no se aburra."},
+   {t:"Calor",d:"Nunca lo dejes en el coche. En verano pasea a primera o última hora: el asfalto quema.",k:"red"}]},
+  {i:"🧓",t:"Perro mayor",e:["mayor"],items:[
+   {t:"Movilidad",d:"Rampas, suelos que no resbalen y una cama cómoda."},
+   {t:"Cambios de conducta",d:"Desorientación, bebe más o adelgaza: coméntalo en la revisión."},
+   {t:"Complementos",d:"Para articulaciones, solo con criterio del veterinario o del farmacéutico."}]}
+ ],
+ alarmaIntro:"Si tu perro tiene alguno de estos signos, llama ya a tu veterinario.",
+ alarma:[
+  ["Abdomen hinchado y arcadas sin vomitar","Puede ser una torsión de estómago. Es una urgencia."],
+  ["Le cuesta respirar","Respira con esfuerzo o tiene las encías azuladas."],
+  ["Convulsiones o se desmaya",""],
+  ["Ha comido algo tóxico","Chocolate, uvas, xilitol (chicles), medicamentos o veneno. Lleva el envase."],
+  ["Golpe de calor","Jadeo muy intenso, babeo y debilidad tras calor."],
+  ["Sangre en vómito, heces u orina",""],
+  ["Ha tocado una procesionaria","Lengua o boca inflamadas."],
+  ["No puede orinar o no se levanta",""]
+ ]
+},
+gato:{
+ etapas:[["cachorro","Gatito"],["adulto","Adulto"],["mayor","Mayor (+10 años)"]],
+ secciones:[
+  {i:"🪪",t:"Identificación y papeles",e:["cachorro","adulto","mayor"],items:[
+   {t:"Microchip y registro",d:"También es obligatorio en gatos, aunque no salgan de casa.",k:"amb"},
+   {t:"Cartilla o pasaporte",d:"Guárdalo con las vacunas y tratamientos anotados."}]},
+  {i:"🩺",t:"Veterinario y vacunas",e:["cachorro","adulto","mayor"],items:[
+   {t:"Primera visita al llegar a casa",d:"El veterinario te marcará el calendario de vacunas y desparasitación.",e:["cachorro"],k:"amb"},
+   {t:"Gato de interior también se vacuna",d:"Los virus pueden entrar en casa con la ropa y los zapatos."},
+   {t:"Rabia",d:"Obligatoria en algunas comunidades, como Andalucía. Confirma con tu veterinario."},
+   {t:"Revisión anual",d:"Aunque parezca sano: los gatos esconden muy bien el dolor.",e:["adulto"],k:"amb"},
+   {t:"Revisión cada 6 meses con análisis",d:"A partir de los 10 años: riñón, tiroides y tensión.",e:["mayor"],k:"amb"},
+   {t:"Esterilización",d:"Pregunta a tu veterinario cuándo hacerla. Después, vigila su peso.",e:["cachorro","adulto"]}]},
+  {i:"🦟",t:"Parásitos",e:["cachorro","adulto","mayor"],items:[
+   {t:"Desparasitación interna",d:"Aunque no salga de casa, con la frecuencia que indique tu veterinario."},
+   {t:"Pulgas",d:"Usa solo productos específicos para gatos."},
+   {t:"Nunca uses productos de perro",d:"Muchas pipetas de perro llevan permetrina: es mortal para el gato.",k:"red"}]},
+  {i:"🥣",t:"Alimentación",e:["cachorro","adulto","mayor"],items:[
+   {t:"Comida completa para gatos",d:"Nunca pienso de perro: le faltan nutrientes que el gato necesita, como la taurina.",k:"amb"},
+   {t:"Que beba más",d:"Muchos gatos beben poco. La comida húmeda o una fuente de agua ayudan."},
+   {t:"Leche, no",d:"La mayoría de los gatos adultos no tolera la lactosa."},
+   {t:"Comida de la mesa: compruébala antes",d:"Cebolla, ajo, guisos, chocolate y pescado crudo frecuente son los errores más comunes.",k:"red"},
+   {t:"Vigila el sobrepeso",d:"Sobre todo si está esterilizado."}]},
+  {i:"📦",t:"Arenero",e:["cachorro","adulto","mayor"],items:[
+   {t:"Un arenero por gato y uno más",d:"En un sitio tranquilo y lejos de su comida."},
+   {t:"Límpialo a diario",d:"Si está sucio, puede hacer sus necesidades fuera."},
+   {t:"Fíjate en los cambios",d:"Si orina más, menos o fuera del arenero, coméntalo al veterinario.",k:"amb"}]},
+  {i:"🧶",t:"Casa y juego",e:["cachorro","adulto","mayor"],items:[
+   {t:"Rascador y alturas",d:"Necesita rascar y subirse a sitios altos."},
+   {t:"Juego diario",d:"Dos ratos cortos al día con cañas o pelotas."},
+   {t:"Ventanas y balcones con red",d:"Las caídas desde ventanas son muy frecuentes.",k:"red"},
+   {t:"Lirios fuera de casa",d:"Toda la planta es mortal para el gato, incluso el polen o el agua del jarrón.",k:"red"}]},
+  {i:"🫧",t:"Higiene",e:["cachorro","adulto","mayor"],items:[
+   {t:"Cepillado",d:"Semanal; a diario si tiene el pelo largo, para evitar bolas de pelo."},
+   {t:"Uñas y dientes",d:"Revísalos cada mes. El mal aliento no es normal."}]},
+  {i:"🧓",t:"Gato mayor",e:["mayor"],items:[
+   {t:"Accesos fáciles",d:"Arenero de borde bajo y escalones para llegar a sus sitios."},
+   {t:"Bebe más o adelgaza",d:"Puede ser un problema de riñón o de tiroides: ve al veterinario.",k:"amb"}]}
+ ],
+ alarmaIntro:"Si tu gato tiene alguno de estos signos, llama ya a tu veterinario.",
+ alarma:[
+  ["Entra al arenero y no orina","Sobre todo en machos: puede ser una obstrucción. Es una urgencia."],
+  ["Respira con la boca abierta","En el gato nunca es normal."],
+  ["Lleva más de 24 horas sin comer",""],
+  ["Ha comido algo tóxico","Lirios, paracetamol u otros medicamentos, pipeta de perro. Lleva el envase."],
+  ["Vómitos repetidos o con sangre",""],
+  ["Se esconde y no se mueve","Puede ser dolor."],
+  ["Convulsiones o se desmaya",""],
+  ["Patas traseras paralizadas o frías",""]
+ ]
+}};
+
+let S = {sp:"perro", st:"cachorro", v:"guia"};
+let done = {};
+try { done = JSON.parse(localStorage.getItem("vetta_guia") || "{}"); } catch(e) {}
+function save(){ try { localStorage.setItem("vetta_guia", JSON.stringify(done)); } catch(e) {} }
+try { if (localStorage.getItem("vetta_howto") === "0") document.getElementById("howto").style.display = "none"; } catch(e) {}
+
+const tick = '<svg viewBox="0 0 52 52"><path d="M6 30 L19 43 L46 10" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function render(){
+ const d = D[S.sp];
+ document.querySelectorAll("#sp button").forEach(b => b.classList.toggle("on", b.dataset.s === S.sp));
+ document.getElementById("st").innerHTML = d.etapas.map(([k,l]) => `<button data-e="${k}" class="${k===S.st?'on':''}">${l}</button>`).join("");
+ let total = 0, hechos = 0, html = "";
+ d.secciones.filter(s => s.e.includes(S.st)).forEach((s, si) => {
+  const its = s.items.filter(it => !it.e || it.e.includes(S.st));
+  let n = 0;
+  const ih = its.map(it => {
+   const key = S.sp + "|" + s.t + "|" + it.t;
+   const on = !!done[key]; total++; if (on) { hechos++; n++; }
+   const tag = it.k === "red" ? '<span class="tag red">Peligro</span>' : it.k === "amb" ? '<span class="tag amb">Importante</span>' : "";
+   return `<div class="it ${on?'done':''}"><button class="ck ${on?'on':''}" data-k="${key}" aria-label="Marcar como hecho">${tick}</button><div class="it-b"><b>${it.t}</b><p>${it.d}</p>${tag}</div></div>`;
+  }).join("");
+  html += `<div class="sec" data-i="${si}"><div class="sec-h"><div class="ico">${s.i}</div><div class="sec-t"><b>${s.t}</b><small>${n} de ${its.length} hechos</small></div><span class="chev">›</span></div><div class="items">${ih}</div></div>`;
+ });
+ const open = [...document.querySelectorAll(".sec.open")].map(e => e.dataset.i);
+ document.getElementById("secs").innerHTML = html;
+ open.forEach(i => { const e = document.querySelector(`.sec[data-i="${i}"]`); if (e) e.classList.add("open"); });
+ document.getElementById("pt").textContent = `${hechos} de ${total}`;
+ document.getElementById("pb").style.width = total ? (100*hechos/total) + "%" : "0";
+ document.getElementById("alIntro").textContent = d.alarmaIntro;
+ document.getElementById("al").innerHTML = d.alarma.map(([t,x]) => `<div class="it"><span class="dot"></span><div class="it-b"><b>${t}</b>${x?`<p>${x}</p>`:""}</div></div>`).join("");
+ ["guia","alarma","ayuda"].forEach(v => document.getElementById("v-"+v).classList.toggle("hidden", v !== S.v));
+ document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.v === S.v));
+}
+
+document.addEventListener("click", e => {
+ const sp = e.target.closest("#sp button"); if (sp) { S.sp = sp.dataset.s; document.querySelectorAll(".sec.open").forEach(x=>x.classList.remove("open")); render(); return; }
+ const st = e.target.closest("#st button"); if (st) { S.st = st.dataset.e; render(); return; }
+ const ck = e.target.closest(".ck"); if (ck) { const k = ck.dataset.k; if (done[k]) delete done[k]; else done[k] = 1; save(); render(); return; }
+ const sh = e.target.closest(".sec-h"); if (sh) { sh.parentElement.classList.toggle("open"); return; }
+ const nv = e.target.closest("nav button"); if (nv) { S.v = nv.dataset.v; render(); window.scrollTo(0,0); return; }
+ if (e.target.id === "hideHow") { document.getElementById("howto").style.display = "none"; try { localStorage.setItem("vetta_howto","0"); } catch(x) {} }
+});
+render();
+</script>
+</body>
+</html>

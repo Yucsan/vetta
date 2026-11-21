@@ -1,28 +1,29 @@
 import { Cat, CircleCheck, CircleX, Dog, ShieldPlus, TriangleAlert } from "lucide-react";
 import type { Color, Especie, ResultadoEspecie } from "@/lib/semaforo";
 import { cn } from "@/lib/utils";
+import { CAJA, PUNTO_COLOR } from "@/components/colores";
 
 const ESTILO: Record<Color, { caja: string; icono: typeof CircleCheck; texto: string; sub: string }> = {
   verde: {
-    caja: "bg-emerald-50 border-emerald-600 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100",
+    caja: CAJA.verde,
     icono: CircleCheck,
     texto: "Seguro",
-    sub: "Revisado por veterinario",
+    sub: "Revisado por el farmacéutico de Vetta",
   },
   azul: {
-    caja: "bg-sky-50 border-sky-600 text-sky-950 dark:bg-sky-950 dark:text-sky-100",
+    caja: CAJA.azul,
     icono: ShieldPlus,
     texto: "Medicamento veterinario",
     sub: "", // se rellena con la especie
   },
   ambar: {
-    caja: "bg-amber-50 border-amber-500 text-amber-950 dark:bg-amber-950 dark:text-amber-100",
+    caja: CAJA.ambar,
     icono: TriangleAlert,
     texto: "Consulta a tu veterinario",
     sub: "No tenemos datos revisados suficientes",
   },
   rojo: {
-    caja: "bg-red-50 border-red-600 text-red-900 dark:bg-red-950 dark:text-red-100",
+    caja: CAJA.rojo,
     icono: CircleX,
     texto: "Peligroso",
     sub: "No se lo des sin hablar con tu veterinario",
@@ -50,7 +51,7 @@ export function Semaforo({ especie, resultado }: { especie: Especie; resultado: 
         </div>
       </div>
       {resultado.avisos.map((a) => (
-        <p key={a.excipiente} className="flex items-start gap-1.5 rounded-lg bg-white/60 p-2 text-sm dark:bg-black/20">
+        <p key={a.excipiente} className="flex items-start gap-1.5 rounded-lg bg-white/70 p-2 text-sm">
           <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
           <span>
             Contiene <strong className="capitalize">{a.excipiente.toLowerCase()}</strong>, tóxico para{" "}
@@ -62,9 +63,4 @@ export function Semaforo({ especie, resultado }: { especie: Especie; resultado: 
   );
 }
 
-export const PUNTO: Record<Color, string> = {
-  verde: "bg-emerald-600",
-  azul: "bg-sky-600",
-  ambar: "bg-amber-500",
-  rojo: "bg-red-600",
-};
+export const PUNTO: Record<Color, string> = PUNTO_COLOR;

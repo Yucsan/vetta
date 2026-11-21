@@ -1,0 +1,1296 @@
+[
+ {
+  "id": "advantix_x_4",
+  "ean": null,
+  "nombre": "Advantix perros hasta 4 kg",
+  "marca": "Advantix",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": null,
+  "peso_max_kg": 4,
+  "principios_activos": [
+   "imidacloprid",
+   "permetrina"
+  ],
+  "no_usar_en_gatos": true,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "CIMA Vet",
+  "url_fuente": "https://cimavet.aemps.es/cimavet/pdfs/es/p/1553+ESP/P_1553+ESP.pdf",
+  "verificado": true
+ },
+ {
+  "id": "advantix_4_10",
+  "ean": null,
+  "nombre": "Advantix perros 4–10 kg",
+  "marca": "Advantix",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 4,
+  "peso_max_kg": 10,
+  "principios_activos": [
+   "imidacloprid",
+   "permetrina"
+  ],
+  "no_usar_en_gatos": true,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "CIMA Vet",
+  "url_fuente": "https://cimavet.aemps.es/cimavet/pdfs/es/p/1553+ESP/P_1553+ESP.pdf",
+  "verificado": true
+ },
+ {
+  "id": "advantix_10_25",
+  "ean": null,
+  "nombre": "Advantix perros 10–25 kg",
+  "marca": "Advantix",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 10,
+  "peso_max_kg": 25,
+  "principios_activos": [
+   "imidacloprid",
+   "permetrina"
+  ],
+  "no_usar_en_gatos": true,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "CIMA Vet",
+  "url_fuente": "https://cimavet.aemps.es/cimavet/pdfs/es/p/1553+ESP/P_1553+ESP.pdf",
+  "verificado": true
+ },
+ {
+  "id": "advantix_25_40",
+  "ean": null,
+  "nombre": "Advantix perros 25–40 kg",
+  "marca": "Advantix",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 25,
+  "peso_max_kg": 40,
+  "principios_activos": [
+   "imidacloprid",
+   "permetrina"
+  ],
+  "no_usar_en_gatos": true,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "CIMA Vet",
+  "url_fuente": "https://cimavet.aemps.es/cimavet/pdfs/es/p/1553+ESP/P_1553+ESP.pdf",
+  "verificado": true
+ },
+ {
+  "id": "advantix_40_60",
+  "ean": null,
+  "nombre": "Advantix perros 40–60 kg",
+  "marca": "Advantix",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 40,
+  "peso_max_kg": 60,
+  "principios_activos": [
+   "imidacloprid",
+   "permetrina"
+  ],
+  "no_usar_en_gatos": true,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "CIMA Vet",
+  "url_fuente": "https://cimavet.aemps.es/cimavet/pdfs/es/p/1553+ESP/P_1553+ESP.pdf",
+  "verificado": true
+ },
+ {
+  "id": "vectra3d_1_5_4",
+  "ean": null,
+  "nombre": "Vectra 3D perros 1.5–4 kg",
+  "marca": "Vectra 3D",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 1.5,
+  "peso_max_kg": 4,
+  "principios_activos": [
+   "dinotefurano",
+   "piriproxifeno",
+   "permetrina"
+  ],
+  "no_usar_en_gatos": true,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/es/600000000151",
+  "verificado": true
+ },
+ {
+  "id": "vectra3d_4_10",
+  "ean": null,
+  "nombre": "Vectra 3D perros 4–10 kg",
+  "marca": "Vectra 3D",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 4,
+  "peso_max_kg": 10,
+  "principios_activos": [
+   "dinotefurano",
+   "piriproxifeno",
+   "permetrina"
+  ],
+  "no_usar_en_gatos": true,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/es/600000000151",
+  "verificado": true
+ },
+ {
+  "id": "vectra3d_10_25",
+  "ean": null,
+  "nombre": "Vectra 3D perros 10–25 kg",
+  "marca": "Vectra 3D",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 10,
+  "peso_max_kg": 25,
+  "principios_activos": [
+   "dinotefurano",
+   "piriproxifeno",
+   "permetrina"
+  ],
+  "no_usar_en_gatos": true,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/es/600000000151",
+  "verificado": true
+ },
+ {
+  "id": "vectra3d_25_40",
+  "ean": null,
+  "nombre": "Vectra 3D perros 25–40 kg",
+  "marca": "Vectra 3D",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 25,
+  "peso_max_kg": 40,
+  "principios_activos": [
+   "dinotefurano",
+   "piriproxifeno",
+   "permetrina"
+  ],
+  "no_usar_en_gatos": true,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/es/600000000151",
+  "verificado": true
+ },
+ {
+  "id": "vectra3d_40_x",
+  "ean": null,
+  "nombre": "Vectra 3D perros más de 40 kg",
+  "marca": "Vectra 3D",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 40,
+  "peso_max_kg": null,
+  "principios_activos": [
+   "dinotefurano",
+   "piriproxifeno",
+   "permetrina"
+  ],
+  "no_usar_en_gatos": true,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/es/600000000151",
+  "verificado": true
+ },
+ {
+  "id": "triact_2_5",
+  "ean": null,
+  "nombre": "Frontline Tri-Act perros 2–5 kg",
+  "marca": "Frontline Tri-Act",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 2,
+  "peso_max_kg": 5,
+  "principios_activos": [
+   "fipronil",
+   "permetrina"
+  ],
+  "no_usar_en_gatos": true,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "CIMA Vet",
+  "url_fuente": "https://cimavet.aemps.es/cimavet/pdfs/es/p/3090+ESP/P_3090+ESP.pdf",
+  "verificado": true
+ },
+ {
+  "id": "triact_5_10",
+  "ean": null,
+  "nombre": "Frontline Tri-Act perros 5–10 kg",
+  "marca": "Frontline Tri-Act",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 5,
+  "peso_max_kg": 10,
+  "principios_activos": [
+   "fipronil",
+   "permetrina"
+  ],
+  "no_usar_en_gatos": true,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "CIMA Vet",
+  "url_fuente": "https://cimavet.aemps.es/cimavet/pdfs/es/p/3090+ESP/P_3090+ESP.pdf",
+  "verificado": true
+ },
+ {
+  "id": "triact_10_20",
+  "ean": null,
+  "nombre": "Frontline Tri-Act perros 10–20 kg",
+  "marca": "Frontline Tri-Act",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 10,
+  "peso_max_kg": 20,
+  "principios_activos": [
+   "fipronil",
+   "permetrina"
+  ],
+  "no_usar_en_gatos": true,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "CIMA Vet",
+  "url_fuente": "https://cimavet.aemps.es/cimavet/pdfs/es/p/3090+ESP/P_3090+ESP.pdf",
+  "verificado": true
+ },
+ {
+  "id": "triact_20_40",
+  "ean": null,
+  "nombre": "Frontline Tri-Act perros 20–40 kg",
+  "marca": "Frontline Tri-Act",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 20,
+  "peso_max_kg": 40,
+  "principios_activos": [
+   "fipronil",
+   "permetrina"
+  ],
+  "no_usar_en_gatos": true,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "CIMA Vet",
+  "url_fuente": "https://cimavet.aemps.es/cimavet/pdfs/es/p/3090+ESP/P_3090+ESP.pdf",
+  "verificado": true
+ },
+ {
+  "id": "triact_40_60",
+  "ean": null,
+  "nombre": "Frontline Tri-Act perros 40–60 kg",
+  "marca": "Frontline Tri-Act",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 40,
+  "peso_max_kg": 60,
+  "principios_activos": [
+   "fipronil",
+   "permetrina"
+  ],
+  "no_usar_en_gatos": true,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "CIMA Vet",
+  "url_fuente": "https://cimavet.aemps.es/cimavet/pdfs/es/p/3090+ESP/P_3090+ESP.pdf",
+  "verificado": true
+ },
+ {
+  "id": "scalibor_peq",
+  "ean": null,
+  "nombre": "Scalibor collar razas pequeñas (48 cm)",
+  "marca": "Scalibor",
+  "forma": "collar",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": null,
+  "peso_max_kg": null,
+  "principios_activos": [
+   "deltametrina"
+  ],
+  "no_usar_en_gatos": true,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "CIMA Vet",
+  "url_fuente": "https://cimavet.aemps.es/cimavet/pdfs/es/ft/1326 ESP/1326 ESP.pdf",
+  "verificado": true
+ },
+ {
+  "id": "scalibor_gra",
+  "ean": null,
+  "nombre": "Scalibor collar razas medianas y grandes (65 cm)",
+  "marca": "Scalibor",
+  "forma": "collar",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": null,
+  "peso_max_kg": null,
+  "principios_activos": [
+   "deltametrina"
+  ],
+  "no_usar_en_gatos": true,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "CIMA Vet",
+  "url_fuente": "https://cimavet.aemps.es/cimavet/pdfs/es/p/4229%2BESP/P_4229%2BESP.pdf",
+  "verificado": true
+ },
+ {
+  "id": "combo_perro_2_10",
+  "ean": null,
+  "nombre": "Frontline Combo perros 2–10 kg",
+  "marca": "Frontline Combo",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 2,
+  "peso_max_kg": 10,
+  "principios_activos": [
+   "fipronil",
+   "metopreno"
+  ],
+  "no_usar_en_gatos": true,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/es/600000042554",
+  "verificado": true,
+  "nota": "Versión de perro: no usar en gatos ni hurones (sobredosificación)."
+ },
+ {
+  "id": "combo_perro_10_20",
+  "ean": null,
+  "nombre": "Frontline Combo perros 10–20 kg",
+  "marca": "Frontline Combo",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 10,
+  "peso_max_kg": 20,
+  "principios_activos": [
+   "fipronil",
+   "metopreno"
+  ],
+  "no_usar_en_gatos": true,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/es/600000042554",
+  "verificado": true,
+  "nota": "Versión de perro: no usar en gatos ni hurones (sobredosificación)."
+ },
+ {
+  "id": "combo_perro_20_40",
+  "ean": null,
+  "nombre": "Frontline Combo perros 20–40 kg",
+  "marca": "Frontline Combo",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 20,
+  "peso_max_kg": 40,
+  "principios_activos": [
+   "fipronil",
+   "metopreno"
+  ],
+  "no_usar_en_gatos": true,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/es/600000042554",
+  "verificado": true,
+  "nota": "Versión de perro: no usar en gatos ni hurones (sobredosificación)."
+ },
+ {
+  "id": "combo_perro_40_60",
+  "ean": null,
+  "nombre": "Frontline Combo perros 40–60 kg",
+  "marca": "Frontline Combo",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 40,
+  "peso_max_kg": 60,
+  "principios_activos": [
+   "fipronil",
+   "metopreno"
+  ],
+  "no_usar_en_gatos": true,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/es/600000042554",
+  "verificado": true,
+  "nota": "Versión de perro: no usar en gatos ni hurones (sobredosificación)."
+ },
+ {
+  "id": "combo_gato",
+  "ean": null,
+  "nombre": "Frontline Combo gatos",
+  "marca": "Frontline Combo",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "gato"
+  ],
+  "peso_min_kg": null,
+  "peso_max_kg": null,
+  "principios_activos": [
+   "fipronil",
+   "metopreno"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "CIMA Vet",
+  "url_fuente": "https://cimavet.aemps.es/cimavet/pdfs/es/ft/1538 ESP/1538 ESP.pdf",
+  "verificado": true
+ },
+ {
+  "id": "advocate_perro_x_4",
+  "ean": null,
+  "nombre": "Advocate perros hasta 4 kg",
+  "marca": "Advocate",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": null,
+  "peso_max_kg": 4,
+  "principios_activos": [
+   "imidacloprid",
+   "moxidectina"
+  ],
+  "no_usar_en_gatos": true,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "Ficha técnica (Elanco/UPD)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/es/documents/download/fe149bd8-d7a4-4507-ad76-e9e53d8a66b5",
+  "verificado": true,
+  "nota": "Más de 40 kg: combinación de pipetas según veterinario. La versión de perro no se usa en gatos."
+ },
+ {
+  "id": "advocate_perro_4_10",
+  "ean": null,
+  "nombre": "Advocate perros 4–10 kg",
+  "marca": "Advocate",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 4,
+  "peso_max_kg": 10,
+  "principios_activos": [
+   "imidacloprid",
+   "moxidectina"
+  ],
+  "no_usar_en_gatos": true,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "Ficha técnica (Elanco/UPD)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/es/documents/download/fe149bd8-d7a4-4507-ad76-e9e53d8a66b5",
+  "verificado": true,
+  "nota": "Más de 40 kg: combinación de pipetas según veterinario. La versión de perro no se usa en gatos."
+ },
+ {
+  "id": "advocate_perro_10_25",
+  "ean": null,
+  "nombre": "Advocate perros 10–25 kg",
+  "marca": "Advocate",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 10,
+  "peso_max_kg": 25,
+  "principios_activos": [
+   "imidacloprid",
+   "moxidectina"
+  ],
+  "no_usar_en_gatos": true,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "Ficha técnica (Elanco/UPD)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/es/documents/download/fe149bd8-d7a4-4507-ad76-e9e53d8a66b5",
+  "verificado": true,
+  "nota": "Más de 40 kg: combinación de pipetas según veterinario. La versión de perro no se usa en gatos."
+ },
+ {
+  "id": "advocate_perro_25_40",
+  "ean": null,
+  "nombre": "Advocate perros 25–40 kg",
+  "marca": "Advocate",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 25,
+  "peso_max_kg": 40,
+  "principios_activos": [
+   "imidacloprid",
+   "moxidectina"
+  ],
+  "no_usar_en_gatos": true,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "Ficha técnica (Elanco/UPD)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/es/documents/download/fe149bd8-d7a4-4507-ad76-e9e53d8a66b5",
+  "verificado": true,
+  "nota": "Más de 40 kg: combinación de pipetas según veterinario. La versión de perro no se usa en gatos."
+ },
+ {
+  "id": "advocate_gato_x_4",
+  "ean": null,
+  "nombre": "Advocate gatos hasta 4 kg",
+  "marca": "Advocate",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "gato"
+  ],
+  "peso_min_kg": null,
+  "peso_max_kg": 4,
+  "principios_activos": [
+   "imidacloprid",
+   "moxidectina"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/es/documents/download/fe149bd8-d7a4-4507-ad76-e9e53d8a66b5",
+  "verificado": true,
+  "nota": "La versión de gato no se usa en perros."
+ },
+ {
+  "id": "advocate_gato_4_8",
+  "ean": null,
+  "nombre": "Advocate gatos 4–8 kg",
+  "marca": "Advocate",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "gato"
+  ],
+  "peso_min_kg": 4,
+  "peso_max_kg": 8,
+  "principios_activos": [
+   "imidacloprid",
+   "moxidectina"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/es/documents/download/fe149bd8-d7a4-4507-ad76-e9e53d8a66b5",
+  "verificado": true,
+  "nota": "La versión de gato no se usa en perros."
+ },
+ {
+  "id": "seresto_peq_x_8",
+  "ean": null,
+  "nombre": "Seresto collar gatos y perros hasta 8 kg",
+  "marca": "Seresto",
+  "forma": "collar",
+  "tipo": "medicamento",
+  "especies": [
+   "gato",
+   "perro"
+  ],
+  "peso_min_kg": null,
+  "peso_max_kg": 8,
+  "principios_activos": [
+   "imidacloprid",
+   "flumetrina"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/es/600000063267",
+  "verificado": true
+ },
+ {
+  "id": "seresto_gra_8_x",
+  "ean": null,
+  "nombre": "Seresto collar perros más de 8 kg",
+  "marca": "Seresto",
+  "forma": "collar",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 8,
+  "peso_max_kg": null,
+  "principios_activos": [
+   "imidacloprid",
+   "flumetrina"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/es/600000061350",
+  "verificado": true
+ },
+ {
+  "id": "bravecto_perro_2_4_5",
+  "ean": null,
+  "nombre": "Bravecto spot-on perros 2–4.5 kg",
+  "marca": "Bravecto",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 2,
+  "peso_max_kg": 4.5,
+  "principios_activos": [
+   "fluralaner"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/es/node/195694/printable/pdf",
+  "verificado": true,
+  "nota": "Bandas de peso tomadas de la ficha de Bravecto; confirmar en la caja."
+ },
+ {
+  "id": "bravecto_perro_4_5_10",
+  "ean": null,
+  "nombre": "Bravecto spot-on perros 4.5–10 kg",
+  "marca": "Bravecto",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 4.5,
+  "peso_max_kg": 10,
+  "principios_activos": [
+   "fluralaner"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/es/node/195694/printable/pdf",
+  "verificado": true,
+  "nota": "Bandas de peso tomadas de la ficha de Bravecto; confirmar en la caja."
+ },
+ {
+  "id": "bravecto_perro_10_20",
+  "ean": null,
+  "nombre": "Bravecto spot-on perros 10–20 kg",
+  "marca": "Bravecto",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 10,
+  "peso_max_kg": 20,
+  "principios_activos": [
+   "fluralaner"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/es/node/195694/printable/pdf",
+  "verificado": true,
+  "nota": "Bandas de peso tomadas de la ficha de Bravecto; confirmar en la caja."
+ },
+ {
+  "id": "bravecto_perro_20_40",
+  "ean": null,
+  "nombre": "Bravecto spot-on perros 20–40 kg",
+  "marca": "Bravecto",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 20,
+  "peso_max_kg": 40,
+  "principios_activos": [
+   "fluralaner"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/es/node/195694/printable/pdf",
+  "verificado": true,
+  "nota": "Bandas de peso tomadas de la ficha de Bravecto; confirmar en la caja."
+ },
+ {
+  "id": "bravecto_perro_40_56",
+  "ean": null,
+  "nombre": "Bravecto spot-on perros 40–56 kg",
+  "marca": "Bravecto",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 40,
+  "peso_max_kg": 56,
+  "principios_activos": [
+   "fluralaner"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/es/node/195694/printable/pdf",
+  "verificado": true,
+  "nota": "Bandas de peso tomadas de la ficha de Bravecto; confirmar en la caja."
+ },
+ {
+  "id": "bravecto_gato_1_2_2_8",
+  "ean": null,
+  "nombre": "Bravecto spot-on gatos 1.2–2.8 kg",
+  "marca": "Bravecto",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "gato"
+  ],
+  "peso_min_kg": 1.2,
+  "peso_max_kg": 2.8,
+  "principios_activos": [
+   "fluralaner"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/es/node/196243/printable/pdf",
+  "verificado": true,
+  "nota": "Bandas de peso tomadas de la ficha de Bravecto; confirmar en la caja."
+ },
+ {
+  "id": "bravecto_gato_2_8_6_25",
+  "ean": null,
+  "nombre": "Bravecto spot-on gatos 2.8–6.25 kg",
+  "marca": "Bravecto",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "gato"
+  ],
+  "peso_min_kg": 2.8,
+  "peso_max_kg": 6.25,
+  "principios_activos": [
+   "fluralaner"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/es/node/196243/printable/pdf",
+  "verificado": true,
+  "nota": "Bandas de peso tomadas de la ficha de Bravecto; confirmar en la caja."
+ },
+ {
+  "id": "bravecto_gato_6_25_12_5",
+  "ean": null,
+  "nombre": "Bravecto spot-on gatos 6.25–12.5 kg",
+  "marca": "Bravecto",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "gato"
+  ],
+  "peso_min_kg": 6.25,
+  "peso_max_kg": 12.5,
+  "principios_activos": [
+   "fluralaner"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/es/node/196243/printable/pdf",
+  "verificado": true,
+  "nota": "Bandas de peso tomadas de la ficha de Bravecto; confirmar en la caja."
+ },
+ {
+  "id": "bravectoplus_gato_1_2_2_8",
+  "ean": null,
+  "nombre": "Bravecto Plus gatos 1.2–2.8 kg",
+  "marca": "Bravecto Plus",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "gato"
+  ],
+  "peso_min_kg": 1.2,
+  "peso_max_kg": 2.8,
+  "principios_activos": [
+   "fluralaner",
+   "moxidectina"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://www.ema.europa.eu/es/documents/product-information/bravecto-plus-epar-product-information_es.pdf",
+  "verificado": true
+ },
+ {
+  "id": "bravectoplus_gato_2_8_6_25",
+  "ean": null,
+  "nombre": "Bravecto Plus gatos 2.8–6.25 kg",
+  "marca": "Bravecto Plus",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "gato"
+  ],
+  "peso_min_kg": 2.8,
+  "peso_max_kg": 6.25,
+  "principios_activos": [
+   "fluralaner",
+   "moxidectina"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://www.ema.europa.eu/es/documents/product-information/bravecto-plus-epar-product-information_es.pdf",
+  "verificado": true
+ },
+ {
+  "id": "bravectoplus_gato_6_25_12_5",
+  "ean": null,
+  "nombre": "Bravecto Plus gatos 6.25–12.5 kg",
+  "marca": "Bravecto Plus",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "gato"
+  ],
+  "peso_min_kg": 6.25,
+  "peso_max_kg": 12.5,
+  "principios_activos": [
+   "fluralaner",
+   "moxidectina"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://www.ema.europa.eu/es/documents/product-information/bravecto-plus-epar-product-information_es.pdf",
+  "verificado": true
+ },
+ {
+  "id": "effipro_perro",
+  "ean": null,
+  "nombre": "Effipro perros",
+  "marca": "Effipro",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": null,
+  "peso_max_kg": null,
+  "principios_activos": [
+   "fipronil"
+  ],
+  "no_usar_en_gatos": true,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "CIMA Vet",
+  "url_fuente": "https://cimavet.aemps.es/cimavet/pdfs/es/p/2024+ESP/P_2024+ESP.pdf",
+  "verificado": true,
+  "nota": "Presentaciones pequeños, medianos, grandes y muy grandes. Desarrollado para perros: no administrar a gatos."
+ },
+ {
+  "id": "effipro_gato",
+  "ean": null,
+  "nombre": "Effipro gatos",
+  "marca": "Effipro",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "gato"
+  ],
+  "peso_min_kg": null,
+  "peso_max_kg": null,
+  "principios_activos": [
+   "fipronil"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "CIMA Vet",
+  "url_fuente": "https://cimavet.aemps.es/cimavet/pdfs/es/ft/2017+ESP/FT_2017+ESP.pdf",
+  "verificado": true
+ },
+ {
+  "id": "effipro_spray",
+  "ean": null,
+  "nombre": "Effipro spray gatos y perros",
+  "marca": "Effipro",
+  "forma": "spray",
+  "tipo": "medicamento",
+  "especies": [
+   "gato",
+   "perro"
+  ],
+  "peso_min_kg": null,
+  "peso_max_kg": null,
+  "principios_activos": [
+   "fipronil"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/es/600000028556",
+  "verificado": true
+ },
+ {
+  "id": "effiproduo_gato",
+  "ean": null,
+  "nombre": "Effipro Duo gatos",
+  "marca": "Effipro Duo",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "gato"
+  ],
+  "peso_min_kg": null,
+  "peso_max_kg": null,
+  "principios_activos": [
+   "fipronil",
+   "piriproxifeno"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "CIMA Vet",
+  "url_fuente": "https://cimavet.aemps.es/cimavet/pdfs/es/ft/3294%20ESP/3294_ESP_ft.pdf",
+  "verificado": true
+ },
+ {
+  "id": "stronghold15_x_2_5",
+  "ean": null,
+  "nombre": "Stronghold 15 mg gatos y perros hasta 2.5 kg",
+  "marca": "Stronghold",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "gato",
+   "perro"
+  ],
+  "peso_min_kg": null,
+  "peso_max_kg": 2.5,
+  "principios_activos": [
+   "selamectina"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/sv/documents/download/cadb4a79-27fc-4d36-894f-05ff638a2ef7",
+  "verificado": true
+ },
+ {
+  "id": "stronghold_perro_2_6_5",
+  "ean": null,
+  "nombre": "Stronghold perros 2.6–5 kg",
+  "marca": "Stronghold",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 2.6,
+  "peso_max_kg": 5,
+  "principios_activos": [
+   "selamectina"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/sv/documents/download/cadb4a79-27fc-4d36-894f-05ff638a2ef7",
+  "verificado": true
+ },
+ {
+  "id": "stronghold_perro_5_1_10",
+  "ean": null,
+  "nombre": "Stronghold perros 5.1–10 kg",
+  "marca": "Stronghold",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 5.1,
+  "peso_max_kg": 10,
+  "principios_activos": [
+   "selamectina"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/sv/documents/download/cadb4a79-27fc-4d36-894f-05ff638a2ef7",
+  "verificado": true
+ },
+ {
+  "id": "stronghold_perro_10_1_20",
+  "ean": null,
+  "nombre": "Stronghold perros 10.1–20 kg",
+  "marca": "Stronghold",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 10.1,
+  "peso_max_kg": 20,
+  "principios_activos": [
+   "selamectina"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/sv/documents/download/cadb4a79-27fc-4d36-894f-05ff638a2ef7",
+  "verificado": true
+ },
+ {
+  "id": "stronghold_perro_20_1_40",
+  "ean": null,
+  "nombre": "Stronghold perros 20.1–40 kg",
+  "marca": "Stronghold",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 20.1,
+  "peso_max_kg": 40,
+  "principios_activos": [
+   "selamectina"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/sv/documents/download/cadb4a79-27fc-4d36-894f-05ff638a2ef7",
+  "verificado": true
+ },
+ {
+  "id": "stronghold_perro_40_1_60",
+  "ean": null,
+  "nombre": "Stronghold perros 40.1–60 kg",
+  "marca": "Stronghold",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "perro"
+  ],
+  "peso_min_kg": 40.1,
+  "peso_max_kg": 60,
+  "principios_activos": [
+   "selamectina"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/sv/documents/download/cadb4a79-27fc-4d36-894f-05ff638a2ef7",
+  "verificado": true
+ },
+ {
+  "id": "stronghold_gato_2_6_7_5",
+  "ean": null,
+  "nombre": "Stronghold gatos 2.6–7.5 kg",
+  "marca": "Stronghold",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "gato"
+  ],
+  "peso_min_kg": 2.6,
+  "peso_max_kg": 7.5,
+  "principios_activos": [
+   "selamectina"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/sv/documents/download/cadb4a79-27fc-4d36-894f-05ff638a2ef7",
+  "verificado": true
+ },
+ {
+  "id": "stronghold_gato_7_6_10",
+  "ean": null,
+  "nombre": "Stronghold gatos 7.6–10 kg",
+  "marca": "Stronghold",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "gato"
+  ],
+  "peso_min_kg": 7.6,
+  "peso_max_kg": 10,
+  "principios_activos": [
+   "selamectina"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://medicines.health.europa.eu/veterinary/sv/documents/download/cadb4a79-27fc-4d36-894f-05ff638a2ef7",
+  "verificado": true
+ },
+ {
+  "id": "strongholdplus_gato_x_2_5",
+  "ean": null,
+  "nombre": "Stronghold Plus gatos hasta 2.5 kg",
+  "marca": "Stronghold Plus",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "gato"
+  ],
+  "peso_min_kg": null,
+  "peso_max_kg": 2.5,
+  "principios_activos": [
+   "selamectina",
+   "sarolaner"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://www.ema.europa.eu/es/documents/product-information/stronghold-plus-epar-product-information_es.pdf",
+  "verificado": true
+ },
+ {
+  "id": "strongholdplus_gato_2_5_5",
+  "ean": null,
+  "nombre": "Stronghold Plus gatos 2.5–5 kg",
+  "marca": "Stronghold Plus",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "gato"
+  ],
+  "peso_min_kg": 2.5,
+  "peso_max_kg": 5,
+  "principios_activos": [
+   "selamectina",
+   "sarolaner"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://www.ema.europa.eu/es/documents/product-information/stronghold-plus-epar-product-information_es.pdf",
+  "verificado": true
+ },
+ {
+  "id": "strongholdplus_gato_5_10",
+  "ean": null,
+  "nombre": "Stronghold Plus gatos 5–10 kg",
+  "marca": "Stronghold Plus",
+  "forma": "pipeta",
+  "tipo": "medicamento",
+  "especies": [
+   "gato"
+  ],
+  "peso_min_kg": 5,
+  "peso_max_kg": 10,
+  "principios_activos": [
+   "selamectina",
+   "sarolaner"
+  ],
+  "no_usar_en_gatos": false,
+  "pais_origen": "ES",
+  "autorizado_es": true,
+  "fuente": "UPD (EMA)",
+  "url_fuente": "https://www.ema.europa.eu/es/documents/product-information/stronghold-plus-epar-product-information_es.pdf",
+  "verificado": true
+ }
+]

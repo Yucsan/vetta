@@ -1,0 +1,250 @@
+[
+ {
+  "id": "permetrina",
+  "nombre": "Permetrina",
+  "sinonimos": [
+   "permethrin",
+   "permetrina"
+  ],
+  "perro": {
+   "nivel": "precaucion",
+   "mensaje": "Solo en productos para perro y del peso de tu perro."
+  },
+  "gato": {
+   "nivel": "peligro",
+   "mensaje": "Mortal para el gato. No la uses nunca. Si ya se la has puesto, lávalo con agua y jabón suave y ve al veterinario ya."
+  },
+  "urgencia_gato": true
+ },
+ {
+  "id": "deltametrina",
+  "nombre": "Deltametrina",
+  "sinonimos": [
+   "deltamethrin"
+  ],
+  "perro": {
+   "nivel": "precaucion",
+   "mensaje": "Solo en productos para perro y del peso de tu perro."
+  },
+  "gato": {
+   "nivel": "peligro",
+   "mensaje": "Tóxica para el gato. No la uses. Ve al veterinario si ha estado en contacto."
+  },
+  "urgencia_gato": true
+ },
+ {
+  "id": "cipermetrina",
+  "nombre": "Cipermetrina",
+  "sinonimos": [
+   "cypermethrin"
+  ],
+  "perro": {
+   "nivel": "precaucion",
+   "mensaje": "Solo en productos para perro y del peso de tu perro."
+  },
+  "gato": {
+   "nivel": "peligro",
+   "mensaje": "Tóxica para el gato. No la uses."
+  },
+  "urgencia_gato": true
+ },
+ {
+  "id": "amitraz",
+  "nombre": "Amitraz",
+  "sinonimos": [
+   "amitraz"
+  ],
+  "perro": {
+   "nivel": "precaucion",
+   "mensaje": "Solo en productos para perro y del peso de tu perro."
+  },
+  "gato": {
+   "nivel": "peligro",
+   "mensaje": "Tóxico para el gato. No lo uses."
+  },
+  "urgencia_gato": true
+ },
+ {
+  "id": "fipronil",
+  "nombre": "Fipronil",
+  "sinonimos": [
+   "fipronil"
+  ],
+  "perro": {
+   "nivel": "precaucion",
+   "mensaje": "Usa solo la presentación para perro y su peso."
+  },
+  "gato": {
+   "nivel": "precaucion",
+   "mensaje": "Usa solo la presentación para gato. Comprueba que no lleve permetrina."
+  },
+  "urgencia_gato": false
+ },
+ {
+  "id": "imidacloprid",
+  "nombre": "Imidacloprid",
+  "sinonimos": [
+   "imidacloprid"
+  ],
+  "perro": {
+   "nivel": "precaucion",
+   "mensaje": "Usa solo la presentación para perro y su peso."
+  },
+  "gato": {
+   "nivel": "precaucion",
+   "mensaje": "Usa solo la presentación para gato. Muchas versiones de perro llevan además permetrina."
+  },
+  "urgencia_gato": false
+ },
+ {
+  "id": "selamectina",
+  "nombre": "Selamectina",
+  "sinonimos": [
+   "selamectin"
+  ],
+  "perro": {
+   "nivel": "precaucion",
+   "mensaje": "Usa solo la presentación para perro y su peso."
+  },
+  "gato": {
+   "nivel": "precaucion",
+   "mensaje": "Usa solo la presentación para gato y su peso."
+  },
+  "urgencia_gato": false
+ },
+ {
+  "id": "fluralaner",
+  "nombre": "Fluralaner",
+  "sinonimos": [
+   "fluralaner"
+  ],
+  "perro": {
+   "nivel": "precaucion",
+   "mensaje": "Usa solo la presentación para perro y su peso."
+  },
+  "gato": {
+   "nivel": "precaucion",
+   "mensaje": "Usa solo la presentación para gato y su peso."
+  },
+  "urgencia_gato": false
+ },
+ {
+  "id": "flumetrina",
+  "nombre": "Flumetrina",
+  "sinonimos": [
+   "flumethrin"
+  ],
+  "perro": {
+   "nivel": "precaucion",
+   "mensaje": "Usa solo el producto para perro."
+  },
+  "gato": {
+   "nivel": "precaucion",
+   "mensaje": "Usa solo el producto específico para gato."
+  },
+  "urgencia_gato": false
+ },
+ {
+  "id": "piriproxifeno",
+  "nombre": "Piriproxifeno",
+  "sinonimos": [
+   "pyriproxyfen"
+  ],
+  "perro": {
+   "nivel": "precaucion",
+   "mensaje": "Usa solo la presentación para perro. Comprueba si lleva también permetrina."
+  },
+  "gato": {
+   "nivel": "precaucion",
+   "mensaje": "Usa solo la presentación para gato. Comprueba que no lleve permetrina."
+  },
+  "urgencia_gato": false
+ },
+ {
+  "id": "aceites_esenciales",
+  "nombre": "Aceites esenciales (pipetas \"naturales\")",
+  "sinonimos": [
+   "tea tree",
+   "arbol del te",
+   "citronela",
+   "neem",
+   "geraniol",
+   "lavanda",
+   "margosa"
+  ],
+  "perro": {
+   "nivel": "precaucion",
+   "mensaje": "\"Natural\" no significa seguro. Consulta en tu farmacia."
+  },
+  "gato": {
+   "nivel": "peligro",
+   "mensaje": "Muchos aceites esenciales son tóxicos para el gato. No los uses sin consultar."
+  },
+  "urgencia_gato": false
+ },
+ {
+  "id": "dinotefurano",
+  "nombre": "Dinotefurano",
+  "sinonimos": [
+   "dinotefuran"
+  ],
+  "perro": {
+   "nivel": "precaucion",
+   "mensaje": "Usa solo la presentación para perro y su peso."
+  },
+  "gato": {
+   "nivel": "precaucion",
+   "mensaje": "Usa solo la presentación para gato. Comprueba que no lleve permetrina."
+  },
+  "urgencia_gato": false
+ },
+ {
+  "id": "metopreno",
+  "nombre": "Metopreno",
+  "sinonimos": [
+   "s-metopreno",
+   "methoprene"
+  ],
+  "perro": {
+   "nivel": "precaucion",
+   "mensaje": "Usa solo la presentación para perro y su peso."
+  },
+  "gato": {
+   "nivel": "precaucion",
+   "mensaje": "Usa solo la presentación para gato. Comprueba que no lleve permetrina."
+  },
+  "urgencia_gato": false
+ },
+ {
+  "id": "moxidectina",
+  "nombre": "Moxidectina",
+  "sinonimos": [
+   "moxidectin"
+  ],
+  "perro": {
+   "nivel": "precaucion",
+   "mensaje": "Usa solo la presentación para perro y su peso."
+  },
+  "gato": {
+   "nivel": "precaucion",
+   "mensaje": "Usa solo la presentación para gato. Comprueba que no lleve permetrina."
+  },
+  "urgencia_gato": false
+ },
+ {
+  "id": "sarolaner",
+  "nombre": "Sarolaner",
+  "sinonimos": [
+   "sarolaner"
+  ],
+  "perro": {
+   "nivel": "precaucion",
+   "mensaje": "Usa solo la presentación para perro y su peso."
+  },
+  "gato": {
+   "nivel": "precaucion",
+   "mensaje": "Usa solo la presentación para gato y su peso."
+  },
+  "urgencia_gato": false
+ }
+]
