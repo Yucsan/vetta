@@ -64,5 +64,8 @@
 - [x] Usuario: migración escaneos_productos ejecutada
 - [x] Verificado con la clave real: 8 pruebas (inserciones, reglas, permisos) + API de punta a punta
 - [x] Desplegado (escaneos de productos)
-- [ ] Borrar filas de prueba en `escaneos` (nombre "PRUEBA … (borrar)")
+- [x] Filas de prueba borradas por el usuario
+- [x] Código: tabla propia `productos` (antes que Open Pet Food Facts), semáforo por especie para productos (7 casos probados)
+- [ ] Usuario: ejecutar `supabase/2026-11-21_productos.sql` y rellenar ingredientes de los 2 productos
+- [ ] Verificar con la clave real y desplegar
 - [x] Desplegado y probado en móvil por el usuario (piensos incluidos)

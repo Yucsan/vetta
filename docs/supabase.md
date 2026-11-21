@@ -53,3 +53,14 @@ Por eso, con el borrador sin revisar, **nunca saldrá verde**: es lo esperado.
 
 ## 6. Ver los escaneos
 **Table Editor** → `escaneos`. Desde el panel se ven todos; la app (anon) solo puede insertar, no leer.
+
+## 7. Productos para mascotas (piensos, snacks…)
+Tabla `productos` (crear con `supabase/2026-11-21_productos.sql`). La app la consulta **antes** que Open Pet Food Facts.
+- **Añadir un producto:** Table Editor → `productos` → **Insert** → **Insert row**.
+  - `ean`: el número que aparece bajo el código de barras (13 dígitos, sin espacios).
+  - `nombre`, `marca`: lo que pone la caja.
+  - `ingredientes`: copiados del envase, separados por comas (ej. `pollo, arroz, glicerina, …`).
+  - `perro` / `gato`: déjalos en `consultar` salvo que un veterinario diga otra cosa.
+  - `fuente`: p. ej. `Envase, equipo Vetta 21-nov`. `revisado`: `false`.
+- Si los ingredientes contienen algo que `principios_activos` marca como `peligroso` (p. ej. xilitol), la app muestra un aviso.
+- Colores: mismas reglas que los medicamentos (verde solo con `revisado = true` y `seguro`).

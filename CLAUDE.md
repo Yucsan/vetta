@@ -42,3 +42,4 @@ Stack: Next.js (App Router) + TypeScript + Tailwind + shadcn/ui + Supabase, desp
 
 ## Next.js
 Esta versión de Next.js (16) tiene cambios incompatibles: ver `AGENTS.md` y leer `node_modules/next/dist/docs/` antes de usar APIs que no conozcas.
+- Productos para mascotas (tabla `productos` y Open Pet Food Facts): mismas reglas (verde solo revisado + seguro; rojo si peligroso; ámbar resto). Los avisos de ingredientes nunca ponen rojo por sí solos.

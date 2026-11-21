@@ -107,3 +107,23 @@ export function evaluar(med: DatosEvaluacion, tabla: PrincipioActivo[]): Evaluac
   };
   return { perro: porEspecie("perro"), gato: porEspecie("gato") };
 }
+
+/**
+ * Productos que no son medicamento. Mismas reglas: VERDE solo revisado + seguro,
+ * ROJO si "peligroso", ÁMBAR en el resto. Los avisos de ingredientes bajan un verde
+ * a ámbar pero nunca ponen rojo por sí solos. Sin datos propios → ÁMBAR.
+ */
+export function evaluarProducto(
+  fila: { perro: string; gato: string; revisado: boolean } | null,
+  avisos: { ingrediente: string; perro: boolean; gato: boolean; notas: string | null }[],
+): Evaluacion {
+  const porEspecie = (especie: Especie): ResultadoEspecie => {
+    const propios = avisos
+      .filter((a) => a[especie])
+      .map((a) => ({ excipiente: a.ingrediente, notas: a.notas }));
+    let color: Color = colorPrincipio(fila as PrincipioActivo | null, especie);
+    if (color === "verde" && propios.length) color = "ambar";
+    return { color, detalles: [], autorizado: false, avisos: propios };
+  };
+  return { perro: porEspecie("perro"), gato: porEspecie("gato") };
+}

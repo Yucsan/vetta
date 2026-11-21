@@ -71,3 +71,35 @@ export async function guardarEscaneoProducto(ean: string, nombre: string | null)
   }
   return true;
 }
+
+export type ProductoPropio = {
+  ean: string;
+  nombre: string | null;
+  marca: string | null;
+  ingredientes: string | null;
+  perro: Veredicto;
+  gato: Veredicto;
+  notas: string | null;
+  fuente: string | null;
+  revisado: boolean;
+};
+
+/**
+ * Producto de nuestra tabla `productos` (ingredientes copiados del envase).
+ * null si no está, si no hay Supabase o si falla (la consulta sigue con Open Pet Food Facts).
+ */
+export async function leerProducto(ean: string): Promise<ProductoPropio | null> {
+  if (!supabase) return null;
+  // El equipo puede haberlo escrito con o sin el 0 inicial (UPC-A de 12 dígitos).
+  const variantes = [...new Set([ean, ean.replace(/^0/, "")])];
+  const { data, error } = await supabase
+    .from("productos")
+    .select("ean, nombre, marca, ingredientes, perro, gato, notas, fuente, revisado")
+    .in("ean", variantes)
+    .limit(1);
+  if (error) {
+    console.error("[supabase] productos:", error.message);
+    return null;
+  }
+  return (data?.[0] as ProductoPropio | undefined) ?? null;
+}
