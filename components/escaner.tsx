@@ -6,6 +6,12 @@ import type { IScannerControls } from "@zxing/browser";
 import { Button } from "@/components/ui/button";
 import { extraerCN } from "@/lib/cn";
 
+// API nativa BarcodeDetector (aún no está en los tipos de TypeScript).
+type BarcodeDetectorCtor = {
+  new (opciones: { formats: string[] }): { detect(fuente: HTMLVideoElement): Promise<{ rawValue: string }[]> };
+  getSupportedFormats(): Promise<string[]>;
+};
+
 type EstadoCamara =
   | { tipo: "iniciando" }
   | { tipo: "escaneando"; ultimoNoValido?: string }
@@ -48,14 +54,96 @@ export function Escaner({ onCN, onCerrar }: { onCN: (cn: string) => void; onCerr
     onCNRef.current = onCN;
   }, [onCN]);
 
+  const [motor, setMotor] = useState<string>("");
+
   useEffect(() => {
     if (estado.tipo === "error") return;
     let controles: IScannerControls | null = null;
+    let stream: MediaStream | null = null;
+    let temporizador: ReturnType<typeof setTimeout> | null = null;
     let cancelado = false;
     let terminado = false;
 
+    const parar = () => {
+      if (temporizador) clearTimeout(temporizador);
+      controles?.stop();
+      stream?.getTracks().forEach((t) => t.stop());
+    };
+
+    // Devuelve true si el texto leído contiene un CN (y termina el escaneo).
+    const procesar = (texto: string): boolean => {
+      if (terminado) return true;
+      const cn = extraerCN(texto);
+      if (cn) {
+        terminado = true;
+        parar();
+        navigator.vibrate?.(80);
+        onCNRef.current(cn);
+        return true;
+      }
+      setEstado({ tipo: "escaneando", ultimoNoValido: texto.slice(0, 40) });
+      return false;
+    };
+
     (async () => {
       try {
+        // Resolución alta: los DataMatrix de las cajas son muy pequeños.
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: false,
+          video: {
+            facingMode: { ideal: "environment" },
+            width: { ideal: 1920 },
+            height: { ideal: 1080 },
+          },
+        });
+        if (cancelado || !videoRef.current) return parar();
+
+        // Enfoque continuo si el móvil lo permite (no todos).
+        const pista = stream.getVideoTracks()[0];
+        try {
+          await pista.applyConstraints({
+            advanced: [{ focusMode: "continuous" } as MediaTrackConstraintSet],
+          });
+        } catch {
+          /* sin soporte: se ignora */
+        }
+
+        const video = videoRef.current;
+        video.srcObject = stream;
+        await video.play().catch(() => {});
+        if (cancelado) return parar();
+
+        const ajustes = pista.getSettings();
+        const resolucion = ajustes.width ? `${ajustes.width}×${ajustes.height}` : "";
+
+        // 1) Detector nativo del navegador (Chrome Android, Safari reciente): rápido y fiable.
+        const Detector = (window as unknown as { BarcodeDetector?: BarcodeDetectorCtor }).BarcodeDetector;
+        const deseados = ["data_matrix", "ean_13", "code_39", "code_128"];
+        const soportados = Detector ? await Detector.getSupportedFormats().catch(() => []) : [];
+        const formatos = deseados.filter((f) => soportados.includes(f));
+
+        if (Detector && formatos.includes("data_matrix")) {
+          setMotor(`nativo · ${resolucion}`);
+          setEstado((e) => (e.tipo === "iniciando" ? { tipo: "escaneando" } : e));
+          const detector = new Detector({ formats: formatos });
+          const bucle = async () => {
+            if (cancelado || terminado) return;
+            try {
+              if (video.readyState >= 2) {
+                const codigos = await detector.detect(video);
+                for (const c of codigos) if (procesar(c.rawValue)) return;
+              }
+            } catch {
+              /* fotograma no válido: seguimos */
+            }
+            temporizador = setTimeout(bucle, 120);
+          };
+          bucle();
+          return;
+        }
+
+        // 2) Respaldo: ZXing (JavaScript) sobre el mismo vídeo.
+        setMotor(`zxing · ${resolucion}`);
         const [{ BrowserMultiFormatReader }, { BarcodeFormat, DecodeHintType }] = await Promise.all([
           import("@zxing/browser"),
           import("@zxing/library"),
@@ -68,40 +156,23 @@ export function Escaner({ onCN, onCerrar }: { onCN: (cn: string) => void; onCerr
           BarcodeFormat.CODE_128,
         ]);
         hints.set(DecodeHintType.TRY_HARDER, true);
-        const lector = new BrowserMultiFormatReader(hints, { delayBetweenScanAttempts: 150 });
-        if (cancelado || !videoRef.current) return;
-
-        controles = await lector.decodeFromConstraints(
-          { video: { facingMode: { ideal: "environment" } }, audio: false },
-          videoRef.current,
-          (resultado) => {
-            if (!resultado || terminado) return;
-            const texto = resultado.getText();
-            const cn = extraerCN(texto);
-            if (cn) {
-              terminado = true;
-              controles?.stop();
-              navigator.vibrate?.(80);
-              onCNRef.current(cn);
-            } else {
-              setEstado({ tipo: "escaneando", ultimoNoValido: texto.slice(0, 40) });
-            }
-          },
-        );
-        if (cancelado) {
-          controles.stop();
-          return;
-        }
+        const lector = new BrowserMultiFormatReader(hints, { delayBetweenScanAttempts: 100 });
+        if (cancelado) return parar();
+        controles = await lector.decodeFromVideoElement(video, (resultado) => {
+          if (resultado) procesar(resultado.getText());
+        });
+        if (cancelado) return parar();
         setEstado((e) => (e.tipo === "iniciando" ? { tipo: "escaneando" } : e));
       } catch (e) {
         console.error("[escaner]", e);
+        parar();
         if (!cancelado) setEstado(errorCamara(e));
       }
     })();
 
     return () => {
       cancelado = true;
-      controles?.stop();
+      parar();
     };
     // Solo se arranca una vez al montar.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -134,7 +205,7 @@ export function Escaner({ onCN, onCerrar }: { onCN: (cn: string) => void; onCerr
       ) : (
         <>
           <div className="relative flex-1 overflow-hidden">
-            <video ref={videoRef} className="absolute inset-0 size-full object-cover" muted playsInline />
+            <video ref={videoRef} className="absolute inset-0 size-full object-cover" muted playsInline autoPlay />
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
               <div className="h-40 w-72 max-w-[85%] rounded-2xl border-4 border-white/90 shadow-[0_0_0_9999px_rgba(0,0,0,0.45)]" />
             </div>
@@ -145,12 +216,13 @@ export function Escaner({ onCN, onCerrar }: { onCN: (cn: string) => void; onCerr
             )}
           </div>
           <div className="flex flex-col gap-1 p-4 pb-8 text-center text-sm">
-            <p>Apunta al código de barras o al DataMatrix (cuadrado) de la caja.</p>
+            <p>Acerca el DataMatrix (cuadradito) o el código de barras al recuadro, a unos 10-15 cm.</p>
             {estado.tipo === "escaneando" && estado.ultimoNoValido && (
               <p className="text-amber-300">
                 Leído «{estado.ultimoNoValido}», pero no contiene un CN. Prueba con otro código de la caja.
               </p>
             )}
+            {motor && <p className="text-xs opacity-50">Lector {motor}</p>}
           </div>
         </>
       )}
