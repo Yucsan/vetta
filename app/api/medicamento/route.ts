@@ -40,14 +40,15 @@ export async function GET(request: Request) {
   }
 
   if (!med) {
-    await guardarEscaneo(cn, null);
+    await guardarEscaneo(cn, null, "no_registrado");
     return Response.json(
       { error: "no_encontrado", mensaje: `No encontramos ningún medicamento con el CN ${cn}.` } satisfies RespuestaError,
       { status: 404 },
     );
   }
 
-  const [tabla] = await Promise.all([leerPrincipios(), guardarEscaneo(cn, med.nombre)]);
+  const tipo = med.fuente === "cimavet" ? "medicamento_veterinario" : "medicamento_humano";
+  const [tabla] = await Promise.all([leerPrincipios(), guardarEscaneo(cn, med.nombre, tipo)]);
   const respuesta: RespuestaMedicamento = {
     ...med,
     evaluacion: evaluar(med, tabla ?? []),

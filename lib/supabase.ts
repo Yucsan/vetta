@@ -43,12 +43,32 @@ export async function leerPrincipios(): Promise<PrincipioActivo[] | null> {
   return data as PrincipioActivo[];
 }
 
-/** Registra un escaneo. Nunca rompe la consulta si falla. */
-export async function guardarEscaneo(cn: string, nombre: string | null): Promise<boolean> {
+/** Tipos de escaneo (supabase/2026-11-21_tipos_escaneo.sql). */
+export type TipoEscaneo =
+  | "medicamento_humano"
+  | "medicamento_veterinario"
+  | "producto_mascota"
+  | "alimento_humano"
+  | "no_registrado";
+
+/**
+ * Registra un escaneo con su tipo. Si la base aún no tiene los tipos nuevos (SQL sin
+ * ejecutar), lo guarda con el tipo antiguo ('medicamento' / 'producto') para no perderlo.
+ * Nunca rompe la consulta si falla.
+ */
+async function insertarEscaneo(
+  tipo: TipoEscaneo,
+  codigo: { cn?: string; ean?: string },
+  nombre: string | null,
+): Promise<boolean> {
   if (!supabase) return false;
-  const { error } = await supabase
-    .from("escaneos")
-    .insert({ cn, nombre: nombre ? nombre.slice(0, 300) : null });
+  const base = { ...codigo, nombre: nombre ? nombre.slice(0, 300) : null };
+  let { error } = await supabase.from("escaneos").insert({ ...base, tipo });
+  if (error?.code === "23514") {
+    // Violación de CHECK: base sin la migración de tipos → tipo antiguo.
+    const antiguo = codigo.cn ? "medicamento" : "producto";
+    ({ error } = await supabase.from("escaneos").insert({ ...base, tipo: antiguo }));
+  }
   if (error) {
     console.error("[supabase] escaneos:", error.message);
     return false;
@@ -56,20 +76,14 @@ export async function guardarEscaneo(cn: string, nombre: string | null): Promise
   return true;
 }
 
-/**
- * Registra el escaneo de un producto (pienso, snack…). Requiere la migración
- * supabase/2026-11-21_escaneos_productos.sql. Nunca rompe la consulta si falla.
- */
-export async function guardarEscaneoProducto(ean: string, nombre: string | null): Promise<boolean> {
-  if (!supabase) return false;
-  const { error } = await supabase
-    .from("escaneos")
-    .insert({ tipo: "producto", ean, nombre: nombre ? nombre.slice(0, 300) : null });
-  if (error) {
-    console.error("[supabase] escaneos (producto):", error.message);
-    return false;
-  }
-  return true;
+/** Escaneo de un CN de medicamento. */
+export function guardarEscaneo(cn: string, nombre: string | null, tipo: TipoEscaneo): Promise<boolean> {
+  return insertarEscaneo(tipo, { cn }, nombre);
+}
+
+/** Escaneo de un código de barras de producto (pienso, snack, alimento…). */
+export function guardarEscaneoProducto(ean: string, nombre: string | null, tipo: TipoEscaneo): Promise<boolean> {
+  return insertarEscaneo(tipo, { ean }, nombre);
 }
 
 export type ProductoPropio = {

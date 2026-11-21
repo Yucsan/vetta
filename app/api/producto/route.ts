@@ -128,7 +128,11 @@ export async function GET(request: Request) {
   const ingredientes = ingredientesPropios ?? ingredientesAbiertos;
   const nombre = propio?.nombre || abierto?.product_name_es || abierto?.product_name || null;
 
-  await guardarEscaneoProducto(ean, nombre);
+  await guardarEscaneoProducto(
+    ean,
+    nombre,
+    tipoProducto === "humano" ? "alimento_humano" : tipoProducto === "mascota" ? "producto_mascota" : "no_registrado",
+  );
 
   // Riesgos: tabla de respaldo + comida tóxica de Jesús (cacao, uva, cebolla, ajo…).
   const tabla = [...(tablaSupabase ?? []), ...filasRiesgoComida()];

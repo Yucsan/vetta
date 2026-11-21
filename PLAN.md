@@ -91,3 +91,5 @@ Decisiones: escáner sigue con AEMPS; Jesús (farmacéutico jefe) valida los dat
 - [x] Textos ámbar de productos de mascotas: "Revisa la etiqueta" (sin ingredientes), "Nada peligroso detectado" (sin riesgos), "Producto no registrado" (3A), "Ingredientes de riesgo"
 - [x] Ingredientes de riesgo de la comida de Jesús (cacao, uva/pasas, cebolla, ajo, xilitol, café, alcohol, macadamia) también en piensos y foto de ingredientes
 - [x] Desplegado y probado en móvil por el usuario (perfiles, ficha técnica, clasificación de productos)
+- [x] Código: tipos de escaneo detallados (medicamento_humano / medicamento_veterinario / producto_mascota / alimento_humano / no_registrado), con respaldo al tipo antiguo si falta el SQL
+- [ ] Usuario: ejecutar `supabase/2026-11-21_tipos_escaneo.sql` y `supabase/2026-11-21_gastrocare.sql`, luego desplegar
