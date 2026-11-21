@@ -10,9 +10,9 @@ function cnDesdeGtin(gtin: string): string | null {
 
 /**
  * Acepta:
- * - "720447", "720447.6", "7204476" (CN con dígito de control)
- * - EAN-13 "8470007204476"
- * - DataMatrix GS1 "]d2" / "(01)08470007204476(17)…(10)…(21)…" con o sin separadores FNC1
+ * - "720447", "720447.3", "7204473" (CN con dígito de control)
+ * - EAN-13 "8470007204473"
+ * - DataMatrix GS1 "]d2" / "(01)08470007204473(17)…(10)…(21)…" con o sin separadores FNC1
  * - Code 39 cuyo contenido sea el CN (6-7 dígitos)
  * Devuelve null si no reconoce un CN.
  */

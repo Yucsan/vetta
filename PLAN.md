@@ -37,7 +37,8 @@
 - [x] Pantalla resultado: nombre, principios activos, semáforo perro/gato, especies de destino, aviso fijo
 - [x] Estados: cargando, no encontrado, CN no válido, error de red (con Reintentar)
 - [x] Escáner con @zxing/browser (DataMatrix, EAN-13, Code 39, Code 128) y extracción del CN (15 casos probados)
-- [ ] Probar el escáner con cajas reales en el móvil (URL de Vercel)
+- [x] Plan B "Hacer foto del código" (probado con DataMatrix y EAN-13 generados)
+- [ ] Probar el escáner con cajas reales en el móvil (URL de Vercel) — en vivo no lee en el móvil del usuario
 - [x] Estado: permiso de cámara denegado (probado en navegador sin cámara)
 - [x] lint + build OK
 
