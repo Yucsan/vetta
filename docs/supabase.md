@@ -19,7 +19,7 @@ Se puede volver a ejecutar sin romper nada (usa `if not exists` / `drop policy i
 1. **Table Editor** → tabla `principios_activos`.
 2. Botón **Insert** → **Import data from CSV**.
 3. Arrastra `supabase/seed.csv`. En la vista previa comprueba que las columnas son `nombre, perro, gato, notas, fuente, revisado` (la columna `id` no va en el CSV; se genera sola).
-4. **Import data**. Deberían quedar **54 filas**, todas con `revisado = false`.
+4. **Import data**. Deberían quedar **56 filas**, todas con `revisado = false`.
 
 Si da error de duplicado es que ya se importó: no hace falta repetir.
 

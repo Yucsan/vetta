@@ -58,3 +58,25 @@ Hipótesis a comprobar en el Paso 5, no verificado aún:
 - EAN-13: `847000` + CN (6 dígitos) + dígito de control.
 - DataMatrix (GS1): contiene `(01)` GTIN-14 `0847000XXXXXXC` → CN = 6 dígitos tras `847000`.
 - Code 39 / cupón precinto: contiene el CN (6 dígitos, a veces 7 con control).
+
+---
+
+# Open Pet Food Facts (piensos y snacks) — verificado con curl el 21-nov-2026
+
+Base de datos colaborativa (no oficial), sin clave. URL por código de barras:
+`https://world.openpetfoodfacts.org/api/v2/product/{EAN}.json?fields=code,product_name,brands,categories,ingredients_text,ingredients_text_es,countries,image_front_url,completeness`
+
+- Encontrado → `{"status":1, "product":{...}}`. No encontrado → `{"status":0,"status_verbose":"product not found"}` (HTTP 200).
+- Open Food Facts / Open Products Facts responden `"product found with a different product type: petfood"` para piensos: usar el host de petfood.
+
+| EAN | Producto | Resultado |
+|---|---|---|
+| 5025659386300 | Advent calendar Cupid & Comet (snacks perro) | **Encontrado**, nombre + foto, pero `ingredients_text` **vacío**, completeness 0.26 |
+| 8437023562413 | Pienso (producto del equipo, español) | **No encontrado** en ninguna de las 3 bases |
+
+Cobertura (consulta `search`, 21-nov-2026): 15.966 productos en total; 1.306 con país España; solo **279** de España con ingredientes completos.
+
+**Conclusión:** sirve para mostrar nombre/foto de algunos productos, pero no para un veredicto de seguridad por ingredientes. Para el pitch, los piensos son roadmap (base de datos propia con fabricantes/veterinarios).
+
+# Excipientes (CIMA) — verificado
+`excipientes[]` = `{ id, nombre, cantidad, unidad, orden }`. Ej. CN 654599 (Nicorette Freshfruit 2 mg chicles): `{"nombre":"XILITOL (E-967)","cantidad":"314,0","unidad":"mg"}`. Puede venir repetido; `cantidad` a veces "IP". CIMAVet también trae `excipientes[]` (ej. Animeloxan, perros, lleva xilitol).

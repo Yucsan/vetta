@@ -47,7 +47,7 @@ export async function GET(request: Request) {
   const [tabla] = await Promise.all([leerPrincipios(), guardarEscaneo(cn, med.nombre)]);
   const respuesta: RespuestaMedicamento = {
     ...med,
-    evaluacion: evaluar(med.claves, tabla ?? []),
+    evaluacion: evaluar(med, tabla ?? []),
     datosSeguridad: tabla !== null,
   };
   return Response.json(respuesta);

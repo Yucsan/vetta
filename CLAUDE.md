@@ -26,7 +26,9 @@ Stack: Next.js (App Router) + TypeScript + Tailwind + shadcn/ui + Supabase, desp
 - **Ámbar** ("Consulta a tu veterinario") en cualquier otro caso: no encontrado, sin revisar o `consultar`. Nunca verde por defecto.
 - Varios principios activos → resultado = el PEOR (un rojo = rojo; un ámbar y resto verde = ámbar).
 - Aviso siempre visible: "Resultado orientativo, no sustituye al veterinario."
-- Las especies de destino de CIMAVet se muestran como dato informativo, nunca como veredicto.
+- Las especies de destino de CIMAVet se muestran como dato informativo, nunca como veredicto de "seguro".
+- **Azul** ("Medicamento veterinario · autorizado para X · con pauta de tu veterinario"): solo medicamento de CIMAVet con esa especie entre las de destino y ningún principio en rojo. Nunca es verde. (Aprobado por el equipo el 21-nov.)
+- Excipientes marcados `peligroso` para la especie (p. ej. xilitol en perro): aviso visible; un verde baja a ámbar; nunca rojo por sí solos; sin aviso si es azul.
 - No inventar datos veterinarios. Ante la duda, "consultar".
 
 ## PRINCIPIOS DE TRABAJO

@@ -52,3 +52,11 @@
 - [ ] Datos de demo: CN probados para el pitch
 - [ ] Cambios que pida el equipo
 - [ ] Borrar la fila de prueba de `escaneos` (cn 000000, "PRUEBA RLS (borrar)")
+
+## Paso 8 · Ampliación (21-nov)
+- [x] Open Pet Food Facts verificado con 2 productos del equipo: 1 encontrado sin ingredientes, 1 no encontrado → piensos al roadmap (docs/apis.md)
+- [x] Estado AZUL: medicamento veterinario autorizado para la especie (probado: 591246 azul perro, 592791 azul gato)
+- [x] Avisos de excipientes peligrosos (xilitol) — 10 casos de reglas probados
+- [ ] Usuario: ejecutar `supabase/2026-11-21_xilitol_nicotina.sql` en el SQL Editor
+- [ ] Verificar Nicorette 654599 tras el SQL: perro rojo (nicotina) + aviso xilitol
+- [ ] Desplegar

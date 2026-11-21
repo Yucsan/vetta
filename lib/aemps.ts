@@ -20,17 +20,21 @@ export type Medicamento = {
   claves: string[];
   /** Especies de destino (solo CIMAVet). Informativo, NO es veredicto. */
   especies: string[];
+  /** Excipientes (sin repetir, tal cual vienen). Se cruzan con la tabla para avisos. */
+  excipientes: string[];
   /** Ficha técnica (PDF/HTML) si existe. */
   fichaUrl: string | null;
 };
 
 type PA = { nombre: string };
+type Excipiente = { nombre: string };
 type Doc = { tipo: number; url: string; urlHtml?: string };
 type RespuestaCima = {
   nregistro: string;
   nombre: string;
   principiosActivos?: PA[];
   vtm?: { nombre: string };
+  excipientes?: Excipiente[];
   docs?: Doc[];
 };
 type RespuestaCimaVet = {
@@ -38,6 +42,7 @@ type RespuestaCimaVet = {
   nombre: string;
   principiosActivos?: PA[];
   especies?: { nombre: string }[];
+  excipientes?: Excipiente[];
   docs?: Doc[];
 };
 
@@ -65,6 +70,10 @@ async function pedir<T>(url: string): Promise<T | null> {
   return JSON.parse(texto) as T;
 }
 
+function unicos(lista?: Excipiente[]): string[] {
+  return [...new Set((lista ?? []).map((e) => e.nombre.trim()).filter(Boolean))];
+}
+
 function ficha(docs?: Doc[]): string | null {
   const ft = docs?.find((d) => d.tipo === 1);
   return ft ? (ft.urlHtml ?? ft.url) : null;
@@ -89,6 +98,7 @@ export async function buscarPorCN(cn: string): Promise<Medicamento | null> {
         principiosActivos: pas,
         claves: pas.map(normalizar),
         especies: (vet.especies ?? []).map((e) => e.nombre),
+        excipientes: unicos(vet.excipientes),
         fichaUrl: ficha(vet.docs),
       };
     }
@@ -115,6 +125,7 @@ export async function buscarPorCN(cn: string): Promise<Medicamento | null> {
     principiosActivos: pas,
     claves: vtm.length ? vtm : pas.map(normalizar),
     especies: [],
+    excipientes: unicos(hum.excipientes),
     fichaUrl: ficha(hum.docs),
   };
 }
