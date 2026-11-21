@@ -63,6 +63,6 @@
 - [x] Código: guardar escaneos de productos (columnas tipo + ean)
 - [x] Usuario: migración escaneos_productos ejecutada
 - [x] Verificado con la clave real: 8 pruebas (inserciones, reglas, permisos) + API de punta a punta
-- [ ] Desplegar
+- [x] Desplegado (escaneos de productos)
 - [ ] Borrar filas de prueba en `escaneos` (nombre "PRUEBA … (borrar)")
 - [x] Desplegado y probado en móvil por el usuario (piensos incluidos)
