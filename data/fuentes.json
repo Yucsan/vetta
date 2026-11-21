@@ -10,7 +10,7 @@
   {"id":"efsa_feedap","nombre":"EFSA – Aditivos para piensos (opiniones del panel FEEDAP)","url":"https://www.efsa.europa.eu/en/topics/topic/feed-additives"},
   {"id":"fediaf","nombre":"FEDIAF – Guías nutricionales para perros y gatos (2025)","url":"https://europeanpetfood.org/nutritional-guidelines"},
   {"id":"ema_upd","nombre":"EMA – Union Product Database (medicamentos veterinarios UE/EEE)","url":"https://www.ema.europa.eu/en/veterinary-regulatory/overview/veterinary-medicines-regulation/union-product-database"},
-  {"id":"aemps_cimavet","nombre":"AEMPS – CIMA Vet (medicamentos veterinarios autorizados en España)","url":"https://www.aemps.gob.es/cimavet"},
+  {"id":"aemps_cimavet","nombre":"AEMPS – CIMA Vet (medicamentos veterinarios autorizados en España)","url":"https://cimavet.aemps.es/cimavet/publico/home.html"},
   {"id":"rd_666_2023","nombre":"Real Decreto 666/2023 – Prescripción, dispensación y uso de medicamentos veterinarios (BOE)","url":"https://www.boe.es/eli/es/rd/2023/07/18/666"},
   {"id":"vpis","nombre":"VPIS – Veterinary Poisons Information Service (Reino Unido)","url":"https://www.vpisglobal.com"}
 ]
