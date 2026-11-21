@@ -1,7 +1,7 @@
 # PLAN — Vetta
 
-## ESTADO ACTUAL (21-nov-2026, 18:30) — leer primero en una sesión nueva
-- Producción: https://vetta-amber.vercel.app (despliega solo el usuario con `vercel.cmd --prod`). Último commit con código: `e4917c9` (aún sin desplegar). Versión estable etiquetada: `v0.5-demo`.
+## ESTADO ACTUAL (21-nov-2026, 19:35) — leer primero en una sesión nueva
+- Producción: https://vetta-amber.vercel.app (despliega solo el usuario con `vercel.cmd --prod`). Desplegado a las 19:30 con `a181ac5` (incluye `e4917c9` y el menú ⋮): comprobado en el JS de producción. Versión estable etiquetada: `v0.5-demo`.
 - Repo: GitHub privado `Yucsan/vetta`. Colaborador: Jesús (`tolosnombres`, farmacéutico jefe, valida los datos). Su rama `docs/fuentes-europeas` ya está unida a main.
 - **Fuentes de datos**:
   - Medicamentos: AEMPS en directo (CIMAVet → CIMA) para identificar; reglas de color y mensajes de `data/` (datos de Jesús: botiquin, principios_activos, productos, alimentos) con la tabla Supabase `principios_activos` solo de respaldo.
@@ -11,9 +11,9 @@
 - **Perfiles** (login ficticio, `lib/perfil.ts`): dueño sin clave; farmacéutico y veterinario con clave 1234 → ven además la ficha técnica de CIMA/CIMAVet (`components/ficha-tecnica.tsx`). El dueño no ve enlaces a fichas oficiales (AEMPS/EMA).
 - **Textos**: medicamentos en ámbar "Consulta a tu veterinario"; piensos "Revisa la etiqueta" / "Nada peligroso detectado" / "Producto no registrado" / "Ingredientes de riesgo"; no cambiar textos de `data/` sin Jesús; nunca dosis.
 - **Decisiones**: no guardar ingredientes aportados por usuarios; OCR gratis en el móvil (Tesseract.js), no IA de pago; registro de aditivos UE / Nomenclátor = roadmap.
-- **Hecho (sin desplegar)**: menú ⋮ en la cabecera (`components/menu-vetta.tsx`) con "Ayuda y acerca de Vetta" (`components/ayuda.tsx`: buscador sin tildes, 9 problemas frecuentes, "Sobre Vetta" ajustado a la app con 4 colores, CIMA + CIMAVet en directo, UPD solo para verificar, revisión del farmacéutico, Open Food Facts; contacto ficticio vetta.contacto@vetta.com) y "Cambiar perfil". Probado en localhost a 375 px.
+- **Hecho y desplegado**: menú ⋮ en la cabecera (`components/menu-vetta.tsx`) con "Ayuda y acerca de Vetta" (`components/ayuda.tsx`: buscador sin tildes, 9 problemas frecuentes, "Sobre Vetta" ajustado a la app con 4 colores, CIMA + CIMAVet en directo, UPD solo para verificar, revisión del farmacéutico, Open Food Facts; contacto ficticio vetta.contacto@vetta.com) y "Cambiar perfil". Probado en localhost a 375 px.
 - **Pendiente (en este orden)**:
-  1. Desplegar (`e4917c9` + menú ⋮) y probar en el móvil.
+  1. Probar el menú ⋮ y la ayuda en el móvil.
   2. Guía de cuidados (`docs/equipo/guia-original.html` + `LEEME-guia.txt`) con barra inferior Comprobar · Guía · Alarma · Ayuda.
   3. Flujo "producto no encontrado": preguntar el principio activo (lista de `data/principios_activos.json`).
   4. Antes del pitch: borrar filas "PRUEBA … (borrar)" de `escaneos`.
@@ -111,6 +111,6 @@ Decisiones: escáner sigue con AEMPS; Jesús (farmacéutico jefe) valida los dat
 - [x] Desplegado y probado en móvil por el usuario (perfiles, ficha técnica, clasificación de productos)
 - [x] Código: tipos de escaneo detallados (medicamento_humano / medicamento_veterinario / producto_mascota / alimento_humano / no_registrado), con respaldo al tipo antiguo si falta el SQL
 - [x] SQL de tipos de escaneo y GastroCare ejecutados y verificados con la clave real (GastroCare: "Nada peligroso detectado")
-- [ ] Desplegar tipos de escaneo
+- [x] Desplegar tipos de escaneo
 - [ ] Borrar filas de prueba "PRUEBA … (borrar)" en `escaneos`
 - [x] Medicamentos en ámbar: "Consulta a tu veterinario". El dueño no ve la ficha de la AEMPS; en el buscador ve "CIMA Vet"/EMA sin enlace (profesionales con enlace)
