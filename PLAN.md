@@ -1,5 +1,22 @@
 # PLAN — Vetta
 
+## ESTADO ACTUAL (21-nov-2026, 18:30) — leer primero en una sesión nueva
+- Producción: https://vetta-amber.vercel.app (despliega solo el usuario con `vercel.cmd --prod`). Último commit con código: `e4917c9` (aún sin desplegar). Versión estable etiquetada: `v0.5-demo`.
+- Repo: GitHub privado `Yucsan/vetta`. Colaborador: Jesús (`tolosnombres`, farmacéutico jefe, valida los datos). Su rama `docs/fuentes-europeas` ya está unida a main.
+- **Fuentes de datos**:
+  - Medicamentos: AEMPS en directo (CIMAVet → CIMA) para identificar; reglas de color y mensajes de `data/` (datos de Jesús: botiquin, principios_activos, productos, alimentos) con la tabla Supabase `principios_activos` solo de respaldo.
+  - Otros códigos de barras: tabla Supabase `productos` → Open Pet Food Facts (producto_mascota) → Open Food Facts (alimento_humano, cruzado con `data/alimentos.json`) → no_registrado.
+  - Buscador por texto: solo `data/*.json` (incluye `data/complementos.json`).
+  - Escaneos: Supabase `escaneos` (solo inserción desde la app), con tipos medicamento_humano / medicamento_veterinario / producto_mascota / alimento_humano / no_registrado.
+- **Perfiles** (login ficticio, `lib/perfil.ts`): dueño sin clave; farmacéutico y veterinario con clave 1234 → ven además la ficha técnica de CIMA/CIMAVet (`components/ficha-tecnica.tsx`). El dueño no ve enlaces a fichas oficiales (AEMPS/EMA).
+- **Textos**: medicamentos en ámbar "Consulta a tu veterinario"; piensos "Revisa la etiqueta" / "Nada peligroso detectado" / "Producto no registrado" / "Ingredientes de riesgo"; no cambiar textos de `data/` sin Jesús; nunca dosis.
+- **Decisiones**: no guardar ingredientes aportados por usuarios; OCR gratis en el móvil (Tesseract.js), no IA de pago; registro de aditivos UE / Nomenclátor = roadmap.
+- **Pendiente (en este orden)**:
+  1. Menú ⋮ en la cabecera: "Cambiar perfil" + "Ayuda y acerca de Vetta" (buscador de preguntas, problemas frecuentes, textos del documento "Sobre Vetta"). Dudas abiertas: email de contacto; si se ajustan los textos (3 etiquetas del documento vs 4 colores de la app; faltan CIMA humana, Open Food Facts y revisión de Jesús; la UPD no se consulta en directo).
+  2. Guía de cuidados (`docs/equipo/guia-original.html` + `LEEME-guia.txt`) con barra inferior Comprobar · Guía · Alarma · Ayuda.
+  3. Flujo "producto no encontrado": preguntar el principio activo (lista de `data/principios_activos.json`).
+  4. Antes del pitch: borrar filas "PRUEBA … (borrar)" de `escaneos`.
+
 ## Paso 0 · Verificar APIs (antes de programar)
 - [x] Probar CIMA (`/cima/rest/medicamento?cn=...`) con un CN real
 - [x] Localizar y probar la API REST de CIMAVet con un CN real veterinario
