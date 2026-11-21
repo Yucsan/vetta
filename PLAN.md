@@ -51,7 +51,7 @@
 - [ ] Diseño mobile, iconos, textos
 - [ ] Datos de demo: CN probados para el pitch
 - [ ] Cambios que pida el equipo
-- [ ] Borrar la fila de prueba de `escaneos` (cn 000000, "PRUEBA RLS (borrar)")
+- [ ] (ver Paso 8) borrar filas de prueba
 
 ## Paso 8 · Ampliación (21-nov)
 - [x] Open Pet Food Facts verificado con 2 productos del equipo: 1 encontrado sin ingredientes, 1 no encontrado → piensos al roadmap (docs/apis.md)
@@ -61,6 +61,8 @@
 - [x] Nicorette 654599 verificado: perro rojo + aviso xilitol, gato rojo
 - [x] Escáner acepta códigos de producto (EAN) → /api/producto (Open Pet Food Facts), siempre ámbar "Revisa la etiqueta"; probado con los 2 productos del equipo
 - [x] Código: guardar escaneos de productos (columnas tipo + ean)
-- [ ] Usuario: ejecutar `supabase/2026-11-21_escaneos_productos.sql`
-- [ ] Verificar inserciones con la clave real y desplegar
+- [x] Usuario: migración escaneos_productos ejecutada
+- [x] Verificado con la clave real: 8 pruebas (inserciones, reglas, permisos) + API de punta a punta
+- [ ] Desplegar
+- [ ] Borrar filas de prueba en `escaneos` (nombre "PRUEBA … (borrar)")
 - [x] Desplegado y probado en móvil por el usuario (piensos incluidos)
