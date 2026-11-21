@@ -90,3 +90,4 @@ Decisiones: escáner sigue con AEMPS; Jesús (farmacéutico jefe) valida los dat
 - [x] Productos: clasificación mascota / alimento para personas (Open Food Facts) / sin identificar; comida de personas cruzada con la comida de Jesús (Cola Cao → chocolate, rojo; leche → precaución)
 - [x] Textos ámbar de productos de mascotas: "Revisa la etiqueta" (sin ingredientes), "Nada peligroso detectado" (sin riesgos), "Producto no registrado" (3A), "Ingredientes de riesgo"
 - [x] Ingredientes de riesgo de la comida de Jesús (cacao, uva/pasas, cebolla, ajo, xilitol, café, alcohol, macadamia) también en piensos y foto de ingredientes
+- [x] Desplegado y probado en móvil por el usuario (perfiles, ficha técnica, clasificación de productos)
