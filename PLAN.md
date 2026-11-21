@@ -92,4 +92,6 @@ Decisiones: escáner sigue con AEMPS; Jesús (farmacéutico jefe) valida los dat
 - [x] Ingredientes de riesgo de la comida de Jesús (cacao, uva/pasas, cebolla, ajo, xilitol, café, alcohol, macadamia) también en piensos y foto de ingredientes
 - [x] Desplegado y probado en móvil por el usuario (perfiles, ficha técnica, clasificación de productos)
 - [x] Código: tipos de escaneo detallados (medicamento_humano / medicamento_veterinario / producto_mascota / alimento_humano / no_registrado), con respaldo al tipo antiguo si falta el SQL
-- [ ] Usuario: ejecutar `supabase/2026-11-21_tipos_escaneo.sql` y `supabase/2026-11-21_gastrocare.sql`, luego desplegar
+- [x] SQL de tipos de escaneo y GastroCare ejecutados y verificados con la clave real (GastroCare: "Nada peligroso detectado")
+- [ ] Desplegar tipos de escaneo
+- [ ] Borrar filas de prueba "PRUEBA … (borrar)" en `escaneos`
