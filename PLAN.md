@@ -82,8 +82,8 @@ Decisiones: escáner sigue con AEMPS; Jesús (farmacéutico jefe) valida los dat
 - [x] Bloque 1: buscador por texto (nombre + sinónimos, sin tildes) → ficha con nivel por especie, urgencia, presentaciones, fuentes, "Pendiente de revisión"
 - [x] Bloque 1: estilo Vetta (logo, Inter, verde #12A06B, rojo #D70015, ámbar #B25000) en toda la app
 - [ ] Bloque 2: barra inferior + guía de cuidados (+ Alarma, Ayuda)
-- [ ] Bloque 3: entrada propietario / profesional (farmacéutico o veterinario) con clave
-- [ ] Bloque 4: ficha técnica CIMA / CIMAVet para profesionales
+- [x] Bloque 3: entrada con 3 perfiles (dueño sin clave; farmacéutico y veterinario con clave de demo 1234), recordado en el móvil, "Cambiar perfil"
+- [x] Bloque 4: ficha técnica para profesionales (dispensación, composición, excipientes, indicaciones, contraindicaciones, reacciones adversas, tiempos de espera, PDF ficha y prospecto). Sin posología.
 - [x] Bloque 5 (adelantado): escáner usa las reglas de Jesús (Supabase de respaldo), mensajes del equipo, "No usar en gatos", presentaciones, urgencia; producto vet de otra especie → rojo; títulos unificados. Comparado antes/después con 11 CN reales.
 - [x] Quitadas las sugerencias del buscador
 - [ ] Bloque 6: producto no encontrado

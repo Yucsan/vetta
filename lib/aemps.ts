@@ -24,9 +24,34 @@ export type Medicamento = {
   excipientes: string[];
   /** Ficha técnica (PDF/HTML) si existe. */
   fichaUrl: string | null;
+  /** Datos de la ficha para farmacéuticos y veterinarios (sin posología). */
+  fichaTecnica: FichaTecnica;
 };
 
-type PA = { nombre: string };
+export type DatoEspecie = { especie: string | null; texto: string; extra?: string | null };
+
+export type FichaTecnica = {
+  laboratorio: string | null;
+  /** Condición de dispensación (receta). */
+  dispensacion: string | null;
+  tipo: string | null;
+  formas: string[];
+  vias: string[];
+  /** Principios activos con su cantidad por unidad (composición, no dosis). */
+  composicion: { nombre: string; cantidad: string | null }[];
+  excipientes: string[];
+  indicaciones: DatoEspecie[];
+  contraindicaciones: DatoEspecie[];
+  reaccionesAdversas: DatoEspecie[];
+  tiemposEspera: DatoEspecie[];
+  fichaTecnicaUrl: string | null;
+  prospectoUrl: string | null;
+};
+
+type PA = { nombre: string; cantidad?: string; unidad?: string };
+type Nombre = { nombre: string };
+type ConEspecie = { especie?: Nombre; nombre: string; frecuencia?: Nombre };
+type TiempoEspera = { especie?: Nombre; tejido?: Nombre; cantidad?: string; unidadTiempo?: Nombre };
 type Excipiente = { nombre: string };
 type Doc = { tipo: number; url: string; urlHtml?: string };
 type RespuestaCima = {
@@ -36,6 +61,10 @@ type RespuestaCima = {
   vtm?: { nombre: string };
   excipientes?: Excipiente[];
   docs?: Doc[];
+  labtitular?: string;
+  cpresc?: string;
+  formaFarmaceutica?: Nombre;
+  viasAdministracion?: Nombre[];
 };
 type RespuestaCimaVet = {
   nregistro: string;
@@ -44,6 +73,15 @@ type RespuestaCimaVet = {
   especies?: { nombre: string }[];
   excipientes?: Excipiente[];
   docs?: Doc[];
+  labtitular?: string;
+  dispensacion?: Nombre;
+  tipoMedicamento?: Nombre;
+  formasFarmaceuticas?: Nombre[];
+  viasAdministracion?: Nombre[];
+  indicaciones?: ConEspecie[];
+  contraindicaciones?: ConEspecie[];
+  reaccionesAdversas?: ConEspecie[];
+  tiemposEspera?: TiempoEspera[];
 };
 
 /** minúsculas, sin tildes, espacios compactados. */
@@ -74,6 +112,21 @@ function unicos(lista?: Excipiente[]): string[] {
   return [...new Set((lista ?? []).map((e) => e.nombre.trim()).filter(Boolean))];
 }
 
+function doc(docs: Doc[] | undefined, tipo: number): string | null {
+  const d = docs?.find((x) => x.tipo === tipo);
+  return d ? (d.urlHtml ?? d.url) : null;
+}
+
+function composicion(pas?: PA[]) {
+  return (pas ?? []).map((p) => ({
+    nombre: p.nombre.trim(),
+    cantidad: p.cantidad && p.unidad && p.unidad !== "IP" ? `${p.cantidad} ${p.unidad}` : null,
+  }));
+}
+
+const conEspecie = (lista?: ConEspecie[]): DatoEspecie[] =>
+  (lista ?? []).map((x) => ({ especie: x.especie?.nombre ?? null, texto: x.nombre, extra: x.frecuencia?.nombre ?? null }));
+
 function ficha(docs?: Doc[]): string | null {
   const ft = docs?.find((d) => d.tipo === 1);
   return ft ? (ft.urlHtml ?? ft.url) : null;
@@ -100,6 +153,25 @@ export async function buscarPorCN(cn: string): Promise<Medicamento | null> {
         especies: (vet.especies ?? []).map((e) => e.nombre),
         excipientes: unicos(vet.excipientes),
         fichaUrl: ficha(vet.docs),
+        fichaTecnica: {
+          laboratorio: vet.labtitular ?? null,
+          dispensacion: vet.dispensacion?.nombre ?? null,
+          tipo: vet.tipoMedicamento?.nombre ?? null,
+          formas: (vet.formasFarmaceuticas ?? []).map((x) => x.nombre),
+          vias: (vet.viasAdministracion ?? []).map((x) => x.nombre),
+          composicion: composicion(vet.principiosActivos),
+          excipientes: unicos(vet.excipientes),
+          indicaciones: conEspecie(vet.indicaciones),
+          contraindicaciones: conEspecie(vet.contraindicaciones),
+          reaccionesAdversas: conEspecie(vet.reaccionesAdversas),
+          tiemposEspera: (vet.tiemposEspera ?? []).map((t) => ({
+            especie: t.especie?.nombre ?? null,
+            texto: t.tejido?.nombre ?? "—",
+            extra: t.cantidad != null ? `${t.cantidad} ${t.unidadTiempo?.nombre ?? ""}`.trim() : null,
+          })),
+          fichaTecnicaUrl: doc(vet.docs, 1),
+          prospectoUrl: doc(vet.docs, 2),
+        },
       };
     }
   } catch (e) {
@@ -127,5 +199,20 @@ export async function buscarPorCN(cn: string): Promise<Medicamento | null> {
     especies: [],
     excipientes: unicos(hum.excipientes),
     fichaUrl: ficha(hum.docs),
+    fichaTecnica: {
+      laboratorio: hum.labtitular ?? null,
+      dispensacion: hum.cpresc ?? null,
+      tipo: "Uso humano",
+      formas: hum.formaFarmaceutica ? [hum.formaFarmaceutica.nombre] : [],
+      vias: (hum.viasAdministracion ?? []).map((x) => x.nombre),
+      composicion: composicion(hum.principiosActivos),
+      excipientes: unicos(hum.excipientes),
+      indicaciones: [],
+      contraindicaciones: [],
+      reaccionesAdversas: [],
+      tiemposEspera: [],
+      fichaTecnicaUrl: doc(hum.docs, 1),
+      prospectoUrl: doc(hum.docs, 2),
+    },
   };
 }

@@ -11,6 +11,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Escaner } from "@/components/escaner";
+import { FichaTecnica } from "@/components/ficha-tecnica";
+import { esProfesional, usePerfil } from "@/lib/perfil";
 import { PUNTO, Semaforo } from "@/components/semaforo";
 import { cn } from "@/lib/utils";
 
@@ -163,6 +165,7 @@ function ErrorConsulta({
 }
 
 function Resultado({ datos, onVolver }: { datos: RespuestaMedicamento; onVolver: () => void }) {
+  const profesional = esProfesional(usePerfil());
   const { evaluacion } = datos;
   const hayBorrador = evaluacion.perro.detalles.some((d) => d.encontrado && !d.encontrado.revisado);
 
@@ -286,7 +289,9 @@ function Resultado({ datos, onVolver }: { datos: RespuestaMedicamento; onVolver:
         </Card>
       )}
 
-      {datos.fichaUrl && (
+      {profesional && datos.fichaTecnica && <FichaTecnica ficha={datos.fichaTecnica} fuente={datos.fuente} />}
+
+      {!profesional && datos.fichaUrl && (
         <a
           href={datos.fichaUrl}
           target="_blank"
