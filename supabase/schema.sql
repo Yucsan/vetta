@@ -26,11 +26,18 @@ comment on column public.principios_activos.revisado is
 -- ─────────────────────────────────────────────────────────────
 -- 2. escaneos: registro de cada consulta (sin datos personales)
 -- ─────────────────────────────────────────────────────────────
+-- tipo 'medicamento' → cn (6 dígitos); tipo 'producto' → ean (pienso, snack…).
 create table if not exists public.escaneos (
   id         uuid primary key default gen_random_uuid(),
-  cn         text not null check (cn ~ '^[0-9]{6}$'),
+  tipo       text not null default 'medicamento'
+             constraint escaneos_tipo_check check (tipo in ('medicamento', 'producto')),
+  cn         text check (cn ~ '^[0-9]{6}$'),
+  ean        text constraint escaneos_ean_check check (ean is null or ean ~ '^[0-9]{8,14}$'),
   nombre     text check (nombre is null or length(nombre) <= 300),
-  creado_en  timestamptz not null default now()
+  creado_en  timestamptz not null default now(),
+  constraint escaneos_codigo_check check (
+    (tipo = 'medicamento' and cn is not null) or (tipo = 'producto' and ean is not null)
+  )
 );
 
 -- ─────────────────────────────────────────────────────────────

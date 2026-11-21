@@ -55,3 +55,19 @@ export async function guardarEscaneo(cn: string, nombre: string | null): Promise
   }
   return true;
 }
+
+/**
+ * Registra el escaneo de un producto (pienso, snack…). Requiere la migración
+ * supabase/2026-11-21_escaneos_productos.sql. Nunca rompe la consulta si falla.
+ */
+export async function guardarEscaneoProducto(ean: string, nombre: string | null): Promise<boolean> {
+  if (!supabase) return false;
+  const { error } = await supabase
+    .from("escaneos")
+    .insert({ tipo: "producto", ean, nombre: nombre ? nombre.slice(0, 300) : null });
+  if (error) {
+    console.error("[supabase] escaneos (producto):", error.message);
+    return false;
+  }
+  return true;
+}
