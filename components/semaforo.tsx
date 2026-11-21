@@ -48,7 +48,7 @@ export function Semaforo({ especie, resultado }: { especie: Especie; resultado: 
           <p className="flex items-center gap-1.5 text-sm font-medium uppercase tracking-wide opacity-80">
             <Animal className="size-4" aria-hidden /> {especie}
           </p>
-          <p className="text-lg font-bold leading-tight">{e.texto}</p>
+          <p className="text-lg font-bold leading-tight">{resultado.titulo ?? e.texto}</p>
           <p className="text-sm opacity-80">{sub}</p>
         </div>
       </div>

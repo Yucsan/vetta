@@ -1,3 +1,4 @@
+import { filasRiesgoComida } from "@/lib/alimentos-riesgo";
 import { extraerEAN } from "@/lib/cn";
 import { detectarRiesgos, type AvisoIngrediente } from "@/lib/ingredientes";
 import { evaluarProducto, type Evaluacion } from "@/lib/semaforo";
@@ -30,13 +31,15 @@ export async function POST(request: Request) {
   }
   const ean = typeof cuerpo.ean === "string" ? extraerEAN(cuerpo.ean) : null;
 
-  const [tabla, propio] = await Promise.all([leerPrincipios(), ean ? leerProducto(ean) : Promise.resolve(null)]);
-  const avisos = detectarRiesgos(texto, tabla ?? []);
+  const [tablaSupabase, propio] = await Promise.all([leerPrincipios(), ean ? leerProducto(ean) : Promise.resolve(null)]);
+  // Tabla de respaldo + comida tóxica de Jesús (cacao, uva, cebolla, ajo…).
+  const tabla = tablaSupabase === null ? null : [...tablaSupabase, ...filasRiesgoComida()];
+  const avisos = detectarRiesgos(texto, tabla ?? filasRiesgoComida());
   const respuesta: RespuestaIngredientes = {
     avisos,
-    evaluacion: evaluarProducto(propio, avisos),
+    evaluacion: evaluarProducto(propio, avisos, { encontrado: true, conIngredientes: true }),
     datosSeguridad: tabla !== null,
-    comprobados: (tabla ?? []).filter((f) => f.perro === "peligroso" || f.gato === "peligroso").length,
+    comprobados: new Set((tabla ?? []).filter((f) => f.perro === "peligroso" || f.gato === "peligroso").map((f) => (f.fuente === "vetta" ? f.notas : f.nombre))).size,
   };
   return Response.json(respuesta);
 }

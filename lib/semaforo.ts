@@ -41,6 +41,8 @@ export type ResultadoEspecie = {
   avisos: AvisoExcipiente[];
   /** Mensaje para el dueño (de los datos del equipo o de la regla aplicada). */
   mensaje?: string | null;
+  /** Título propio (si no, el genérico del color). */
+  titulo?: string | null;
   urgencia?: boolean;
 };
 export type Evaluacion = Record<Especie, ResultadoEspecie>;
@@ -187,13 +189,15 @@ export function productoVetDe(med: DatosEvaluacion): ProductoVetEquipo | null {
 }
 
 /**
- * Productos que no son medicamento. Mismas reglas: VERDE solo revisado + seguro,
- * ROJO si "peligroso", ÁMBAR en el resto. Los avisos de ingredientes bajan un verde
- * a ámbar pero nunca ponen rojo por sí solos. Sin datos propios → ÁMBAR.
+ * Productos para mascotas que no son medicamento (piensos, snacks, complementos).
+ * Mismas reglas: VERDE solo revisado + seguro, ROJO si "peligroso", ÁMBAR en el resto.
+ * Los avisos de ingredientes bajan un verde a ámbar pero nunca ponen rojo por sí solos.
+ * En ámbar el texto depende de lo que sepamos (no se remite al farmacéutico: no es medicamento).
  */
 export function evaluarProducto(
   fila: { perro: string; gato: string; revisado: boolean } | null,
   avisos: { ingrediente: string; perro: boolean; gato: boolean; notas: string | null }[],
+  contexto: { encontrado: boolean; conIngredientes: boolean } = { encontrado: true, conIngredientes: false },
 ): Evaluacion {
   const porEspecie = (especie: Especie): ResultadoEspecie => {
     const propios = avisos
@@ -201,7 +205,19 @@ export function evaluarProducto(
       .map((a) => ({ excipiente: a.ingrediente, notas: a.notas }));
     let color: Color = colorPrincipio(fila as PrincipioActivo | null, especie);
     if (color === "verde" && propios.length) color = "ambar";
-    return { color, detalles: [], autorizado: false, avisos: propios };
+    const base = { color, detalles: [], autorizado: false, avisos: propios };
+    if (color !== "ambar") return base;
+    if (propios.length)
+      return {
+        ...base,
+        titulo: "Ingredientes de riesgo",
+        mensaje: `Lleva ingredientes peligrosos para ${PLURAL[especie]}. Revisa la composición.`,
+      };
+    if (!contexto.encontrado)
+      return { ...base, titulo: "Producto no registrado", mensaje: "Todavía no tenemos este producto. Fotografía sus ingredientes y te decimos si lleva algo peligroso." };
+    if (!contexto.conIngredientes)
+      return { ...base, titulo: "Revisa la etiqueta", mensaje: "Aún no tenemos los ingredientes de este producto. Haz una foto de la lista y te la analizamos." };
+    return { ...base, titulo: "Nada peligroso detectado", mensaje: "Ningún ingrediente de nuestra lista de riesgo. Si tu mascota tiene alergias o una enfermedad, revisa la composición." };
   };
   return { perro: porEspecie("perro"), gato: porEspecie("gato") };
 }

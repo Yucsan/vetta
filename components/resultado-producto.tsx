@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ArrowLeft, ClipboardCheck, PackageSearch, TriangleAlert } from "lucide-react";
+import { ArrowLeft, ClipboardCheck, PackageSearch, Phone, TriangleAlert } from "lucide-react";
 import type { RespuestaIngredientes } from "@/app/api/ingredientes/route";
 import type { RespuestaProducto } from "@/app/api/producto/route";
 import { Badge } from "@/components/ui/badge";
@@ -36,7 +36,12 @@ export function ResultadoProducto({ datos, onVolver }: { datos: RespuestaProduct
       ? "Leídos de tu foto (OCR). Pueden contener errores de lectura."
       : fuente === "vetta"
         ? `Datos de Vetta, copiados del envase${datos.revisado ? " y revisados por veterinario" : " (pendiente de revisión veterinaria)"}.`
-        : "Fuente: Open Pet Food Facts (datos colaborativos).";
+        : fuente === "openfoodfacts"
+          ? "Fuente: Open Food Facts (datos colaborativos)."
+          : "Fuente: Open Pet Food Facts (datos colaborativos).";
+  const etiquetaTipo =
+    datos.tipoProducto === "humano" ? "Alimento para personas" : datos.tipoProducto === "mascota" ? "Producto para mascotas" : "Producto sin identificar";
+  const urgente = evaluacion.perro.urgencia || evaluacion.gato.urgencia;
 
   return (
     <div className="flex flex-col gap-4">
@@ -48,7 +53,7 @@ export function ResultadoProducto({ datos, onVolver }: { datos: RespuestaProduct
         <CardHeader>
           <div className="flex flex-wrap gap-2">
             <Badge variant="secondary">{datos.ean}</Badge>
-            <Badge variant="outline">Producto para mascotas</Badge>
+            <Badge variant="outline">{etiquetaTipo}</Badge>
           </div>
           <CardTitle className="text-lg leading-snug">{titulo}</CardTitle>
           {datos.marca && <CardDescription>{datos.marca}</CardDescription>}
@@ -64,6 +69,20 @@ export function ResultadoProducto({ datos, onVolver }: { datos: RespuestaProduct
             <Semaforo especie="perro" resultado={evaluacion.perro} />
             <Semaforo especie="gato" resultado={evaluacion.gato} />
           </div>
+          {urgente && (
+            <a
+              href="tel:"
+              className="flex items-center justify-center gap-2 rounded-2xl bg-[var(--vetta-rojo)] px-4 py-4 text-base font-semibold text-white"
+            >
+              <Phone className="size-5" /> Llama a tu veterinario
+            </a>
+          )}
+          {datos.alimento && (
+            <p className="px-1 text-xs text-muted-foreground">
+              Según la ficha «{datos.alimento.nombre}» de Vetta{datos.alimento.revisado ? "" : " · Pendiente de revisión"}. Fuentes:{" "}
+              {datos.alimento.fuentes.map((f) => f.nombre).join(" · ")}
+            </p>
+          )}
         </CardContent>
       </Card>
 
@@ -79,7 +98,7 @@ export function ResultadoProducto({ datos, onVolver }: { datos: RespuestaProduct
             {fuente === "foto" && (
               <p className="text-xs text-muted-foreground">No se guarda: solo se analiza ahora.</p>
             )}
-            <LectorIngredientes ean={datos.ean} onAnalizado={alAnalizar} />
+            {datos.tipoProducto !== "humano" && <LectorIngredientes ean={datos.ean} onAnalizado={alAnalizar} />}
           </CardContent>
         </Card>
       ) : (
