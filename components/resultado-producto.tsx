@@ -98,7 +98,10 @@ export function ResultadoProducto({ datos, onVolver }: { datos: RespuestaProduct
             {fuente === "foto" && (
               <p className="text-xs text-muted-foreground">No se guarda: solo se analiza ahora.</p>
             )}
-            {datos.tipoProducto !== "humano" && <LectorIngredientes ean={datos.ean} onAnalizado={alAnalizar} />}
+            {/* Con los ingredientes de nuestra tabla `productos` no hace falta foto; sí con datos colaborativos o tras otra foto. */}
+            {datos.tipoProducto !== "humano" && fuente !== "vetta" && (
+              <LectorIngredientes ean={datos.ean} onAnalizado={alAnalizar} />
+            )}
           </CardContent>
         </Card>
       ) : (
