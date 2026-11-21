@@ -95,3 +95,4 @@ Decisiones: escáner sigue con AEMPS; Jesús (farmacéutico jefe) valida los dat
 - [x] SQL de tipos de escaneo y GastroCare ejecutados y verificados con la clave real (GastroCare: "Nada peligroso detectado")
 - [ ] Desplegar tipos de escaneo
 - [ ] Borrar filas de prueba "PRUEBA … (borrar)" en `escaneos`
+- [x] Medicamentos en ámbar: "Consulta a tu veterinario". El dueño no ve la ficha de la AEMPS; en el buscador ve "CIMA Vet"/EMA sin enlace (profesionales con enlace)

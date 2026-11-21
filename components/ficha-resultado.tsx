@@ -12,7 +12,11 @@ import {
   type Ficha,
   type Nivel,
 } from "@/lib/catalogo";
+import { esProfesional, usePerfil } from "@/lib/perfil";
 import { cn } from "@/lib/utils";
+
+/** Fichas oficiales de medicamentos (AEMPS, EMA): el enlace solo para farmacéutico y veterinario. */
+const esFichaOficial = (url: string) => /aemps\.es|europa\.eu/i.test(url);
 
 const ICONO: Record<ColorVetta, typeof CircleCheck> = {
   verde: CircleCheck,
@@ -59,6 +63,7 @@ function rango(min: number | null, max: number | null): string {
 
 export function FichaResultado({ ficha, onVolver }: { ficha: Ficha; onVolver: () => void }) {
   const urgente = ficha.urgencia.perro || ficha.urgencia.gato;
+  const profesional = esProfesional(usePerfil());
   return (
     <div className="flex flex-col gap-3">
       <Button variant="ghost" className="w-fit -ml-2" onClick={onVolver}>
@@ -137,7 +142,7 @@ export function FichaResultado({ ficha, onVolver }: { ficha: Ficha; onVolver: ()
           {ficha.fuentes.map((f, i) => (
             <span key={f.nombre + i}>
               {i > 0 && " · "}
-              {f.url ? (
+              {f.url && (profesional || !esFichaOficial(f.url)) ? (
                 <a href={f.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 underline underline-offset-2">
                   {f.nombre}
                   <ExternalLink className="size-3" aria-hidden />

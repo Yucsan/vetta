@@ -204,7 +204,7 @@ function Resultado({ datos, onVolver }: { datos: RespuestaMedicamento; onVolver:
 
           {!datos.datosSeguridad && (
             <p className="rounded-lg bg-muted p-3 text-sm">
-              No pudimos cargar la tabla de seguridad, por eso el resultado es «Consulta a tu farmacéutico o veterinario».
+              No pudimos cargar la tabla de seguridad, por eso el resultado es «Consulta a tu veterinario».
             </p>
           )}
         </CardContent>
@@ -289,18 +289,8 @@ function Resultado({ datos, onVolver }: { datos: RespuestaMedicamento; onVolver:
         </Card>
       )}
 
+      {/* La ficha técnica de la AEMPS solo la ven farmacéutico y veterinario. */}
       {profesional && datos.fichaTecnica && <FichaTecnica ficha={datos.fichaTecnica} fuente={datos.fuente} />}
-
-      {!profesional && datos.fichaUrl && (
-        <a
-          href={datos.fichaUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-center text-sm text-muted-foreground underline underline-offset-4"
-        >
-          Ver ficha técnica en la AEMPS
-        </a>
-      )}
     </div>
   );
 }
