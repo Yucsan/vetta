@@ -37,7 +37,7 @@
 - [x] Pantalla resultado: nombre, principios activos, semáforo perro/gato, especies de destino, aviso fijo
 - [x] Estados: cargando, no encontrado, CN no válido, error de red (con Reintentar)
 - [x] Escáner con @zxing/browser (DataMatrix, EAN-13, Code 39, Code 128) y extracción del CN (15 casos probados)
-- [x] Plan B "Hacer foto del código" (probado con DataMatrix y EAN-13 generados)
+- [x] Plan B "Hacer foto del código": probado con cajas reales en el móvil del usuario ✅
 - [ ] Probar el escáner con cajas reales en el móvil (URL de Vercel) — en vivo no lee en el móvil del usuario
 - [x] Estado: permiso de cámara denegado (probado en navegador sin cámara)
 - [x] lint + build OK
@@ -45,7 +45,7 @@
 ## Paso 6 · Despliegue
 - [x] Variables añadidas en Vercel (Production)
 - [x] Primer `vercel.cmd --prod` y consulta manual probada en móvil por el usuario
-- [ ] Desplegar escáner y probar con cámara
+- [x] Escáner desplegado; foto OK en móvil, escaneo en vivo pendiente de diagnóstico
 
 ## Paso 7 · Pulido para el pitch
 - [ ] Diseño mobile, iconos, textos
