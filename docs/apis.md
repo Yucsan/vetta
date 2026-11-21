@@ -78,5 +78,7 @@ Cobertura (consulta `search`, 21-nov-2026): 15.966 productos en total; 1.306 con
 
 **Conclusión:** sirve para mostrar nombre/foto de algunos productos, pero no para un veredicto de seguridad por ingredientes. Para el pitch, los piensos son roadmap (base de datos propia con fabricantes/veterinarios).
 
+**Licencia:** ODbL (base derivada = misma licencia). Guardar sus datos aparte de nuestras tablas revisadas. Fuentes oficiales para cotejar ingredientes/aditivos: ver `docs/fuentes-europeas.md`.
+
 # Excipientes (CIMA) — verificado
 `excipientes[]` = `{ id, nombre, cantidad, unidad, orden }`. Ej. CN 654599 (Nicorette Freshfruit 2 mg chicles): `{"nombre":"XILITOL (E-967)","cantidad":"314,0","unidad":"mg"}`. Puede venir repetido; `cantidad` a veces "IP". CIMAVet también trae `excipientes[]` (ej. Animeloxan, perros, lleva xilitol).

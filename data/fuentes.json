@@ -3,5 +3,14 @@
   {"id":"aspca","nombre":"ASPCA Animal Poison Control – People Foods to Avoid","url":"https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets"},
   {"id":"aspca_share","nombre":"ASPCA – Foods You Can Safely Share with Your Pet","url":"https://www.aspca.org/node/64200"},
   {"id":"ocu","nombre":"OCU – Alimentos tóxicos para perros y gatos","url":"https://www.ocu.org/alimentacion/mascotas/informe/alimentos-toxicos-gatos-perros"},
-  {"id":"fda","nombre":"FDA – Artículos potencialmente peligrosos para su mascota","url":"https://www.fda.gov/animal-veterinary/animal-health-literacy/articulos-potencialmente-peligrosos-para-su-mascota"}
+  {"id":"fda","nombre":"FDA – Artículos potencialmente peligrosos para su mascota","url":"https://www.fda.gov/animal-veterinary/animal-health-literacy/articulos-potencialmente-peligrosos-para-su-mascota"},
+  {"id":"ue_aditivos_piensos","nombre":"Comisión Europea – Registro UE de Aditivos para Piensos (Reg. 1831/2003)","url":"https://food.ec.europa.eu/horizontal-topics/eu-food-safety-databases-and-other-online-services_en"},
+  {"id":"ue_catalogo_materias","nombre":"Reg. (UE) 68/2013 – Catálogo de materias primas para piensos (consolidado)","url":"https://eur-lex.europa.eu/eli/reg/2013/68/2022-07-24/eng"},
+  {"id":"ue_767_2009","nombre":"Reg. (CE) 767/2009 – Comercialización y etiquetado de piensos y alimentos para mascotas","url":"https://eur-lex.europa.eu/eli/reg/2009/767/2018-01-01"},
+  {"id":"efsa_feedap","nombre":"EFSA – Aditivos para piensos (opiniones del panel FEEDAP)","url":"https://www.efsa.europa.eu/en/topics/topic/feed-additives"},
+  {"id":"fediaf","nombre":"FEDIAF – Guías nutricionales para perros y gatos (2025)","url":"https://europeanpetfood.org/nutritional-guidelines"},
+  {"id":"ema_upd","nombre":"EMA – Union Product Database (medicamentos veterinarios UE/EEE)","url":"https://www.ema.europa.eu/en/veterinary-regulatory/overview/veterinary-medicines-regulation/union-product-database"},
+  {"id":"aemps_cimavet","nombre":"AEMPS – CIMA Vet (medicamentos veterinarios autorizados en España)","url":"https://www.aemps.gob.es/cimavet"},
+  {"id":"rd_666_2023","nombre":"Real Decreto 666/2023 – Prescripción, dispensación y uso de medicamentos veterinarios (BOE)","url":"https://www.boe.es/eli/es/rd/2023/07/18/666"},
+  {"id":"vpis","nombre":"VPIS – Veterinary Poisons Information Service (Reino Unido)","url":"https://www.vpisglobal.com"}
 ]
