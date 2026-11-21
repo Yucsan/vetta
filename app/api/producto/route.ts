@@ -1,6 +1,6 @@
-import { normalizar } from "@/lib/aemps";
 import { extraerEAN } from "@/lib/cn";
-import { claveExcipiente, evaluarProducto, type Evaluacion } from "@/lib/semaforo";
+import { detectarRiesgos, type AvisoIngrediente } from "@/lib/ingredientes";
+import { evaluarProducto, type Evaluacion } from "@/lib/semaforo";
 import { guardarEscaneoProducto, leerPrincipios, leerProducto, type ProductoPropio } from "@/lib/supabase";
 
 // GET /api/producto?ean=8437023562413
@@ -21,7 +21,7 @@ type ProductoOPFF = {
   image_front_url?: string;
 };
 
-export type AvisoIngrediente = { ingrediente: string; perro: boolean; gato: boolean; notas: string | null };
+export type { AvisoIngrediente };
 
 export type RespuestaProducto = {
   ean: string;
@@ -84,18 +84,7 @@ export async function GET(request: Request) {
   await guardarEscaneoProducto(ean, nombre);
 
   // Avisos: ingredientes que la tabla marca como peligrosos (p. ej. xilitol).
-  const avisos: AvisoIngrediente[] = [];
-  if (ingredientes) {
-    const texto = ` ${normalizar(ingredientes).replace(/[^a-z0-9]+/g, " ")} `;
-    for (const fila of tabla ?? []) {
-      const n = claveExcipiente(fila.nombre);
-      const perro = fila.perro === "peligroso";
-      const gato = fila.gato === "peligroso";
-      if ((perro || gato) && n && texto.includes(` ${n} `)) {
-        avisos.push({ ingrediente: fila.nombre, perro, gato, notas: fila.notas });
-      }
-    }
-  }
+  const avisos = ingredientes ? detectarRiesgos(ingredientes, tabla ?? []) : [];
 
   const fila: ProductoPropio | null = propio;
   const respuesta: RespuestaProducto = {
