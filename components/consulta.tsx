@@ -3,6 +3,9 @@
 import { useState, type FormEvent } from "react";
 import { ArrowLeft, Info, LoaderCircle, PackageX, ScanBarcode, Search, WifiOff } from "lucide-react";
 import type { RespuestaError, RespuestaMedicamento } from "@/app/api/medicamento/route";
+import type { RespuestaProducto } from "@/app/api/producto/route";
+import { ResultadoProducto } from "@/components/resultado-producto";
+import { clasificarCodigo } from "@/lib/cn";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -15,6 +18,7 @@ type Estado =
   | { tipo: "inicio" }
   | { tipo: "cargando"; cn: string }
   | { tipo: "resultado"; datos: RespuestaMedicamento }
+  | { tipo: "producto"; datos: RespuestaProducto }
   | { tipo: "error"; error: RespuestaError["error"]; mensaje: string };
 
 export function Consulta() {
@@ -32,15 +36,25 @@ export function Consulta() {
     const valor = codigo.trim();
     if (!valor) return;
     setEstado({ tipo: "cargando", cn: valor });
+    const codigo2 = clasificarCodigo(valor);
+    const esProducto = codigo2?.tipo === "producto";
     try {
-      const res = await fetch(`/api/medicamento?cn=${encodeURIComponent(valor)}`);
+      const res = await fetch(
+        esProducto
+          ? `/api/producto?ean=${codigo2.ean}`
+          : `/api/medicamento?cn=${encodeURIComponent(valor)}`,
+      );
       const json = await res.json();
       if (!res.ok) {
         const e = json as RespuestaError;
         setEstado({ tipo: "error", error: e.error ?? "red", mensaje: e.mensaje ?? "Error inesperado." });
         return;
       }
-      setEstado({ tipo: "resultado", datos: json as RespuestaMedicamento });
+      setEstado(
+        esProducto
+          ? { tipo: "producto", datos: json as RespuestaProducto }
+          : { tipo: "resultado", datos: json as RespuestaMedicamento },
+      );
     } catch {
       setEstado({
         tipo: "error",
@@ -61,6 +75,7 @@ export function Consulta() {
   }
 
   if (estado.tipo === "resultado") return <Resultado datos={estado.datos} onVolver={volver} />;
+  if (estado.tipo === "producto") return <ResultadoProducto datos={estado.datos} onVolver={volver} />;
 
   const cargando = estado.tipo === "cargando";
 
@@ -69,7 +84,9 @@ export function Consulta() {
       <Card>
         <CardHeader>
           <CardTitle>Escanea el medicamento</CardTitle>
-          <CardDescription>O escribe el código nacional (CN) que aparece en la caja.</CardDescription>
+          <CardDescription>
+            Medicamentos y productos para mascotas. O escribe el código nacional (CN) o el código de barras.
+          </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <Button size="lg" className="h-12 text-base" disabled={cargando} onClick={() => setEscaneando(true)}>
@@ -82,7 +99,7 @@ export function Consulta() {
               onChange={(e) => setCn(e.target.value)}
               inputMode="numeric"
               autoComplete="off"
-              placeholder="CN, p. ej. 720447"
+              placeholder="CN o código de barras"
               aria-label="Código nacional del medicamento"
               className="h-12 text-base"
               disabled={cargando}

@@ -57,6 +57,8 @@
 - [x] Open Pet Food Facts verificado con 2 productos del equipo: 1 encontrado sin ingredientes, 1 no encontrado → piensos al roadmap (docs/apis.md)
 - [x] Estado AZUL: medicamento veterinario autorizado para la especie (probado: 591246 azul perro, 592791 azul gato)
 - [x] Avisos de excipientes peligrosos (xilitol) — 10 casos de reglas probados
-- [ ] Usuario: ejecutar `supabase/2026-11-21_xilitol_nicotina.sql` en el SQL Editor
-- [ ] Verificar Nicorette 654599 tras el SQL: perro rojo (nicotina) + aviso xilitol
+- [x] Usuario: SQL xilitol + nicotina ejecutado
+- [x] Nicorette 654599 verificado: perro rojo + aviso xilitol, gato rojo
+- [x] Escáner acepta códigos de producto (EAN) → /api/producto (Open Pet Food Facts), siempre ámbar "Revisa la etiqueta"; probado con los 2 productos del equipo
+- [ ] Los escaneos de productos no se guardan en `escaneos` (la columna cn exige 6 dígitos)
 - [ ] Desplegar

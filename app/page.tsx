@@ -5,7 +5,7 @@ export default function Home() {
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-4 pt-6 pb-24">
       <header>
         <h1 className="text-3xl font-bold tracking-tight">Vetta</h1>
-        <p className="text-muted-foreground">¿Es seguro este medicamento para tu perro o gato?</p>
+        <p className="text-muted-foreground">¿Es seguro para tu perro o gato? Medicamentos y productos para mascotas.</p>
       </header>
 
       <Consulta />

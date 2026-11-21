@@ -32,3 +32,36 @@ export function extraerCN(entrada: string): string | null {
   if (/^\d{13,14}$/.test(limpio)) return cnDesdeGtin(limpio);
   return null;
 }
+
+/** Dígito de control GS1 (EAN-8, EAN-13, GTIN-14) correcto. */
+function controlGS1Valido(codigo: string): boolean {
+  const d = [...codigo].map(Number);
+  const control = d.pop()!;
+  const suma = d.reverse().reduce((s, n, i) => s + n * (i % 2 === 0 ? 3 : 1), 0);
+  return (10 - (suma % 10)) % 10 === control;
+}
+
+/**
+ * Código de barras de un producto que NO es medicamento (pienso, snack, etc.):
+ * EAN-8 / EAN-13 (o GTIN-14 de un DataMatrix) con dígito de control válido.
+ * Devuelve el EAN normalizado o null.
+ */
+export function extraerEAN(entrada: string): string | null {
+  const texto = entrada.trim().replace(/^\][A-Za-z]\d/, "").replace(/[()]/g, "");
+  const gs1 = /^(?:\x1d)?01(\d{14})/.exec(texto);
+  let codigo = gs1 ? gs1[1] : texto.replace(/\s/g, "");
+  if (!/^\d{8}$|^\d{12,14}$/.test(codigo)) return null;
+  if (codigo.length === 14) codigo = codigo.replace(/^0/, "");
+  if (codigo.length === 12) codigo = "0" + codigo; // UPC-A → EAN-13
+  return controlGS1Valido(codigo) ? codigo : null;
+}
+
+export type CodigoLeido = { tipo: "cn"; cn: string } | { tipo: "producto"; ean: string };
+
+/** Primero intenta CN de medicamento; si no, código de producto. */
+export function clasificarCodigo(entrada: string): CodigoLeido | null {
+  const cn = extraerCN(entrada);
+  if (cn) return { tipo: "cn", cn };
+  const ean = extraerEAN(entrada);
+  return ean ? { tipo: "producto", ean } : null;
+}

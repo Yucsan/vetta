@@ -66,7 +66,7 @@ Hipótesis a comprobar en el Paso 5, no verificado aún:
 Base de datos colaborativa (no oficial), sin clave. URL por código de barras:
 `https://world.openpetfoodfacts.org/api/v2/product/{EAN}.json?fields=code,product_name,brands,categories,ingredients_text,ingredients_text_es,countries,image_front_url,completeness`
 
-- Encontrado → `{"status":1, "product":{...}}`. No encontrado → `{"status":0,"status_verbose":"product not found"}` (HTTP 200).
+- Encontrado → `{"status":1, "product":{...}}`. No encontrado → **HTTP 404** con `{"status":0,"status_verbose":"product not found"}`.
 - Open Food Facts / Open Products Facts responden `"product found with a different product type: petfood"` para piensos: usar el host de petfood.
 
 | EAN | Producto | Resultado |

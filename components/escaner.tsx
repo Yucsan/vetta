@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { Camera, CameraOff, LoaderCircle, X } from "lucide-react";
 import type { IScannerControls } from "@zxing/browser";
 import { Button } from "@/components/ui/button";
-import { extraerCN } from "@/lib/cn";
+import { clasificarCodigo } from "@/lib/cn";
 import { detectorNativo, leerCodigosDeFoto } from "@/lib/lector-foto";
 
 type EstadoCamara =
@@ -55,20 +55,22 @@ export function Escaner({ onCN, onCerrar }: { onCN: (cn: string) => void; onCerr
     onCNRef.current = onCN;
   }, [onCN]);
 
-  /** Procesa textos leídos. Devuelve true si alguno contiene un CN (y lo entrega). */
+  /**
+   * Procesa textos leídos. Prioriza un CN de medicamento; si no hay, acepta un
+   * código de producto (pienso, snack…). Devuelve true si entrega un código.
+   */
   const terminadoRef = useRef(false);
   function procesar(textos: string[]): boolean {
     if (terminadoRef.current) return true;
-    for (const t of textos) {
-      const cn = extraerCN(t);
-      if (cn) {
-        terminadoRef.current = true;
-        navigator.vibrate?.(80);
-        onCNRef.current(cn);
-        return true;
-      }
+    const codigos = textos.map(clasificarCodigo);
+    const elegido = codigos.find((c) => c?.tipo === "cn") ?? codigos.find((c) => c?.tipo === "producto");
+    if (elegido) {
+      terminadoRef.current = true;
+      navigator.vibrate?.(80);
+      onCNRef.current(elegido.tipo === "cn" ? elegido.cn : elegido.ean);
+      return true;
     }
-    if (textos.length) setAviso(`Leído «${textos[0].slice(0, 40)}», pero no contiene un CN. Prueba con otro código de la caja.`);
+    if (textos.length) setAviso(`Leído «${textos[0].slice(0, 40)}», pero no es un código de medicamento ni de producto.`);
     return false;
   }
   const procesarRef = useRef(procesar);
