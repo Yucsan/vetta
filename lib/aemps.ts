@@ -1,6 +1,8 @@
 // Cliente de las APIs públicas de la AEMPS (CIMAVet y CIMA).
 // Campos verificados con respuestas reales: ver docs/apis.md
 
+export { extraerCN } from "./cn";
+
 const CIMAVET = "https://cimavet.aemps.es/cimavet/rest/medicamento";
 const CIMA = "https://cima.aemps.es/cima/rest/medicamento";
 const TIMEOUT_MS = 8000;
@@ -43,23 +45,10 @@ type RespuestaCimaVet = {
 export function normalizar(s: string): string {
   return s
     .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
+    .replace(/\p{M}/gu, "") // quita tildes (marcas diacríticas)
     .toLowerCase()
     .replace(/\s+/g, " ")
     .trim();
-}
-
-/**
- * Extrae el CN (6 dígitos) de lo que escriba el usuario o lea el escáner.
- * Acepta "720447", "720447.6", "7204476" (con dígito de control) y
- * EAN-13 "847000" + CN + control. Devuelve null si no lo reconoce.
- */
-export function extraerCN(entrada: string): string | null {
-  const limpio = entrada.trim().split(/[.,]/)[0].replace(/\D/g, "");
-  if (/^\d{6}$/.test(limpio)) return limpio;
-  if (/^\d{7}$/.test(limpio)) return limpio.slice(0, 6);
-  if (/^847000\d{7}$/.test(limpio)) return limpio.slice(6, 12);
-  return null;
 }
 
 /** Resultado de consultar una API: datos, no encontrado (204) o fallo. */

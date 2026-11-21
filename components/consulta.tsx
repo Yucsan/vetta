@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Escaner } from "@/components/escaner";
 import { PUNTO, Semaforo } from "@/components/semaforo";
 import { cn } from "@/lib/utils";
 
@@ -19,6 +20,13 @@ type Estado =
 export function Consulta() {
   const [cn, setCn] = useState("");
   const [estado, setEstado] = useState<Estado>({ tipo: "inicio" });
+  const [escaneando, setEscaneando] = useState(false);
+
+  function alLeerCN(leido: string) {
+    setEscaneando(false);
+    setCn(leido);
+    consultar(leido);
+  }
 
   async function consultar(codigo: string) {
     const valor = codigo.trim();
@@ -64,9 +72,10 @@ export function Consulta() {
           <CardDescription>O escribe el código nacional (CN) que aparece en la caja.</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
-          <Button size="lg" className="h-12 text-base" disabled>
-            <ScanBarcode className="size-5" /> Escanear (próximamente)
+          <Button size="lg" className="h-12 text-base" disabled={cargando} onClick={() => setEscaneando(true)}>
+            <ScanBarcode className="size-5" /> Escanear
           </Button>
+          {escaneando && <Escaner onCN={alLeerCN} onCerrar={() => setEscaneando(false)} />}
           <form onSubmit={onSubmit} className="flex gap-2">
             <Input
               value={cn}
