@@ -72,6 +72,6 @@
 - [x] Usuario: tabla `productos` creada (lectura OK, escritura bloqueada desde la app)
 - [x] OCR gratis en el móvil (Tesseract.js 7, español): "Fotografiar ingredientes" → corregir texto → /api/ingredientes → avisos (detección tolerante a errores de OCR, 10 casos probados). No se guarda.
 - [x] Probado en navegador con etiqueta simulada: OCR en 4 s y aviso de xilitol para perro
-- [ ] Probar OCR con envases reales en el móvil y desplegar
+- [x] OCR desplegado y probado con envase real en el móvil del usuario
 - [x] Resultado visible tras "Analizar ingredientes" (con y sin avisos) + desplazamiento al veredicto
 - [x] Decisión del equipo (21-nov): NO guardar ingredientes aportados por usuarios (cualquiera podría meter cualquier cosa). Los ingredientes "buenos" solo se añaden desde el panel de Supabase.
