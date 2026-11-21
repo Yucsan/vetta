@@ -24,7 +24,7 @@ Stack: Next.js (App Router) + TypeScript + Tailwind + shadcn/ui + Supabase, desp
 - **Fuente de reglas**: datos del equipo en `data/` (revisados por Jesús, farmacéutico jefe); la tabla `principios_activos` de Supabase solo como respaldo.
 - **Verde** SOLO si el dato tiene `revisado = true` (lo marca Jesús) y es seguro para esa especie.
 - **Rojo** si está marcado `peligroso` (aunque no esté revisado: es una advertencia).
-- **Ámbar** ("Consulta a tu veterinario") en cualquier otro caso: no encontrado, sin revisar o `consultar`. Nunca verde por defecto.
+- **Ámbar** ("Consulta a tu farmacéutico o veterinario") en cualquier otro caso: no encontrado, sin revisar o `consultar`. Nunca verde por defecto.
 - Varios principios activos → resultado = el PEOR (un rojo = rojo; un ámbar y resto verde = ámbar).
 - Aviso siempre visible: "Resultado orientativo, no sustituye al veterinario."
 - Medicamento veterinario de CIMAVet que no es para esa especie → rojo ("Este producto es para perros, no para gatos"; si `no_usar_en_gatos`, "puede ser mortal").

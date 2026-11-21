@@ -19,8 +19,8 @@ const ESTILO: Record<Color, { caja: string; icono: typeof CircleCheck; texto: st
   ambar: {
     caja: CAJA.ambar,
     icono: TriangleAlert,
-    texto: "Consulta a tu veterinario",
-    sub: "No tenemos datos revisados suficientes",
+    texto: "Consulta a tu farmacéutico o veterinario",
+    sub: "Aún no tenemos datos revisados para darte una respuesta segura.",
   },
   rojo: {
     caja: CAJA.rojo,

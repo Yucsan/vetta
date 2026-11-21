@@ -108,7 +108,7 @@ function ResumenAnalisis({ analisis }: { analisis: RespuestaIngredientes }) {
   if (!analisis.datosSeguridad) {
     return (
       <p className="rounded-lg bg-muted p-3 text-sm" role="status">
-        Análisis hecho, pero no pudimos cargar la lista de ingredientes de riesgo. Consulta a tu veterinario.
+        Análisis hecho, pero no pudimos cargar la lista de ingredientes de riesgo. Consulta a tu farmacéutico o veterinario.
       </p>
     );
   }
@@ -130,7 +130,7 @@ function ResumenAnalisis({ analisis }: { analisis: RespuestaIngredientes }) {
       <ClipboardCheck className="mt-0.5 size-5 shrink-0" aria-hidden />
       <p>
         <strong>Análisis de la foto:</strong> no hemos encontrado ninguno de los {analisis.comprobados} ingredientes de
-        riesgo de nuestra lista. <strong>Esto no significa que sea seguro</strong>: consulta a tu veterinario.
+        riesgo de nuestra lista. <strong>Esto no significa que sea seguro</strong>: consulta a tu farmacéutico o veterinario.
       </p>
     </div>
   );

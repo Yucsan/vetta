@@ -201,7 +201,7 @@ function Resultado({ datos, onVolver }: { datos: RespuestaMedicamento; onVolver:
 
           {!datos.datosSeguridad && (
             <p className="rounded-lg bg-muted p-3 text-sm">
-              No pudimos cargar la tabla de seguridad, por eso el resultado es «Consulta a tu veterinario».
+              No pudimos cargar la tabla de seguridad, por eso el resultado es «Consulta a tu farmacéutico o veterinario».
             </p>
           )}
         </CardContent>
