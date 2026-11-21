@@ -1,14 +1,19 @@
 "use client";
 
-import { LogOut } from "lucide-react";
+import { useCallback, useState } from "react";
+import { Ayuda } from "@/components/ayuda";
 import { Comprobar } from "@/components/comprobar";
 import { Entrada } from "@/components/entrada";
 import { Logo } from "@/components/logo";
-import { NOMBRE_PERFIL, PerfilContext, esProfesional, guardarPerfil, usePerfilGuardado } from "@/lib/perfil";
+import { MenuVetta } from "@/components/menu-vetta";
+import { NOMBRE_PERFIL, PerfilContext, esProfesional, usePerfilGuardado } from "@/lib/perfil";
 
 /** Raíz de la app: pide perfil si no hay y, si lo hay, muestra la pantalla principal. */
 export function AppVetta() {
   const perfil = usePerfilGuardado();
+  const [ayuda, setAyuda] = useState(false);
+  const abrirAyuda = useCallback(() => setAyuda(true), []);
+  const cerrarAyuda = useCallback(() => setAyuda(false), []);
 
   if (perfil === undefined) return null; // leyendo el perfil del móvil
   if (perfil === null) return <Entrada />;
@@ -24,15 +29,11 @@ export function AppVetta() {
                 {NOMBRE_PERFIL[perfil]}
               </span>
             )}
-            <button
-              type="button"
-              onClick={() => guardarPerfil(null)}
-              className="flex items-center gap-1 rounded-full px-2 py-1 text-xs font-medium text-muted-foreground hover:bg-muted"
-            >
-              <LogOut className="size-3.5" /> Cambiar perfil
-            </button>
+            <MenuVetta onAyuda={abrirAyuda} />
           </div>
         </header>
+
+        {ayuda && <Ayuda onCerrar={cerrarAyuda} />}
 
         <h1 className="px-1 text-[30px] leading-tight font-bold tracking-[-0.03em]">¿Es seguro para tu mascota?</h1>
 

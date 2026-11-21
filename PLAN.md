@@ -11,8 +11,9 @@
 - **Perfiles** (login ficticio, `lib/perfil.ts`): dueño sin clave; farmacéutico y veterinario con clave 1234 → ven además la ficha técnica de CIMA/CIMAVet (`components/ficha-tecnica.tsx`). El dueño no ve enlaces a fichas oficiales (AEMPS/EMA).
 - **Textos**: medicamentos en ámbar "Consulta a tu veterinario"; piensos "Revisa la etiqueta" / "Nada peligroso detectado" / "Producto no registrado" / "Ingredientes de riesgo"; no cambiar textos de `data/` sin Jesús; nunca dosis.
 - **Decisiones**: no guardar ingredientes aportados por usuarios; OCR gratis en el móvil (Tesseract.js), no IA de pago; registro de aditivos UE / Nomenclátor = roadmap.
+- **Hecho (sin desplegar)**: menú ⋮ en la cabecera (`components/menu-vetta.tsx`) con "Ayuda y acerca de Vetta" (`components/ayuda.tsx`: buscador sin tildes, 9 problemas frecuentes, "Sobre Vetta" ajustado a la app con 4 colores, CIMA + CIMAVet en directo, UPD solo para verificar, revisión del farmacéutico, Open Food Facts; contacto ficticio vetta.contacto@vetta.com) y "Cambiar perfil". Probado en localhost a 375 px.
 - **Pendiente (en este orden)**:
-  1. Menú ⋮ en la cabecera: "Cambiar perfil" + "Ayuda y acerca de Vetta" (buscador de preguntas, problemas frecuentes, textos del documento "Sobre Vetta"). Dudas abiertas: email de contacto; si se ajustan los textos (3 etiquetas del documento vs 4 colores de la app; faltan CIMA humana, Open Food Facts y revisión de Jesús; la UPD no se consulta en directo).
+  1. Desplegar (`e4917c9` + menú ⋮) y probar en el móvil.
   2. Guía de cuidados (`docs/equipo/guia-original.html` + `LEEME-guia.txt`) con barra inferior Comprobar · Guía · Alarma · Ayuda.
   3. Flujo "producto no encontrado": preguntar el principio activo (lista de `data/principios_activos.json`).
   4. Antes del pitch: borrar filas "PRUEBA … (borrar)" de `escaneos`.
