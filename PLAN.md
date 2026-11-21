@@ -61,4 +61,4 @@
 - [x] Nicorette 654599 verificado: perro rojo + aviso xilitol, gato rojo
 - [x] Escáner acepta códigos de producto (EAN) → /api/producto (Open Pet Food Facts), siempre ámbar "Revisa la etiqueta"; probado con los 2 productos del equipo
 - [ ] Los escaneos de productos no se guardan en `escaneos` (la columna cn exige 6 dígitos)
-- [ ] Desplegar
+- [x] Desplegado y probado en móvil por el usuario (piensos incluidos)
