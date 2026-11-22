@@ -1,13 +1,6 @@
 // Extracción del Código Nacional (CN, 6 dígitos) desde lo que teclea el usuario
 // o lo que lee el escáner. Sin dependencias: se usa en cliente y servidor.
 
-/** GTIN de medicamentos españoles: prefijo 847000 + CN (6) + dígito de control. */
-function cnDesdeGtin(gtin: string): string | null {
-  const g = gtin.replace(/^0+(?=847000)/, ""); // GTIN-14 "0847000…" → EAN-13
-  const m = /^847000(\d{6})\d$/.exec(g);
-  return m ? m[1] : null;
-}
-
 /**
  * Medicamentos cuyo código de barras grande es el del fabricante (no 847000…) → su CN.
  * Comprobado en CIMAVet (presentación comercializada).
@@ -16,7 +9,17 @@ const EAN_MEDICAMENTO: Record<string, string> = {
   // Effitix 268 mg/2400 mg perros grandes (Virbac) — CN 583743, caja de 4 pipetas (reg. 3101 ESP;
   // todas las cajas del registro comparten ficha, así que el resultado es el mismo)
   "3597133067484": "583743",
+  // Seresto collar 4,50 g + 2,03 g perros > 8 kg (Bayer) — CN 578403 (reg. 2351 ESP), impreso en el envase
+  "4007221035923": "578403",
 };
+
+/** GTIN de medicamentos españoles: prefijo 847000 + CN (6) + dígito de control. */
+function cnDesdeGtin(gtin: string): string | null {
+  const g = gtin.length === 14 ? gtin.replace(/^0/, "") : gtin; // GTIN-14 "0…" → EAN-13
+  if (EAN_MEDICAMENTO[g]) return EAN_MEDICAMENTO[g];
+  const m = /^847000(\d{6})\d$/.exec(g);
+  return m ? m[1] : null;
+}
 
 /**
  * Acepta:

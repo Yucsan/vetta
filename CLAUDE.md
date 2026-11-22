@@ -28,7 +28,7 @@ Stack: Next.js (App Router) + TypeScript + Tailwind + shadcn/ui + Supabase, desp
 - Varios principios activos → resultado = el PEOR (un rojo = rojo; un ámbar y resto verde = ámbar).
 - Aviso siempre visible: "Resultado orientativo, no sustituye al veterinario."
 - Medicamento veterinario de CIMAVet que no es para esa especie → rojo ("Este producto es para perros, no para gatos"; si `no_usar_en_gatos`, "puede ser mortal").
-- **Azul** ("Medicamento veterinario · autorizado para X · con pauta de tu veterinario"): solo medicamento de CIMAVet con esa especie entre las de destino y ningún principio en rojo. Nunca es verde. (Aprobado por el equipo el 21-nov.) Única excepción: medicamentos que Jesús revisa expresamente para esa especie (`VET_REVISADO_VERDE` en `lib/semaforo.ts`, hoy solo Effitix 268/2400 en perro) → verde.
+- **Azul** ("Medicamento veterinario · autorizado para X · con pauta de tu veterinario"): solo medicamento de CIMAVet con esa especie entre las de destino y ningún principio en rojo. Nunca es verde. (Aprobado por el equipo el 21-nov.) Única excepción: medicamentos que Jesús revisa expresamente para esa especie (`VET_REVISADO_VERDE` en `lib/semaforo.ts`, hoy Effitix 268/2400 y Seresto perros > 8 kg, solo en perro) → verde.
 - Excipientes marcados `peligroso` para la especie (p. ej. xilitol en perro): aviso visible; un verde baja a ámbar; nunca rojo por sí solos; sin aviso si es azul.
 - Productos para mascotas (tabla `productos` y Open Pet Food Facts): mismas reglas (verde solo revisado + seguro; rojo si peligroso; ámbar resto). Los avisos de ingredientes nunca ponen rojo por sí solos.
 - No inventar datos veterinarios. Ante la duda, "consultar".

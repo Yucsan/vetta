@@ -141,6 +141,7 @@ function especiesVetta(especies: string[]): Especie[] {
  */
 const VET_REVISADO_VERDE: Record<string, Especie[]> = {
   "3101 ESP": ["perro"], // Effitix 268 mg/2400 mg perros grandes — visto bueno de Jesús, 22-nov
+  "2351 ESP": ["perro"], // Seresto collar perros > 8 kg — visto bueno de Jesús, 22-nov
 };
 
 export function evaluar(med: DatosEvaluacion, tabla: PrincipioActivo[]): Evaluacion {
