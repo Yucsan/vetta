@@ -41,7 +41,7 @@ export function MenuVetta({ onAyuda }: { onAyuda: () => void }) {
         <EllipsisVertical className="size-5" />
       </button>
       {abierto && (
-        <div role="menu" className="absolute top-11 right-0 z-30 w-64rounded-xl border bg-card p-1.5 shadow-lg">
+        <div role="menu" className="absolute top-11 right-0 z-30 w-64 rounded-xl border bg-card p-1.5 shadow-lg">
           <button
             type="button"
             role="menuitem"

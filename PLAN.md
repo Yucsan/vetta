@@ -12,9 +12,10 @@
 - **Textos**: medicamentos en ámbar "Consulta a tu veterinario"; piensos "Revisa la etiqueta" / "Nada peligroso detectado" / "Producto no registrado" / "Ingredientes de riesgo"; no cambiar textos de `data/` sin Jesús; nunca dosis.
 - **Decisiones**: no guardar ingredientes aportados por usuarios; OCR gratis en el móvil (Tesseract.js), no IA de pago; registro de aditivos UE / Nomenclátor = roadmap.
 - **Hecho y desplegado**: menú ⋮ en la cabecera (`components/menu-vetta.tsx`) con "Ayuda y acerca de Vetta" (`components/ayuda.tsx`: buscador sin tildes, 9 problemas frecuentes, "Sobre Vetta" ajustado a la app con 4 colores, CIMA + CIMAVet en directo, UPD solo para verificar, revisión del farmacéutico, Open Food Facts; contacto ficticio vetta.contacto@vetta.com) y "Cambiar perfil". Probado en localhost a 375 px.
+- **Vetta Plus (22-nov, demo)**: perfil "Dueño Plus" (id interno `premium`, usuario `maria.demo`, clave 1234) con mascota precargada Luna (`lib/premium.ts`), barra inferior Comprobar · Guía · Emergencia (rojo) · Ayuda, guía de cuidados (`components/guia.tsx`, textos de Jesús en `data/guia.json`) y emergencia simulada → el veterinario ve el 1 rojo en la entrada y la campana, y acepta (`components/panel-veterinario.tsx`). Alertas en localStorage (`vetta_alertas`): solo funciona en el mismo móvil. Dueño gratis ve la tarjeta "Vetta Plus" maquetada. "Reiniciar app" al final de Ayuda borra emergencias y progreso y vuelve a la entrada.
 - **Pendiente (en este orden)**:
-  1. Probar el menú ⋮ y la ayuda en el móvil.
-  2. Guía de cuidados (`docs/equipo/guia-original.html` + `LEEME-guia.txt`) con barra inferior Comprobar · Guía · Alarma · Ayuda.
+  1. Probar el menú ⋮, la ayuda y Vetta Plus en el móvil.
+  2. ~~Guía de cuidados~~ hecha dentro de Vetta Plus.
   3. Flujo "producto no encontrado": preguntar el principio activo (lista de `data/principios_activos.json`).
   4. Antes del pitch: borrar filas "PRUEBA … (borrar)" de `escaneos`.
 

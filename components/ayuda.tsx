@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ChevronDown, Mail, Search } from "lucide-react";
+import { ArrowLeft, ChevronDown, Mail, RotateCcw, Search } from "lucide-react";
+import { reiniciarApp } from "@/lib/premium";
 import { Logo } from "@/components/logo";
 import { PUNTO_COLOR, type ColorVetta } from "@/components/colores";
 import { cn } from "@/lib/utils";
@@ -171,6 +172,7 @@ function textoDe(q: Pregunta) {
 export function Ayuda({ onCerrar }: { onCerrar: () => void }) {
   const [busqueda, setBusqueda] = useState("");
   const [abiertas, setAbiertas] = useState<Set<string>>(new Set());
+  const [reiniciando, setReiniciando] = useState(false);
 
   // Bloquea el scroll de la página de debajo y cierra con Escape.
   useEffect(() => {
@@ -306,6 +308,36 @@ export function Ayuda({ onCerrar }: { onCerrar: () => void }) {
           <Logo />
           <p>Resultado orientativo, no sustituye al veterinario.</p>
         </div>
+
+        {reiniciando ? (
+          <div className="flex flex-col gap-2 rounded-[18px] bg-card p-4 text-center text-sm">
+            <p className="font-semibold">¿Seguro? Se borrarán las emergencias y el progreso, y volverás a la entrada.</p>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  onCerrar();
+                  reiniciarApp();
+                  window.scrollTo(0, 0);
+                }}
+                className="h-11 flex-1 rounded-xl bg-destructive font-semibold text-white"
+              >
+                Sí, reiniciar
+              </button>
+              <button type="button" onClick={() => setReiniciando(false)} className="h-11 flex-1 rounded-xl border font-semibold">
+                Cancelar
+              </button>
+            </div>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setReiniciando(true)}
+            className="mx-auto flex items-center gap-1.5 py-2 text-xs text-muted-foreground"
+          >
+            <RotateCcw className="size-3.5" /> Reiniciar app
+          </button>
+        )}
       </div>
     </div>
   );

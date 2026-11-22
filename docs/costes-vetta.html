@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coste de Vetta</title>
+<style>
+  :root {
+    --bg: #f4f6f5;
+    --card: #ffffff;
+    --text: #1d2b26;
+    --muted: #6b7a74;
+    --line: #e3e8e6;
+    --hoy: #e9eeec;
+    --and: #e3f4ec;
+    --esp: #dcecfb;
+    --accent: #0f7b5a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 40px 16px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    box-shadow: 0 6px 24px rgba(0,0,0,.08);
+    padding: 32px 36px;
+    width: 100%;
+    max-width: 960px;
+  }
+  h1 { margin: 0 0 24px; font-size: 30px; }
+  h1 span { color: var(--accent); }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 19px; }
+  th, td { padding: 16px 18px; text-align: left; border-bottom: 1px solid var(--line); }
+  th { font-size: 20px; }
+  th small { display: block; font-weight: 400; color: var(--muted); font-size: 15px; margin-top: 2px; }
+  td:first-child { font-weight: 600; }
+  td .nota { display: block; color: var(--muted); font-size: 14px; font-weight: 400; margin-top: 2px; }
+  .hoy { background: var(--hoy); }
+  .and { background: var(--and); }
+  .esp { background: var(--esp); }
+  thead th.hoy { border-radius: 12px 0 0 0; }
+  thead th.esp { border-radius: 0 12px 0 0; }
+  tr.total td { font-size: 24px; font-weight: 800; border-bottom: none; padding-top: 20px; padding-bottom: 20px; }
+  tr.total td:first-child { color: var(--accent); }
+  .pie { margin: 20px 0 0; color: var(--muted); font-size: 15px; }
+  @media (max-width: 640px) {
+    .card { padding: 20px 14px; }
+    table { font-size: 15px; }
+    th, td { padding: 10px 8px; }
+    tr.total td { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Coste de <span>Vetta</span> si escala</h1>
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th class="hoy">Hoy<small>demo</small></th>
+        <th class="and">Fase 1<small>Andalucía</small></th>
+        <th class="esp">Fase 2<small>España</small></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Usuarios al mes<span class="nota">supuesto</span></td>
+        <td class="hoy">Equipo</td>
+        <td class="and">~20.000</td>
+        <td class="esp">~200.000</td>
+      </tr>
+      <tr>
+        <td>Vercel<span class="nota">web</span></td>
+        <td class="hoy">0 €</td>
+        <td class="and">~40 €<span class="nota">Pro, 2 personas</span></td>
+        <td class="esp">~80–150 €<span class="nota">Pro + consumo</span></td>
+      </tr>
+      <tr>
+        <td>Supabase<span class="nota">base de datos</span></td>
+        <td class="hoy">0 €</td>
+        <td class="and">~25 €<span class="nota">Pro</span></td>
+        <td class="esp">~45–80 €<span class="nota">Pro + más capacidad</span></td>
+      </tr>
+      <tr>
+        <td>APIs de medicamentos y piensos</td>
+        <td class="hoy">0 €</td>
+        <td class="and">0 €</td>
+        <td class="esp">0 €</td>
+      </tr>
+      <tr>
+        <td>Escáner<span class="nota">funciona en el móvil</span></td>
+        <td class="hoy">0 €</td>
+        <td class="and">0 €</td>
+        <td class="esp">0 €</td>
+      </tr>
+      <tr>
+        <td>Dominio</td>
+        <td class="hoy">–</td>
+        <td class="and">~1 €</td>
+        <td class="esp">~1 €</td>
+      </tr>
+      <tr class="total">
+        <td>TOTAL / mes</td>
+        <td class="hoy">0 €</td>
+        <td class="and">≈ 70 €</td>
+        <td class="esp">≈ 150–250 €</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="pie">Precios orientativos (planes oficiales de Vercel y Supabase, nov. 2026). El consumo en España es una estimación.</p>
+</div>
+</body>
+</html>

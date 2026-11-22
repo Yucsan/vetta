@@ -5,13 +5,14 @@
 
 import { createContext, useContext, useSyncExternalStore } from "react";
 
-export type Perfil = "propietario" | "farmaceutico" | "veterinario";
+export type Perfil = "propietario" | "premium" | "farmaceutico" | "veterinario";
 
 export const CLAVE_DEMO = "1234";
 const CLAVE_STORAGE = "vetta_perfil";
 
 export const NOMBRE_PERFIL: Record<Perfil, string> = {
   propietario: "Dueño de mascota",
+  premium: "Plus",
   farmaceutico: "Farmacia",
   veterinario: "Veterinario",
 };
@@ -25,7 +26,7 @@ const oyentes = new Set<() => void>();
 function leer(): Perfil | null {
   try {
     const v = localStorage.getItem(CLAVE_STORAGE);
-    return v === "propietario" || v === "farmaceutico" || v === "veterinario" ? v : null;
+    return v === "propietario" || v === "premium" || v === "farmaceutico" || v === "veterinario" ? v : null;
   } catch {
     return null;
   }
