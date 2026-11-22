@@ -99,18 +99,20 @@ export type DatosEvaluacion = {
   nombre?: string;
 };
 
+function detalleRegla(clave: string, regla: ReglaEquipo, especie: Especie): DetallePrincipio {
+  return {
+    clave,
+    color: colorRegla(regla, especie),
+    origen: "vetta",
+    mensaje: regla[especie].mensaje,
+    urgencia: regla.urgencia[especie],
+    encontrado: { nombre: regla.nombre, revisado: regla.revisado, notas: null },
+  };
+}
+
 function detalle(clave: string, especie: Especie, tabla: PrincipioActivo[]): DetallePrincipio {
   const regla = buscarRegla(clave);
-  if (regla) {
-    return {
-      clave,
-      color: colorRegla(regla, especie),
-      origen: "vetta",
-      mensaje: regla[especie].mensaje,
-      urgencia: regla.urgencia[especie],
-      encontrado: { nombre: regla.nombre, revisado: regla.revisado, notas: null },
-    };
-  }
+  if (regla) return detalleRegla(clave, regla, especie);
   const fila = buscarPrincipio(clave, tabla);
   return {
     clave,
@@ -149,9 +151,14 @@ export function evaluar(med: DatosEvaluacion, tabla: PrincipioActivo[]): Evaluac
   const productoVet: ProductoVetEquipo | null = esVet
     ? buscarProductoVet(med.nregistro ?? "", med.nombre ?? "", especiesVetta(med.especies))
     : null;
+  // Medicamento de uso humano cuyo NOMBRE COMERCIAL está en los datos del equipo
+  // (p. ej. "Pharmagrip…" → Antigripales: peligro en perro y gato). Se suma a sus principios: gana el peor.
+  const reglaNombre = esVet ? null : buscarRegla(med.nombre ?? "");
 
   const porEspecie = (especie: Especie): ResultadoEspecie => {
     const detalles = med.claves.map((c) => detalle(c, especie, tabla));
+    if (reglaNombre && !detalles.some((d) => d.encontrado?.nombre === reglaNombre.nombre))
+      detalles.push(detalleRegla(reglaNombre.nombre.toLowerCase(), reglaNombre, especie));
     const avisos = med.excipientes
       .map((ex) => excipientePeligroso(ex, especie, tabla))
       .filter((a): a is AvisoExcipiente => a !== null);
