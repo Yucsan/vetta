@@ -40,26 +40,26 @@ export function Entrada() {
     "h-12 rounded-xl border border-border bg-background px-4 text-base outline-none focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/20";
 
   return (
-    <main className="mx-auto flex w-full max-w-[480px] flex-1 flex-col gap-5 px-4 pt-10 pb-10">
+    <main className="mx-auto flex w-full max-w-[480px] flex-1 flex-col gap-4 px-4 pt-6 pb-6">
       <Logo className="px-1 text-3xl" />
       <div className="px-1">
-        <h1 className="text-[30px] leading-tight font-bold tracking-[-0.03em]">¿Es seguro para tu mascota?</h1>
+        <h1 className="text-[min(24px,6.4vw)] leading-tight font-bold tracking-[-0.03em] whitespace-nowrap">¿Es seguro para tu mascota?</h1>
         <p className="mt-1 text-muted-foreground">Elige cómo quieres entrar.</p>
       </div>
 
       {!pidiendo ? (
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-2.5">
           {OPCIONES.map(({ perfil, titulo, texto, icono: Icono }) => (
             <button
               key={perfil}
               type="button"
               onClick={() => elegir(perfil)}
-              className={`flex items-center gap-4 rounded-[18px] bg-card p-4 text-left transition-colors hover:bg-muted/60 ${
+              className={`flex items-center gap-4 rounded-[18px] bg-card px-4 py-3 text-left transition-colors hover:bg-muted/60 ${
                 perfil === "premium" ? "ring-2 ring-primary/40" : ""
               }`}
             >
-              <span className="relative flex size-12 shrink-0 items-center justify-center rounded-xl bg-secondary text-secondary-foreground">
-                <Icono className="size-6" />
+              <span className="relative flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-secondary-foreground">
+                <Icono className="size-5" />
                 {perfil === "veterinario" && pendientes > 0 && (
                   <span
                     className="absolute -top-2 -right-2 flex size-6 animate-pulse items-center justify-center rounded-full bg-destructive text-xs font-bold text-white ring-2 ring-card"

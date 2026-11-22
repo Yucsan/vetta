@@ -40,9 +40,13 @@ export function PanelVeterinario() {
             <button
               type="button"
               onClick={() => responderAlerta(a.id, "aceptada")}
-              className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-primary font-semibold text-white"
+              className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-primary px-3 py-1.5 text-white"
             >
-              <Check className="size-5" /> Aceptar: que venga
+              <Check className="size-5 shrink-0" />
+              <span className="flex flex-col items-start leading-tight">
+                <span className="font-semibold">Aceptar</span>
+                <span className="text-xs opacity-90">que venga</span>
+              </span>
             </button>
             <button
               type="button"
