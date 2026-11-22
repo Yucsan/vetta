@@ -134,6 +134,15 @@ function especiesVetta(especies: string[]): Especie[] {
   return (["perro", "gato"] as const).filter((e) => autorizadoPara(especies, e));
 }
 
+/**
+ * Excepción al AZUL: medicamentos veterinarios que Jesús ha revisado expresamente como
+ * seguros para esa especie → VERDE (solo si ya están autorizados para ella y sin ningún rojo).
+ * Clave: nº de registro de CIMAVet.
+ */
+const VET_REVISADO_VERDE: Record<string, Especie[]> = {
+  "3101 ESP": ["perro"], // Effitix 268 mg/2400 mg perros grandes — visto bueno de Jesús, 22-nov
+};
+
 export function evaluar(med: DatosEvaluacion, tabla: PrincipioActivo[]): Evaluacion {
   const esVet = med.fuente === "cimavet";
   const productoVet: ProductoVetEquipo | null = esVet
@@ -159,6 +168,9 @@ export function evaluar(med: DatosEvaluacion, tabla: PrincipioActivo[]): Evaluac
 
     if (peorPA === "rojo") {
       color = "rojo";
+    } else if (autorizado && VET_REVISADO_VERDE[med.nregistro ?? ""]?.includes(especie)) {
+      color = "verde";
+      mensaje = `Revisado por nuestro farmacéutico para ${PLURAL[especie]}. Usa la presentación de su peso.`;
     } else if (autorizado) {
       color = "azul";
       mensaje = `Autorizado para ${PLURAL[especie]}. Usa la presentación de su peso.`;
