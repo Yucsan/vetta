@@ -213,6 +213,14 @@ export function evaluarProducto(
         titulo: "Ingredientes de riesgo",
         mensaje: `Lleva ingredientes peligrosos para ${PLURAL[especie]}. Revisa la composición.`,
       };
+    // Revisado y seguro solo para la otra especie (p. ej. Flexadin Young Dog): no es para esta.
+    const otra: Especie = especie === "perro" ? "gato" : "perro";
+    if (fila?.revisado && fila[especie] === "consultar" && fila[otra] === "seguro")
+      return {
+        ...base,
+        titulo: `Revisado solo para ${PLURAL[otra]}`,
+        mensaje: `No está recomendado para ${PLURAL[especie]}. Consulta a tu veterinario antes de dárselo.`,
+      };
     if (!contexto.encontrado)
       return { ...base, titulo: "Producto no registrado", mensaje: "Todavía no tenemos este producto. Fotografía sus ingredientes y te decimos si lleva algo peligroso." };
     if (!contexto.conIngredientes)

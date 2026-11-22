@@ -9,6 +9,16 @@ function cnDesdeGtin(gtin: string): string | null {
 }
 
 /**
+ * Medicamentos cuyo código de barras grande es el del fabricante (no 847000…) → su CN.
+ * Comprobado en CIMAVet (presentación comercializada).
+ */
+const EAN_MEDICAMENTO: Record<string, string> = {
+  // Effitix 268 mg/2400 mg perros grandes (Virbac) — CN 583743, caja de 4 pipetas (reg. 3101 ESP;
+  // todas las cajas del registro comparten ficha, así que el resultado es el mismo)
+  "3597133067484": "583743",
+};
+
+/**
  * Acepta:
  * - "720447", "720447.3", "7204473" (CN con dígito de control)
  * - EAN-13 "8470007204473"
@@ -27,6 +37,7 @@ export function extraerCN(entrada: string): string | null {
   if (gs1) return cnDesdeGtin(gs1[1]);
 
   const limpio = texto.split(/[.,]/)[0].replace(/\D/g, "");
+  if (EAN_MEDICAMENTO[limpio]) return EAN_MEDICAMENTO[limpio];
   if (/^\d{6}$/.test(limpio)) return limpio;
   if (/^\d{7}$/.test(limpio)) return limpio.slice(0, 6);
   if (/^\d{13,14}$/.test(limpio)) return cnDesdeGtin(limpio);
