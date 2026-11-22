@@ -75,7 +75,9 @@ export function AppVetta() {
         {vista === "comprobar" && (
           <>
             {veterinario && <PanelVeterinario />}
-            <h1 className="px-1 text-[30px] leading-tight font-bold tracking-[-0.03em]">¿Es seguro para tu mascota?</h1>
+            <h1 className="px-1 text-[min(24px,6.4vw)] leading-tight font-bold tracking-[-0.03em] whitespace-nowrap">
+              ¿Es seguro para tu mascota?
+            </h1>
             <Comprobar />
             {perfil === "propietario" && <HaztePremium />}
           </>
